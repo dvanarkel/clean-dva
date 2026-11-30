@@ -65,10 +65,11 @@ the tools, plus Clyde, which is new.
 - Runtime: one entry for every run-time error (`clean_runtime_error`, for a debugger
   breakpoint), the stack shown at a stack overflow, the same profilers on every platform.
 - Libraries: StdEnv (NEW_ARRAYS only), ArgEnv, StdLib, MersenneTwister, and `Platform`: the
-  Nitrile packages' libraries ported into the toolchain (base-lib, containers, text, system,
-  tcpip, json, gast, parser-combinators, xml, http, csv, yaml, regex and others, with macOS parts
-  of their own). Clean 3.1's Generics, Platform, Directory and TCPIP are not included: the Nitrile
-  packages replace them.
+  Nitrile packages' core ported into the toolchain (base-lib, containers, text, system, tcpip,
+  json and others, with macOS parts of their own). The other Nitrile packages (gast,
+  parser-combinators, html, http, xml, csv, yaml, regex, spdx-licenses and more) come as library
+  archives of each release, installed with Clyde. Clean 3.1's Generics, Platform, Directory and
+  TCPIP are not included: the Nitrile packages replace them.
 
 **Not included (compared with Nitrile):** the `nitrile` package manager and per-project packages
 (libraries come with the toolchain here); iTasks, the ABC interpreter, graph-copy and the
@@ -108,10 +109,11 @@ Windows (Clyde is the IDE here, on macOS).
    example programs that come with the release (a copy in `~/Documents/Clean Examples`).
 
 5. **More libraries.** The release has StdEnv, StdLib, ArgEnv, MersenneTwister and
-   `Platform` (libraries ported from the Nitrile packages: Data.*, Text.*,
-   System.*, Gast, ...). Add a library to a workspace in its Options tab
-   (Libraries, for example `Platform`), or with `clm -IL Platform` on the command
-   line.
+   `Platform` (the Nitrile core: Data.*, Text.*, System.*, ...). The other Nitrile
+   packages (Gast, Text.HTML, parser combinators, XML, YAML, ...) are library archives:
+   Settings > Libraries in Clyde installs them (Install and Use brings them with a
+   release). Add a library to a workspace in its Options tab (Libraries, for example
+   `Platform, gast`), or with `clm -IL Platform -IL gast` on the command line.
 
 Linux and Windows targets (cross builds) are in Settings > Targets: Install
 brings the target and lld, its linker.
@@ -147,7 +149,8 @@ Please open an [issue](https://github.com/dvanarkel/clean-dva/issues/new/choose)
 for anything that goes wrong or looks odd, also small things. Useful to include:
 
 - the Clyde version (Clyde > About Clyde) and the Clean release (Settings shows
-  it, or the first line of `clean/RELEASE`);
+  it, or the first line of `clean/RELEASE`); from Clyde 20261130c on, Help > Copy
+  Version Information copies these, with the macOS version and the Mac;
 - your Mac (Apple silicon or Intel) and macOS version;
 - what you did, what happened and what you expected; the build log or the error,
   and if you can, the smallest program that shows it.
@@ -162,6 +165,6 @@ A report by email to Diederik is fine too: it becomes an issue here.
   (with parts of the Nitrile project's libraries), made for this beta.
 - The Linux and Windows packages are a preview; the x86-64 ones were tested under
   emulation only (Rosetta on Linux, Windows 11 arm64's x64 emulation).
-- Some Platform modules are under the GPL or AGPL (Text.YAML, Regex): the licence
+- The yaml and regex libraries are under the GPL and AGPL: the licence
   of a program that imports them follows theirs. Each package's `LICENSE.txt`,
   `THIRD_PARTY.txt` and `LICENSES/` list what applies.
