@@ -144,8 +144,8 @@
      "kind": "target",
      "target": "macos_arm64",
      "root": "targets/macos_arm64",
-     "size": 972112,
-     "sha256": "9e947fe35625030978c3649877fb14d07c9b15d6df0f0a753fe94dad9707b189",
+     "size": 972097,
+     "sha256": "02682f19bbbed087a6b848f13dc624528d7b2d5c144875c6b2f1fe6c3cf93481",
      "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261130/clean-target-macos_arm64-20261130.tar.gz"
     },
     {
@@ -153,8 +153,8 @@
      "kind": "target",
      "target": "macos_x64",
      "root": "targets/macos_x64",
-     "size": 1470309,
-     "sha256": "5795e95a3c5ce0cd082f1f25dff8b49c9f5565b70c26782e73f9f5dc30726120",
+     "size": 1470290,
+     "sha256": "5add215d42dead5a821bd35289d850d8e0ddc580dfbf84d66e4c626ea018a548",
      "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261130/clean-target-macos_x64-20261130.tar.gz"
     },
     {
@@ -165,8 +165,8 @@
      "needs": [
       "lld"
      ],
-     "size": 3320818,
-     "sha256": "33672e0a48b03e96a36de73f379b8f8d4059351ce7fa5b6fa6c8c27232ba5504",
+     "size": 3320810,
+     "sha256": "976e19dd2020875432601b704b842493b8d6bf44ad5df92bc827d490559c15ef",
      "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261130/clean-target-linux_arm64-20261130.tar.gz"
     },
     {
@@ -177,8 +177,8 @@
      "needs": [
       "lld"
      ],
-     "size": 4049386,
-     "sha256": "f8bec1f8e644e2c65082436cff9e905d1e71c7bf57a4fb0c50c2dc80a158b5fa",
+     "size": 4049368,
+     "sha256": "4dd006539df13f47deceb03a695b3a9bdb064337f9bd6375a5a1d768430ad03d",
      "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261130/clean-target-linux_x64-20261130.tar.gz"
     },
     {
@@ -189,8 +189,8 @@
      "needs": [
       "lld"
      ],
-     "size": 2395584,
-     "sha256": "34986b7f2508bf3163b14a140d960f95e0bb5da06af300d2f4f9c97bb13cdb7b",
+     "size": 2395571,
+     "sha256": "d1536de5f76bc82c0dfe9260157308f1a61506a8bc9e110da90bf952f59eb7f1",
      "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261130/clean-target-windows_arm64-20261130.tar.gz"
     },
     {
@@ -201,8 +201,8 @@
      "needs": [
       "lld"
      ],
-     "size": 2711515,
-     "sha256": "7b8821752d9905b2dabdd3f3994570d401b8f61d299d18860afdd6b6f8984c13",
+     "size": 2711507,
+     "sha256": "641fe44ef1bad29570ea1210196e3dd45de117faf89d86dc915570e8e98466dc",
      "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261130/clean-target-windows_x64-20261130.tar.gz"
     },
     {
