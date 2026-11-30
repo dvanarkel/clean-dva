@@ -1,3 +1,5 @@
+<p align="center"><img src="clyde.svg" width="112" height="112" alt="Clyde"></p>
+
 # Clean beta
 
 Beta releases of a reworked Clean 3.1 toolchain (clm, the compiler, a new code
@@ -102,7 +104,8 @@ Windows (Clyde is the IDE here, on macOS).
        Start = "Hello, Clean!"
 
    then File > New Workspace from Folder… on that folder, and Product > Run. The
-   first build compiles StdEnv once (a few seconds).
+   first build compiles StdEnv once (a few seconds). Help > Open Examples opens the
+   example programs that come with the release (a copy in `~/Documents/Clean Examples`).
 
 5. **More libraries.** The release has StdEnv, StdLib, ArgEnv, MersenneTwister and
    `Platform` (libraries ported from the Nitrile packages: Data.*, Text.*,
