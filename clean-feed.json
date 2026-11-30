@@ -3,6 +3,273 @@
  "releases": [
   {
    "format": 1,
+   "stamp": "20261130b",
+   "date": "2026-11-30",
+   "notes": "https://github.com/dvanarkel/clean-dva/releases/tag/20261130b",
+   "files": [
+    {
+     "name": "clean-macos_arm64-20261130b.tar.gz",
+     "kind": "toolchain",
+     "target": "macos_arm64",
+     "hosts": [
+      "macos-arm64"
+     ],
+     "root": "clean",
+     "description": "macOS 11 or newer on Apple silicon (arm64)",
+     "size": 4482006,
+     "sha256": "0fa2dd21212be8aa7ed8db372174de0dc71c69d55850af2d7fb1cc0b4abfc5df",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261130b/clean-macos_arm64-20261130b.tar.gz"
+    },
+    {
+     "name": "clean-macos_arm64_old-20261130b.tar.gz",
+     "kind": "toolchain",
+     "target": "macos_arm64_old",
+     "hosts": [
+      "macos-arm64"
+     ],
+     "root": "clean",
+     "description": "macOS 11 or newer on Apple silicon (arm64), old array layout",
+     "size": 4398314,
+     "sha256": "e88f550f306dbdc208372612856cca9f9f4d2e25a3a8f8dfe38082112cb47189",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261130b/clean-macos_arm64_old-20261130b.tar.gz"
+    },
+    {
+     "name": "clean-macos_x64-20261130b.tar.gz",
+     "kind": "toolchain",
+     "target": "macos_x64",
+     "hosts": [
+      "macos-x64",
+      "macos-arm64-rosetta"
+     ],
+     "root": "clean",
+     "description": "macOS 11 or newer on Intel (x86-64), or on Apple silicon under Rosetta 2",
+     "size": 5363525,
+     "sha256": "302766801ba2bb7017c16b69bd3ba93536c7ba96a00e0dad01f559d4d8edad71",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261130b/clean-macos_x64-20261130b.tar.gz"
+    },
+    {
+     "name": "clean-linux_arm64-20261130b.tar.gz",
+     "kind": "toolchain",
+     "target": "linux_arm64",
+     "hosts": [
+      "linux-arm64-glibc"
+     ],
+     "root": "clean",
+     "description": "Linux on arm64 (aarch64) with glibc 2.35 or newer",
+     "size": 3704652,
+     "sha256": "04ba8d666c26b242aec3d0a165f7b74777d3b20168d27edaec89dc538f2f3da0",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261130b/clean-linux_arm64-20261130b.tar.gz"
+    },
+    {
+     "name": "clean-linux_arm64_old-20261130b.tar.gz",
+     "kind": "toolchain",
+     "target": "linux_arm64_old",
+     "hosts": [
+      "linux-arm64-glibc"
+     ],
+     "root": "clean",
+     "description": "Linux on arm64 (aarch64) with glibc 2.35 or newer, old array layout",
+     "size": 3582587,
+     "sha256": "da1de5de88910cce3744ce8a49bbb5835813aa3c55650b4e1b04f518b50a2c03",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261130b/clean-linux_arm64_old-20261130b.tar.gz"
+    },
+    {
+     "name": "clean-linux_arm64_musl-20261130b.tar.gz",
+     "kind": "toolchain",
+     "target": "linux_arm64_musl",
+     "hosts": [
+      "linux-arm64-musl"
+     ],
+     "root": "clean",
+     "description": "Linux on arm64 (aarch64) with musl libc (Alpine Linux 3.20 or similar)",
+     "size": 3720584,
+     "sha256": "06fe4817e41d0a5eeb8124e82c9cac264c209364261aaa59363da58d0246e5fa",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261130b/clean-linux_arm64_musl-20261130b.tar.gz"
+    },
+    {
+     "name": "clean-linux_x64-20261130b.tar.gz",
+     "kind": "toolchain",
+     "target": "linux_x64",
+     "hosts": [
+      "linux-x64-musl"
+     ],
+     "root": "clean",
+     "description": "Linux on x86-64 with musl libc (Alpine Linux 3.20 or similar)",
+     "size": 3919181,
+     "sha256": "e6c19137163b377a68ebe7ea634ec8fa1887a00108136217ae23dfc1b9d1a326",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261130b/clean-linux_x64-20261130b.tar.gz"
+    },
+    {
+     "name": "clean-linux_x64_glibc-20261130b.tar.gz",
+     "kind": "toolchain",
+     "target": "linux_x64_glibc",
+     "hosts": [
+      "linux-x64-glibc"
+     ],
+     "root": "clean",
+     "description": "Linux on x86-64 with glibc 2.35 or newer",
+     "size": 3926648,
+     "sha256": "1b76d5cbf07e75c4bf8cdff4cd38750c4d5b67e7d75cd6de8200feb13818869f",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261130b/clean-linux_x64_glibc-20261130b.tar.gz"
+    },
+    {
+     "name": "clean-windows_x64-20261130b.zip",
+     "kind": "toolchain",
+     "target": "windows_x64",
+     "hosts": [
+      "windows-x64",
+      "windows-arm64"
+     ],
+     "root": "clean",
+     "description": "Windows 10/11 on x86-64",
+     "size": 6025065,
+     "sha256": "a0833fc6c9245f09bcb7e6bef5ddcc21c5ff9c7217bd902a2137e85b403eb12e",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261130b/clean-windows_x64-20261130b.zip"
+    },
+    {
+     "name": "clean-windows_arm64-20261130b.zip",
+     "kind": "toolchain",
+     "target": "windows_arm64",
+     "hosts": [
+      "windows-arm64"
+     ],
+     "root": "clean",
+     "description": "Windows 11 on arm64",
+     "size": 4782897,
+     "sha256": "3de8c946e11f1349f0e4a7842935e84176de1fdfdfdcac55260331074adf4f4b",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261130b/clean-windows_arm64-20261130b.zip"
+    },
+    {
+     "name": "clean-target-macos_arm64-20261130b.tar.gz",
+     "kind": "target",
+     "target": "macos_arm64",
+     "root": "targets/macos_arm64",
+     "size": 972108,
+     "sha256": "d0b5e61e3c5ae8a8085166b07b8bdbb36dd59c1da55819ea7aa0b80c78919e3a",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261130b/clean-target-macos_arm64-20261130b.tar.gz"
+    },
+    {
+     "name": "clean-target-macos_x64-20261130b.tar.gz",
+     "kind": "target",
+     "target": "macos_x64",
+     "root": "targets/macos_x64",
+     "size": 1470316,
+     "sha256": "d3dda060b6bde9994c8125ffce44cf4cd9029761b60e891959632111874059bb",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261130b/clean-target-macos_x64-20261130b.tar.gz"
+    },
+    {
+     "name": "clean-target-linux_arm64-20261130b.tar.gz",
+     "kind": "target",
+     "target": "linux_arm64",
+     "root": "targets/linux_arm64",
+     "needs": [
+      "lld"
+     ],
+     "size": 3320777,
+     "sha256": "d5cb3966a8c559194bf150484401da87fcd81e8036d4d6856507ac7ca6cf8cd7",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261130b/clean-target-linux_arm64-20261130b.tar.gz"
+    },
+    {
+     "name": "clean-target-linux_x64-20261130b.tar.gz",
+     "kind": "target",
+     "target": "linux_x64",
+     "root": "targets/linux_x64",
+     "needs": [
+      "lld"
+     ],
+     "size": 4049332,
+     "sha256": "1c9c6d57ecc9a2b2d88a190afc0345f314cecd3a533dce9440e30bacffabee18",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261130b/clean-target-linux_x64-20261130b.tar.gz"
+    },
+    {
+     "name": "clean-target-windows_arm64-20261130b.tar.gz",
+     "kind": "target",
+     "target": "windows_arm64",
+     "root": "targets/windows_arm64",
+     "needs": [
+      "lld"
+     ],
+     "size": 2395572,
+     "sha256": "126199494b1755f7d6643e20f47c1206a7905db64bb233e3126077a37ab4ff37",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261130b/clean-target-windows_arm64-20261130b.tar.gz"
+    },
+    {
+     "name": "clean-target-windows_x64-20261130b.tar.gz",
+     "kind": "target",
+     "target": "windows_x64",
+     "root": "targets/windows_x64",
+     "needs": [
+      "lld"
+     ],
+     "size": 2711489,
+     "sha256": "743b91a02933e534c4212f70af37bfc0d7d6ad52e5dc350b5fc0fa33a05569e3",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261130b/clean-target-windows_x64-20261130b.tar.gz"
+    },
+    {
+     "name": "clean-tool-lld-20261130b.tar.gz",
+     "kind": "tool",
+     "target": "lld",
+     "hosts": [
+      "macos-arm64",
+      "macos-x64"
+     ],
+     "root": "llvm",
+     "provides": [
+      "lld"
+     ],
+     "description": "lld, the linker of the Linux and Windows targets (the cross package's), for lib/llvm",
+     "size": 65333722,
+     "sha256": "51bed1497409c474a3877b194202474539c7ff9b3aa520392fe624a83ca86c48",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261130b/clean-tool-lld-20261130b.tar.gz"
+    },
+    {
+     "name": "Clyde-0.2-20261130b.zip",
+     "kind": "clyde",
+     "version": "0.2",
+     "build": "20261130b",
+     "bundle_id": "org.clean.clyde",
+     "min_macos": "26.0",
+     "hosts": [
+      "macos-arm64"
+     ],
+     "root": "Clyde.app",
+     "description": "Clyde, the Clean IDE for macOS (updates itself from this feed)",
+     "clm_api": [
+      11,
+      18
+     ],
+     "size": 7199121,
+     "sha256": "3cd092a2f14bfcb0740be5ae69f4bd1943fcba1d666c2a0ece6ff426f2d3a115",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261130b/Clyde-0.2-20261130b.zip"
+    },
+    {
+     "name": "clean-macos-cross-20261130b.tar.gz",
+     "kind": "cross",
+     "target": "macos_arm64",
+     "hosts": [
+      "macos-arm64",
+      "macos-x64"
+     ],
+     "root": "clean",
+     "provides": [
+      "lld",
+      "target:macos_arm64",
+      "target:macos_x64",
+      "target:linux_arm64",
+      "target:linux_x64",
+      "target:windows_arm64",
+      "target:windows_x64"
+     ],
+     "description": "Universal macOS installation with lld and every target installed",
+     "size": 73897632,
+     "sha256": "b662a43a24178be58199be41b05ca274e047a1ffda455992babde42fc6012839",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261130b/clean-macos-cross-20261130b.tar.gz"
+    }
+   ],
+   "clm_api": 18
+  },
+  {
+   "format": 1,
    "stamp": "20261130",
    "date": "2026-11-30",
    "notes": "https://github.com/dvanarkel/clean-dva/releases/tag/20261130",
