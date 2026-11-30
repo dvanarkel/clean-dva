@@ -10,7 +10,7 @@ labels: beta
 **How to make it happen** (the smallest program or steps, if you have them):
 
 
-**Versions**
+**Versions** (Clyde 20261130c and later: Help > Copy Version Information, then paste here)
 - Clyde (Clyde > About Clyde):
 - Clean release (Settings, or the first line of clean/RELEASE):
 - Mac (Apple silicon or Intel) and macOS version:
