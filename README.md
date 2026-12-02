@@ -118,6 +118,12 @@ Windows (Clyde is the IDE here, on macOS).
 Linux and Windows targets (cross builds) are in Settings > Targets: Install
 brings the target and lld, its linker.
 
+## Documentation
+
+Every package has user guides in `clean/doc` (from release F on): installing and updating,
+building with clm, Clyde, moving a project from Clean 3.1, and C libraries with clean-bindgen.
+`man clm` and the other manual pages are the reference for each tool.
+
 ## On the command line
 
 Two ways:
