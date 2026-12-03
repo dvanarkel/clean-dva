@@ -3,6 +3,647 @@
  "releases": [
   {
    "format": 1,
+   "stamp": "20261203",
+   "date": "2026-12-03",
+   "notes": "https://github.com/dvanarkel/clean-dva/releases/tag/20261203",
+   "files": [
+    {
+     "name": "clean-macos_arm64-20261203.tar.gz",
+     "kind": "toolchain",
+     "target": "macos_arm64",
+     "hosts": [
+      "macos-arm64"
+     ],
+     "root": "clean",
+     "description": "macOS 11 or newer on Apple silicon (arm64)",
+     "size": 5677576,
+     "sha256": "ca7cc4ccffea8d8dfe5196bcbff5eb42631d4da544b48ac7348d559a365e1f5a",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261203/clean-macos_arm64-20261203.tar.gz"
+    },
+    {
+     "name": "clean-macos_arm64_old-20261203.tar.gz",
+     "kind": "toolchain",
+     "target": "macos_arm64_old",
+     "hosts": [
+      "macos-arm64"
+     ],
+     "root": "clean",
+     "description": "macOS 11 or newer on Apple silicon (arm64), old array layout",
+     "size": 4401050,
+     "sha256": "adb67ff14b9db457686bb6b48fa4da331359d7957a655370c40f6b0dfbc7331d",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261203/clean-macos_arm64_old-20261203.tar.gz"
+    },
+    {
+     "name": "clean-macos_arm64e-20261203.tar.gz",
+     "kind": "toolchain",
+     "target": "macos_arm64e",
+     "hosts": [
+      "macos-arm64"
+     ],
+     "root": "clean",
+     "description": "macOS 26 or newer on Apple silicon, arm64e programs (pointer authentication)",
+     "size": 5252153,
+     "sha256": "836b5d948659d272d1858a56d1104bc708db8d5f92589c7b280483fdd8070a7d",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261203/clean-macos_arm64e-20261203.tar.gz"
+    },
+    {
+     "name": "clean-macos_x64-20261203.tar.gz",
+     "kind": "toolchain",
+     "target": "macos_x64",
+     "hosts": [
+      "macos-x64",
+      "macos-arm64-rosetta"
+     ],
+     "root": "clean",
+     "description": "macOS 11 or newer on Intel (x86-64), or on Apple silicon under Rosetta 2",
+     "size": 6168270,
+     "sha256": "9cbd84c413e7348cb76cdac7a14714b16fe1cf1465c5e97f324bfbc02558ec70",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261203/clean-macos_x64-20261203.tar.gz"
+    },
+    {
+     "name": "clean-linux_arm64-20261203.tar.gz",
+     "kind": "toolchain",
+     "target": "linux_arm64",
+     "hosts": [
+      "linux-arm64-glibc"
+     ],
+     "root": "clean",
+     "description": "Linux on arm64 (aarch64) with glibc 2.35 or newer",
+     "size": 4694204,
+     "sha256": "1a6f5f4f789968d02d06710238e8b37b22a1361ef8dd74886b0cdab610c61ed2",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261203/clean-linux_arm64-20261203.tar.gz"
+    },
+    {
+     "name": "clean-linux_arm64_old-20261203.tar.gz",
+     "kind": "toolchain",
+     "target": "linux_arm64_old",
+     "hosts": [
+      "linux-arm64-glibc"
+     ],
+     "root": "clean",
+     "description": "Linux on arm64 (aarch64) with glibc 2.35 or newer, old array layout",
+     "size": 3506720,
+     "sha256": "92dc04004ad2d3f57fc1380f1274bee059dc07c5c79a6ed4ddfe3b40d60759bb",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261203/clean-linux_arm64_old-20261203.tar.gz"
+    },
+    {
+     "name": "clean-linux_arm64_musl-20261203.tar.gz",
+     "kind": "toolchain",
+     "target": "linux_arm64_musl",
+     "hosts": [
+      "linux-arm64-musl",
+      "linux-arm64-glibc"
+     ],
+     "root": "clean",
+     "description": "Linux on arm64 (aarch64) with statically linked tools: any distribution, glibc or musl",
+     "size": 5605131,
+     "sha256": "97c5697962d7d7216825b333b9e787eda42a19413133b6a0427616c9310b9e74",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261203/clean-linux_arm64_musl-20261203.tar.gz"
+    },
+    {
+     "name": "clean-linux_x64-20261203.tar.gz",
+     "kind": "toolchain",
+     "target": "linux_x64",
+     "hosts": [
+      "linux-x64-musl",
+      "linux-x64-glibc"
+     ],
+     "root": "clean",
+     "description": "Linux on x86-64 with statically linked tools: any distribution, glibc or musl",
+     "size": 5439403,
+     "sha256": "7583b52e1bf9798bf8606015b1f8c28a21bd6c72810647556220d1b5794023bc",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261203/clean-linux_x64-20261203.tar.gz"
+    },
+    {
+     "name": "clean-linux_x64_glibc-20261203.tar.gz",
+     "kind": "toolchain",
+     "target": "linux_x64_glibc",
+     "hosts": [
+      "linux-x64-glibc"
+     ],
+     "root": "clean",
+     "description": "Linux on x86-64 with glibc 2.35 or newer",
+     "size": 4803034,
+     "sha256": "da5fd1e7f60bfe3531b8a2b3c3279ad54c5e27671b01c48a3eec899b8b080233",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261203/clean-linux_x64_glibc-20261203.tar.gz"
+    },
+    {
+     "name": "clean-windows_x64-20261203.zip",
+     "kind": "toolchain",
+     "target": "windows_x64",
+     "hosts": [
+      "windows-x64",
+      "windows-arm64"
+     ],
+     "root": "clean",
+     "description": "Windows 10/11 on x86-64",
+     "size": 8666341,
+     "sha256": "1eda447e57cabf2318e390355cc54f8146d0edd8829679524ec4d4c910316ac9",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261203/clean-windows_x64-20261203.zip"
+    },
+    {
+     "name": "clean-windows_arm64-20261203.zip",
+     "kind": "toolchain",
+     "target": "windows_arm64",
+     "hosts": [
+      "windows-arm64"
+     ],
+     "root": "clean",
+     "description": "Windows 11 on arm64",
+     "size": 7179847,
+     "sha256": "9f9045015fa43c97b879d2f27408618c18b54f1b0b96374a344b0f7e3fb0f00e",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261203/clean-windows_arm64-20261203.zip"
+    },
+    {
+     "name": "clean-target-macos_arm64-20261203.tar.gz",
+     "kind": "target",
+     "target": "macos_arm64",
+     "root": "targets/macos_arm64",
+     "size": 1146166,
+     "sha256": "2801a8393911de7dcf0a9c7aa68d213064c897c802bd134f48241aa943136056",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261203/clean-target-macos_arm64-20261203.tar.gz"
+    },
+    {
+     "name": "clean-target-macos_x64-20261203.tar.gz",
+     "kind": "target",
+     "target": "macos_x64",
+     "root": "targets/macos_x64",
+     "size": 1457215,
+     "sha256": "39859c02ade9237e98f67bdba4c485be75fb124cb30438da65533927988e0ebb",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261203/clean-target-macos_x64-20261203.tar.gz"
+    },
+    {
+     "name": "clean-target-linux_arm64-20261203.tar.gz",
+     "kind": "target",
+     "target": "linux_arm64",
+     "root": "targets/linux_arm64",
+     "needs": [
+      "lld"
+     ],
+     "size": 3672907,
+     "sha256": "136b3225c58072d08441a89137ef4d813d2a2f4ae931e295219c32a7ce09c1dc",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261203/clean-target-linux_arm64-20261203.tar.gz"
+    },
+    {
+     "name": "clean-target-linux_x64-20261203.tar.gz",
+     "kind": "target",
+     "target": "linux_x64",
+     "root": "targets/linux_x64",
+     "needs": [
+      "lld"
+     ],
+     "size": 4251551,
+     "sha256": "725cf294786a662b3b5e1bffff494b42938df0e59d25a7e94c07d619e0c86d66",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261203/clean-target-linux_x64-20261203.tar.gz"
+    },
+    {
+     "name": "clean-target-windows_arm64-20261203.tar.gz",
+     "kind": "target",
+     "target": "windows_arm64",
+     "root": "targets/windows_arm64",
+     "needs": [
+      "lld"
+     ],
+     "size": 2721861,
+     "sha256": "4abfeb5e00d8a467b33a418ea4dd0262c3b53441120d93dcfd90c6b2a4fe09b2",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261203/clean-target-windows_arm64-20261203.tar.gz"
+    },
+    {
+     "name": "clean-target-windows_x64-20261203.tar.gz",
+     "kind": "target",
+     "target": "windows_x64",
+     "root": "targets/windows_x64",
+     "needs": [
+      "lld"
+     ],
+     "size": 2956530,
+     "sha256": "e0673ff3fd7c0268319c1493009d23c50f9cea718ddf425925430a34f8f7acff",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261203/clean-target-windows_x64-20261203.tar.gz"
+    },
+    {
+     "name": "clean-target-macos_arm64e-20261203.tar.gz",
+     "kind": "target",
+     "target": "macos_arm64e",
+     "root": "targets/macos_arm64e",
+     "size": 1023165,
+     "sha256": "e40d55e5d1f12bdeec6d34b99774d1295bcbdbd439c0479e573046bc92c1a632",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261203/clean-target-macos_arm64e-20261203.tar.gz"
+    },
+    {
+     "name": "clean-lib-options-20261203.tar.gz",
+     "kind": "library",
+     "target": "options",
+     "root": "options",
+     "needs": [],
+     "description": "the options library (clm -IL options), for clean/lib",
+     "size": 4065,
+     "sha256": "9037035ca8188e561ae24278a82d75f7931556253c10b17a8f7871232e011fcb",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261203/clean-lib-options-20261203.tar.gz"
+    },
+    {
+     "name": "clean-lib-language-20261203.tar.gz",
+     "kind": "library",
+     "target": "language",
+     "root": "language",
+     "needs": [],
+     "description": "the language library (clm -IL language), for clean/lib",
+     "size": 1709,
+     "sha256": "046c789ad8b78754799488b020d2c8655428b749ec89875d4c1f2493e4fc83bd",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261203/clean-lib-language-20261203.tar.gz"
+    },
+    {
+     "name": "clean-lib-test-20261203.tar.gz",
+     "kind": "library",
+     "target": "test",
+     "root": "test",
+     "needs": [
+      "options"
+     ],
+     "description": "the test library (clm -IL test), for clean/lib",
+     "size": 4640,
+     "sha256": "953adce8b92d232d5e51e3996c16a71f1d12408de4287d4d96a24e4c63d03bd6",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261203/clean-lib-test-20261203.tar.gz"
+    },
+    {
+     "name": "clean-lib-generic-diff-20261203.tar.gz",
+     "kind": "library",
+     "target": "generic-diff",
+     "root": "generic-diff",
+     "needs": [],
+     "description": "the generic-diff library (clm -IL generic-diff), for clean/lib",
+     "size": 3198,
+     "sha256": "6fcbfe99db55d050171aa6b7c924569d37259561b03d9598beb400a9d3dd7c87",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261203/clean-lib-generic-diff-20261203.tar.gz"
+    },
+    {
+     "name": "clean-lib-gast-20261203.tar.gz",
+     "kind": "library",
+     "target": "gast",
+     "root": "gast",
+     "needs": [
+      "language",
+      "options",
+      "test"
+     ],
+     "description": "the gast library (clm -IL gast), for clean/lib",
+     "size": 31845,
+     "sha256": "31f1ca94d9cd24aefd81c3645d8979d2a2a45d12cfde03bbe0dbc88668052374",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261203/clean-lib-gast-20261203.tar.gz"
+    },
+    {
+     "name": "clean-lib-parser-combinators-20261203.tar.gz",
+     "kind": "library",
+     "target": "parser-combinators",
+     "root": "parser-combinators",
+     "needs": [],
+     "description": "the parser-combinators library (clm -IL parser-combinators), for clean/lib",
+     "size": 19108,
+     "sha256": "64f938a9400d5d11355229cfb4b111eff50a1d719393222fb5e7b34f9ba5773d",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261203/clean-lib-parser-combinators-20261203.tar.gz"
+    },
+    {
+     "name": "clean-lib-getopt-20261203.tar.gz",
+     "kind": "library",
+     "target": "getopt",
+     "root": "getopt",
+     "needs": [],
+     "description": "the getopt library (clm -IL getopt), for clean/lib",
+     "size": 5550,
+     "sha256": "8885c4a57a458c9a5b3dcffd19743ffb9ce40911d8b86c39f9edf649ade06bf9",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261203/clean-lib-getopt-20261203.tar.gz"
+    },
+    {
+     "name": "clean-lib-integer-20261203.tar.gz",
+     "kind": "library",
+     "target": "integer",
+     "root": "integer",
+     "needs": [],
+     "description": "the integer library (clm -IL integer), for clean/lib",
+     "size": 42228,
+     "sha256": "a269996a0be9c45d7ce5032dc5682120a9229a6b9e1e1f4cfd802871afd04484",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261203/clean-lib-integer-20261203.tar.gz"
+    },
+    {
+     "name": "clean-lib-base64-20261203.tar.gz",
+     "kind": "library",
+     "target": "base64",
+     "root": "base64",
+     "needs": [],
+     "description": "the base64 library (clm -IL base64), for clean/lib",
+     "size": 4154,
+     "sha256": "677c700b35e64e961e1c8d555ecc6426e71957c01eb1aa8eb4cb106998c22c6a",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261203/clean-lib-base64-20261203.tar.gz"
+    },
+    {
+     "name": "clean-lib-csv-20261203.tar.gz",
+     "kind": "library",
+     "target": "csv",
+     "root": "csv",
+     "needs": [],
+     "description": "the csv library (clm -IL csv), for clean/lib",
+     "size": 3245,
+     "sha256": "1f4f1a3b86cf63cd7fcd64aa18bd53e4e85edd5b9ca27a257d0d5cbf8686f7f9",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261203/clean-lib-csv-20261203.tar.gz"
+    },
+    {
+     "name": "clean-lib-html-20261203.tar.gz",
+     "kind": "library",
+     "target": "html",
+     "root": "html",
+     "needs": [
+      "gast",
+      "language",
+      "options",
+      "test"
+     ],
+     "description": "the html library (clm -IL html), for clean/lib",
+     "size": 15903,
+     "sha256": "1d9f372916f8f8240585f6294f2b88c09dcb64df12d028c39d47cdc41b544400",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261203/clean-lib-html-20261203.tar.gz"
+    },
+    {
+     "name": "clean-lib-http-20261203.tar.gz",
+     "kind": "library",
+     "target": "http",
+     "root": "http",
+     "needs": [
+      "parser-combinators"
+     ],
+     "description": "the http library (clm -IL http), for clean/lib",
+     "size": 15652,
+     "sha256": "e70ea8919409e31c834fb0ad28d2541f4b1d86976bbd742c5c3be4e22acbb65c",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261203/clean-lib-http-20261203.tar.gz"
+    },
+    {
+     "name": "clean-lib-xml-20261203.tar.gz",
+     "kind": "library",
+     "target": "xml",
+     "root": "xml",
+     "needs": [
+      "gast",
+      "language",
+      "options",
+      "test"
+     ],
+     "description": "the xml library (clm -IL xml), for clean/lib",
+     "size": 20541,
+     "sha256": "4032837f1d583c4209dead604a8d54d2f71152054688e91640e039bbc6fca754",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261203/clean-lib-xml-20261203.tar.gz"
+    },
+    {
+     "name": "clean-lib-graphviz-20261203.tar.gz",
+     "kind": "library",
+     "target": "graphviz",
+     "root": "graphviz",
+     "needs": [],
+     "description": "the graphviz library (clm -IL graphviz), for clean/lib",
+     "size": 6831,
+     "sha256": "d099c2b49d531f63e270d52aac05b3c903baead60c5064ce792dfeada94f361e",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261203/clean-lib-graphviz-20261203.tar.gz"
+    },
+    {
+     "name": "clean-lib-geometry-20261203.tar.gz",
+     "kind": "library",
+     "target": "geometry",
+     "root": "geometry",
+     "needs": [],
+     "description": "the geometry library (clm -IL geometry), for clean/lib",
+     "size": 2474,
+     "sha256": "4f9a6455523040ead895e0ccbbdb66b00869972114ef06c70da04c9fecb63634",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261203/clean-lib-geometry-20261203.tar.gz"
+    },
+    {
+     "name": "clean-lib-gencons-20261203.tar.gz",
+     "kind": "library",
+     "target": "gencons",
+     "root": "gencons",
+     "needs": [],
+     "description": "the gencons library (clm -IL gencons), for clean/lib",
+     "size": 2969,
+     "sha256": "0483bf06a52f49ea991c1d21d1bd89e24e30afa24d75d189b61450ac0fe52492",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261203/clean-lib-gencons-20261203.tar.gz"
+    },
+    {
+     "name": "clean-lib-generic-binary-encoding-20261203.tar.gz",
+     "kind": "library",
+     "target": "generic-binary-encoding",
+     "root": "generic-binary-encoding",
+     "needs": [],
+     "description": "the generic-binary-encoding library (clm -IL generic-binary-encoding), for clean/lib",
+     "size": 33862,
+     "sha256": "7464fc03a427959b360e2f8a167b111b10cc02f627450109eb76a0cd3536dc50",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261203/clean-lib-generic-binary-encoding-20261203.tar.gz"
+    },
+    {
+     "name": "clean-lib-gentype-20261203.tar.gz",
+     "kind": "library",
+     "target": "gentype",
+     "root": "gentype",
+     "needs": [],
+     "description": "the gentype library (clm -IL gentype), for clean/lib",
+     "size": 17347,
+     "sha256": "55d1bf3739a30ca7726ab221243656a7902c5cf521cb9bb0c92d0271b851ee00",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261203/clean-lib-gentype-20261203.tar.gz"
+    },
+    {
+     "name": "clean-lib-yaml-20261203.tar.gz",
+     "kind": "library",
+     "target": "yaml",
+     "root": "yaml",
+     "needs": [],
+     "description": "the yaml library (clm -IL yaml), for clean/lib; licence GPL-3.0, which covers every program that uses it",
+     "size": 36172,
+     "sha256": "87886c27735677b00819bbba24f83b2c583d486c5ec2e237ccb8dffd9fc3b4ee",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261203/clean-lib-yaml-20261203.tar.gz"
+    },
+    {
+     "name": "clean-lib-regex-20261203.tar.gz",
+     "kind": "library",
+     "target": "regex",
+     "root": "regex",
+     "needs": [],
+     "description": "the regex library (clm -IL regex), for clean/lib; licence AGPL-3.0, which covers every program that uses it",
+     "size": 22378,
+     "sha256": "64fc632b91da92c938e9104977e4ecacae28b3a5e4c0c2fef93a1695d2bba386",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261203/clean-lib-regex-20261203.tar.gz"
+    },
+    {
+     "name": "clean-lib-spdx-licenses-20261203.tar.gz",
+     "kind": "library",
+     "target": "spdx-licenses",
+     "root": "spdx-licenses",
+     "needs": [],
+     "description": "the spdx-licenses library (clm -IL spdx-licenses), for clean/lib",
+     "size": 45465,
+     "sha256": "58f4d4726798c1ab83b2ed31a7602c1328d85725e9080155257dd6c780ab8bec",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261203/clean-lib-spdx-licenses-20261203.tar.gz"
+    },
+    {
+     "name": "clean-lib-lib-compiler-20261203.tar.gz",
+     "kind": "library",
+     "target": "lib-compiler",
+     "root": "lib-compiler",
+     "needs": [],
+     "description": "the lib-compiler library (clm -IL lib-compiler), for clean/lib",
+     "size": 698008,
+     "sha256": "4fd701c7f021ee7114081e3d5666015b3b2856f52a7ed2ffee79cd9fdab61dc3",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261203/clean-lib-lib-compiler-20261203.tar.gz"
+    },
+    {
+     "name": "clean-lib-clean-types-20261203.tar.gz",
+     "kind": "library",
+     "target": "clean-types",
+     "root": "clean-types",
+     "needs": [
+      "lib-compiler",
+      "graphviz",
+      "parser-combinators"
+     ],
+     "description": "the clean-types library (clm -IL clean-types), for clean/lib",
+     "size": 24498,
+     "sha256": "c604d46b6cde37eddca30367dac9b9cfa232987753feb01a9828eeb251e278d5",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261203/clean-lib-clean-types-20261203.tar.gz"
+    },
+    {
+     "name": "clean-lib-clean-parser-20261203.tar.gz",
+     "kind": "library",
+     "target": "clean-parser",
+     "root": "clean-parser",
+     "needs": [
+      "lib-compiler"
+     ],
+     "description": "the clean-parser library (clm -IL clean-parser), for clean/lib",
+     "size": 8115,
+     "sha256": "3206653257ed0f904ada17646c5940b5ef0666ffc0e0d221f7baa7ae442ce19c",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261203/clean-lib-clean-parser-20261203.tar.gz"
+    },
+    {
+     "name": "clean-lib-clean-module-finder-20261203.tar.gz",
+     "kind": "library",
+     "target": "clean-module-finder",
+     "root": "clean-module-finder",
+     "needs": [
+      "clean-parser",
+      "lib-compiler",
+      "options"
+     ],
+     "description": "the clean-module-finder library (clm -IL clean-module-finder), for clean/lib",
+     "size": 2909,
+     "sha256": "e11c38cddfd6d62ac04ff467557859426aa551d4e3b1eebc0ee30e68e2019521",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261203/clean-lib-clean-module-finder-20261203.tar.gz"
+    },
+    {
+     "name": "clean-lib-clean-pretty-printer-20261203.tar.gz",
+     "kind": "library",
+     "target": "clean-pretty-printer",
+     "root": "clean-pretty-printer",
+     "needs": [
+      "lib-compiler"
+     ],
+     "description": "the clean-pretty-printer library (clm -IL clean-pretty-printer), for clean/lib",
+     "size": 9569,
+     "sha256": "002d3a5de9707b9f6e32ae683ed0bd8932d5e8bcdf8740546adc84a51c75c54c",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261203/clean-lib-clean-pretty-printer-20261203.tar.gz"
+    },
+    {
+     "name": "clean-lib-clean-doc-20261203.tar.gz",
+     "kind": "library",
+     "target": "clean-doc",
+     "root": "clean-doc",
+     "needs": [
+      "clean-types",
+      "graphviz",
+      "language",
+      "lib-compiler",
+      "parser-combinators"
+     ],
+     "description": "the clean-doc library (clm -IL clean-doc), for clean/lib",
+     "size": 8821,
+     "sha256": "97b137f667f0ffdc2e3a431e19dbca12f27bab1e38063c8031603ea62adcb410",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261203/clean-lib-clean-doc-20261203.tar.gz"
+    },
+    {
+     "name": "clean-tool-lld-20261203.tar.gz",
+     "kind": "tool",
+     "target": "lld",
+     "hosts": [
+      "macos-arm64",
+      "macos-x64"
+     ],
+     "root": "llvm",
+     "provides": [
+      "lld"
+     ],
+     "description": "lld, the linker of the Linux and Windows targets (the cross package's), for lib/llvm",
+     "size": 65333731,
+     "sha256": "ea5eae2586669d4d608107a8d34656d8ac48d2d94ad973bbf016d0a04484960e",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261203/clean-tool-lld-20261203.tar.gz"
+    },
+    {
+     "name": "clean-tool-mingw-headers-20261203.tar.gz",
+     "kind": "tool",
+     "target": "mingw-headers",
+     "hosts": [
+      "macos-arm64",
+      "macos-x64"
+     ],
+     "root": "mingw-headers",
+     "provides": [
+      "mingw-headers"
+     ],
+     "description": "the complete mingw-w64 headers (windows.h, ...), for C glue of the Windows targets, for lib/mingw-headers",
+     "size": 12948682,
+     "sha256": "4cdf7b491ac0fad17d4fb31f0371aaf739cb12134ee809f149888996c53fa77f",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261203/clean-tool-mingw-headers-20261203.tar.gz"
+    },
+    {
+     "name": "Clyde-0.2-20261203.zip",
+     "kind": "clyde",
+     "version": "0.2",
+     "build": "20261203",
+     "bundle_id": "org.clean.clyde",
+     "min_macos": "26.0",
+     "hosts": [
+      "macos-arm64"
+     ],
+     "root": "Clyde.app",
+     "description": "Clyde, the Clean IDE for macOS (updates itself from this feed)",
+     "clm_api": [
+      19,
+      22
+     ],
+     "size": 7451176,
+     "sha256": "982ede1c3a8ffcf09ef1de05cc5a031e730d073757e252b521beda831a9359d7",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261203/Clyde-0.2-20261203.zip"
+    },
+    {
+     "name": "clean-macos-cross-20261203.tar.gz",
+     "kind": "cross",
+     "target": "macos_arm64",
+     "hosts": [
+      "macos-arm64",
+      "macos-x64"
+     ],
+     "root": "clean",
+     "provides": [
+      "lld",
+      "target:macos_arm64",
+      "target:macos_x64",
+      "target:linux_arm64",
+      "target:linux_x64",
+      "target:windows_arm64",
+      "target:windows_x64"
+     ],
+     "description": "Universal macOS installation with lld and every target installed",
+     "size": 75089642,
+     "sha256": "5dfe123f43dbc24ebaeabe3288b369236da51aaf30dc1f8c68502606695453d7",
+     "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261203/clean-macos-cross-20261203.tar.gz"
+    }
+   ],
+   "clm_api": 22
+  },
+  {
+   "format": 1,
    "stamp": "20261202",
    "date": "2026-12-02",
    "notes": "https://github.com/dvanarkel/clean-dva/releases/tag/20261202",
