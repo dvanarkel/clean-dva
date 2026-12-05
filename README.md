@@ -15,6 +15,45 @@ The files of every release, with their checksums, are on
 **[dvanarkel.github.io/clean-dva](https://dvanarkel.github.io/clean-dva/)** and
 under [Releases](https://github.com/dvanarkel/clean-dva/releases).
 
+## Which download?
+
+There are two ways to install, and the choice depends on your system:
+
+- **On a Mac with Clyde** (the IDE): download only Clyde. Clyde downloads and
+  installs the toolchain for your Mac itself. See
+  [Getting started on a Mac with Clyde](#getting-started-on-a-mac-with-clyde).
+- **On the command line** (a Mac without Clyde, Linux, Windows): download the
+  toolchain for your system, unpack it and put its `bin` folder on the PATH. See
+  [On a Mac, command line only](#on-a-mac-command-line-only),
+  [On Linux](#on-linux-preview) and [On Windows](#on-windows-preview).
+
+| Your system | Toolchain to download (`STAMP` is the release) | Other variants |
+|---|---|---|
+| macOS, Apple silicon | `clean-macos_arm64-STAMP.tar.gz` | `macos_arm64_old`, `macos_arm64e` |
+| macOS, Intel | `clean-macos_x64-STAMP.tar.gz` | |
+| Linux x86-64, any distribution | `clean-linux_x64-STAMP.tar.gz` | `linux_x64_glibc` |
+| Linux arm64, any distribution | `clean-linux_arm64_musl-STAMP.tar.gz` | `linux_arm64`, `linux_arm64_old` |
+| Windows x86-64 | `clean-windows_x64-STAMP.zip` | |
+| Windows arm64 | `clean-windows_arm64-STAMP.zip` | |
+
+The variants: `_old` uses Clean 3.1's array layout; `macos_arm64e` makes arm64e
+programs (pointer authentication, macOS 26 or newer); `linux_x64_glibc`,
+`linux_arm64` and `linux_arm64_old` have tools linked against glibc 2.35 or newer
+instead of statically.
+
+A release has these kinds of files (the Kind column on
+[the download page](https://dvanarkel.github.io/clean-dva/), which also says which
+system each file runs on and builds programs for):
+
+| Kind | Files | What it is |
+|---|---|---|
+| Clyde (the IDE) | `Clyde-VERSION-STAMP.zip` | Clyde.app for macOS 26 or newer on Apple silicon. It installs the toolchain itself, so with Clyde you need nothing else. |
+| Toolchain | `clean-SYSTEM-STAMP.tar.gz` / `.zip` | A complete Clean installation for the command line (clm, the compiler, code generator, runtime, StdEnv, Platform). It runs on the system in its name and builds programs for that system. |
+| macOS cross package | `clean-macos-cross-STAMP.tar.gz` | A Universal macOS toolchain with lld and every target installed: from a Mac, build for macOS, Linux and Windows. |
+| Target | `clean-target-NAME-STAMP.tar.gz` | An add-on for an installed toolchain that builds programs for another system (`clm -target NAME`). The Linux and Windows targets need lld, so a macOS toolchain; `wasm32_bc` (WebAssembly, interpreted) works with any toolchain; `clean-target-wasm32_wasi-HOST` (WebAssembly, compiled; also `-target wasm32_js` for browsers) is one archive per toolchain host and needs that host's clang and lld. |
+| Tool | `clean-tool-NAME-STAMP.tar.gz` | Add-ons for a macOS toolchain: lld (the linker of the Linux and Windows targets) and the mingw-w64 headers. |
+| Library | `clean-lib-NAME-STAMP.tar.gz` | An extra library (a Nitrile package) for `clean/lib`, the same on every system (`clm -IL NAME`). |
+
 ## How it differs from Clean 3.1 and from Nitrile
 
 The starting point is the Clean 3.1 toolchain and John van Groningen's compiler, code
@@ -76,7 +115,7 @@ the tools, plus Clyde, which is new.
 other packages above those layers. **Compared with Clean 3.1:** the Clean IDE and Object IO for
 Windows (Clyde is the IDE here, on macOS).
 
-## Getting started on a Mac
+## Getting started on a Mac with Clyde
 
 1. **Install Apple's Command Line Tools.** Clean programs are linked with the
    system linker, and the Debug view uses lldb. In Terminal:
@@ -118,28 +157,63 @@ Windows (Clyde is the IDE here, on macOS).
 Linux and Windows targets (cross builds) are in Settings > Targets: Install
 brings the target and lld, its linker.
 
+## On a Mac, command line only
+
+Clyde has a command line too: Clyde > Settings > Install Command Line Tool… puts
+a `clyde` command in a folder on your PATH. `clyde` is clm for the release Clyde
+uses: `clyde hello -o hello`; `clyde releases`, `clyde --release STAMP ...`,
+`clyde help`.
+
+Without Clyde:
+
+1. Install the Command Line Tools: `xcode-select --install`.
+2. Download the toolchain for your Mac: `clean-macos_arm64-STAMP.tar.gz` for
+   Apple silicon, `clean-macos_x64-STAMP.tar.gz` for Intel. The tools are signed
+   and notarized.
+3. Unpack it and put it on the PATH (add the export line to `~/.zshrc`):
+
+       tar -xzf clean-macos_arm64-STAMP.tar.gz -C ~
+       export CLEAN_HOME=$HOME/clean PATH=$HOME/clean/bin:$PATH
+
+4. `clm hello -o hello` builds the program. The package's `README.txt` has the details.
+
+To build for Linux or Windows from a Mac, use `clean-macos-cross-STAMP.tar.gz`
+(everything installed), or unpack a target archive and `clean-tool-lld-STAMP.tar.gz`
+in your toolchain's `clean/lib` (the release notes, Targets for cross builds, have the steps).
+
+## On Linux (preview)
+
+1. Install gcc, which clm links with: `sudo apt install gcc` (Debian, Ubuntu) or
+   `apk add gcc musl-dev` (Alpine).
+2. Download the toolchain: `clean-linux_x64-STAMP.tar.gz` (x86-64) or
+   `clean-linux_arm64_musl-STAMP.tar.gz` (arm64). Their tools are linked
+   statically, so they run on any distribution.
+3. Unpack it and put it on the PATH (add the export line to `~/.profile`):
+
+       tar -xzf clean-linux_x64-STAMP.tar.gz -C ~
+       export CLEAN_HOME=$HOME/clean PATH=$HOME/clean/bin:$PATH
+
+4. `clm hello -o hello` builds the program. The package's `README.txt` has the details.
+
+## On Windows (preview)
+
+1. Install [MSYS2](https://www.msys2.org) and in it the linker clm uses:
+   - x86-64: `pacman -S mingw-w64-x86_64-gcc`, and use the MINGW64 shell;
+   - arm64: `pacman -S mingw-w64-clang-aarch64-clang mingw-w64-clang-aarch64-lld`,
+     and use the CLANGARM64 shell.
+2. Download `clean-windows_x64-STAMP.zip` or `clean-windows_arm64-STAMP.zip` and
+   unzip it to `C:\` (gives `C:\clean`).
+3. In that MSYS2 shell (add the line to `~/.bashrc`):
+
+       export CLEAN_HOME=/c/clean PATH=/c/clean/bin:$PATH
+
+4. `clm hello -o hello` builds the program. The package's `README.txt` has the details.
+
 ## Documentation
 
 Every package has user guides in `clean/doc` (from release F on): installing and updating,
 building with clm, Clyde, moving a project from Clean 3.1, and C libraries with clean-bindgen.
 `man clm` and the other manual pages are the reference for each tool.
-
-## On the command line
-
-Two ways:
-
-- Clyde's `clyde` command: Clyde > Settings > Install Command Line Tool… puts a
-  link in a folder on your PATH. `clyde` is clm for the release Clyde uses:
-  `clyde hello -o hello`; `clyde releases`, `clyde --release STAMP ...`,
-  `clyde help`.
-- A toolchain package on its own (`clean-macos_arm64-STAMP.tar.gz`, or
-  `clean-macos_x64-...` for an Intel Mac): unpack it, set `CLEAN_HOME` to the
-  `clean` folder and put `clean/bin` on the PATH; its `README.txt` has the details.
-  `clm hello -o hello` then builds the program. The macOS tools are signed and
-  notarized.
-
-On Linux or Windows: the package for your platform (its `README.txt` says what it
-needs, for example gcc on Linux and MSYS2 on Windows).
 
 ## Updates
 
