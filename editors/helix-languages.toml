@@ -1,0 +1,14 @@
+# clyde-lsp in Helix: add to ~/.config/helix/languages.toml
+[language-server.clyde-lsp]
+command = "clyde-lsp"                # or the full path to it
+config = { searchPaths = [] }       # your source folders; CLEAN_HOME's StdEnv is searched anyway
+
+[[language]]
+name = "clean"
+scope = "source.clean"
+file-types = ["icl", "dcl"]
+roots = [".git"]
+comment-token = "//"
+block-comment-tokens = { start = "/*", end = "*/" }
+indent = { tab-width = 4, unit = "\t" }
+language-servers = ["clyde-lsp"]
