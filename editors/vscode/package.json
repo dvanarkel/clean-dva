@@ -1,0 +1,22 @@
+{
+  "name": "clyde-lsp",
+  "displayName": "Clean (clyde-lsp)",
+  "description": "Clean language support through clyde-lsp: diagnostics as you type, hover types, go to definition, symbols.",
+  "version": "0.1.0",
+  "publisher": "clean",
+  "engines": { "vscode": "^1.90.0" },
+  "categories": ["Programming Languages"],
+  "main": "./extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "languages": [{ "id": "clean", "aliases": ["Clean"], "extensions": [".icl", ".dcl"], "configuration": "./language-configuration.json" }],
+    "configuration": {
+      "title": "Clean (clyde-lsp)",
+      "properties": {
+        "clyde-lsp.path": { "type": "string", "default": "clyde-lsp", "description": "The clyde-lsp executable." },
+        "clyde-lsp.searchPaths": { "type": "array", "items": { "type": "string" }, "default": [], "description": "Folders to find imported modules in, besides the workspace folders and CLEAN_HOME's StdEnv." }
+      }
+    }
+  },
+  "dependencies": { "vscode-languageclient": "^9.0.1" }
+}
