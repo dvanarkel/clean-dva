@@ -319,8 +319,8 @@
      "target": "wasm32_bc",
      "root": "targets/wasm32_bc",
      "description": "programs for abc-interpreter's WebAssembly interpreter (clm -target wasm32_bc; -run needs node)",
-     "size": 141399,
-     "sha256": "3b8e118ba3b3f4d4e8dcb61e26f875f3875613ebcb2a0a1abed7238dea1337ba",
+     "size": 143851,
+     "sha256": "4f20bec21d0ddafeb16fae64bd40952e2c5c2ef73af46fd6aca6dcdb13367a03",
      "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261206/clean-target-wasm32_bc-20261206.tar.gz"
     },
     {
