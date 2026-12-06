@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Questions and ideas
+    url: https://github.com/dvanarkel/clean-dva/discussions
+    about: Ask a question, share an idea or show what you made, in GitHub Discussions.
+  - name: Clean mailing list
+    url: https://mailman.science.ru.nl/mailman/listinfo/clean-list
+    about: The Clean language's discussion list (Radboud University); quiet, but it still has members.
