@@ -1,0 +1,293 @@
+# Changelog
+
+Every change in each release of this Clean distribution, newest first. The highlights compared with
+Clean 3.1 and Nitrile are on the [news page](https://dvanarkel.github.io/clean-dva/news.html).
+Until version 1.0 this file lists every preview; the previews are named by their date (20261205 is
+5 December 2026, a letter after it a second release that day).
+
+## 0.7 (20261206)
+
+*New since 20261205.*
+
+- Faster by default: the compiler inlines and fuses small functions of imported modules and its strictness analysis looks further. clm builds with -bodies (the main module inlines and fuses small exported functions of the modules it imports, from M.bodies files next to the .abc; -nbodies turns it off), and the compiler's strictness analysis looks further. About 3% faster on the geometric mean of the benchmarks, integrate, genfft and fannkuchredux 30-40%. Fixes for -bodies: a definition starting at column 0, -wp after a build with other options, descriptors for inlined library functions that graph-copy serialises, and a writer and reader 1.5-2.7x faster.
+- Known in this release: with -bodies (the default) the first build of a program in a fresh cache compiles its own modules before the libraries' bodies exist, so the next build compiles them once more (clm -mv says "compiled with older bodies"); after that builds compile only what changed. A later release fixes the order.
+- Generational collector, opt-in on every platform: clm -gen (or CLEANGEN=1, or Clyde's Collector setting, Generational) builds every module with write barriers and runs the program with the generational collector (nursery, survivor step, the compactor as major collection; -gcn SIZE, -gcs statistics, see man clean-runtime). Within 1-2% of the default collector's time on the geometric mean, integrate in 0.41 of it; small programs use more memory, so it stays opt-in.
+- Generational collector: the old generation grows with the live data instead of spanning -h: less memory and slightly faster (x64 resident geomean 1.05 -> 0.95).
+- WebAssembly without extra tools: cg_wasm32 writes the WebAssembly objects itself and the Linux and Windows clean-target-wasm32_wasi archives carry their own linker (lld), so no clang or lld is needed (on macOS clean-tool-lld); exported functions return narrow results across modules.
+- macOS without the Command Line Tools: when a Mac has none, Clyde offers Install Linker… (lld, about 65 MB) and clm links native programs with it (ad-hoc signed), Universal (-fat) ones too; the Command Line Tools are needed only for the Debug view (lldb), dSYMs and C glue.
+- Benchmarks: the ten-machine matrix (macOS, Linux, Windows; Apple silicon, Intel, arm64): GHC 9.14 takes about twice our time on the geometric mean, and we are on a par with Nitrile or faster where it runs (9-12% faster with the same settings, without index checks); the per-program reasons where GHC wins are in BENCHMARKS.md.
+- Code generator: arm64 loop back edges computed into their destination (mandelbrot 1.31x); big-integer add, subtract and multiply three words per step with carry chains (pidigits 1.19x on the M4, 1.56x on an Intel Mac); x86-64 uses BMI1/BMI2/LZCNT by default, so x86-64 toolchains and programs need a 2013 or newer CPU (Intel Haswell, AMD Excavator), under Rosetta 2 macOS 15 or newer, on Windows on Arm the late-2025 Prism update (KB5066835); not every Pentium or Celeron has BMI2; clm -nbm builds for anything else; clm -dr (opt-in) returns from deep recursion through a predicted branch (ackermann 3.7x, fib-style 0.8-0.93x, so not the default).
+- Linux package names are regular: the plain name runs on any distribution (statically linked tools) and _glibc is the glibc build (glibc 2.35 or newer): linux_arm64_musl is now linux_arm64, the glibc linux_arm64 is now linux_arm64_glibc; linux_x64 and linux_x64_glibc keep their names.
+- Linux: clm links programs with -lpthread and -ldl, and with -no-pie where gcc doesn't make position independent executables by default (Fedora, RHEL), so programs link there with either package kind.
+- The old-arrays packages (macos_arm64_old, linux_arm64_old: Clean 3.1's array layout) are no longer released; every package uses the newer array layout. (They can still be built from the sources.)
+- Clyde 0.7: the Collector setting (Generational) and Clyde > Install Linker….
+- The language server in every toolchain: bin/clyde-lsp (man clyde-lsp) on macOS, Linux and Windows, with the settings for VS Code, Neovim, Helix, Emacs, BBEdit and Zed in share/editors; started by its name from the PATH it finds its toolchain's StdEnv by itself. Until now it came only inside Clyde.
+- Runtime tests: the ccall test passes on Windows x64 (it assumed a 64-bit long).
+- Fixed: on a Mac, clm -target wasm32_wasi -run and -test failed in 20261205 (the signed wasmtime of the target archive was stopped at start, exit 137: it needs the entitlement for executable memory it writes itself); the 0.7 archives sign it with that entitlement. With 20261205, run the program with wasmtime from elsewhere (brew install wasmtime).
+
+## 20261205
+
+*New since 20261203b.*
+
+- WebAssembly, compiled: clm -target wasm32_wasi turns Clean into native WebAssembly (no interpreter), run by wasmtime or node; one archive per host, clean-target-wasm32_wasi-HOST, for all eight package hosts; it uses the host's clang and lld (on macOS Apple's clang and clean-tool-lld). About 2.3x native time over 20 benchmarks (structured control flow and a signature per function). clm -target wasm32_js builds for node and web browsers, with a JavaScript interface (Wasm.JavaScript, as ABC.Interpreter.JavaScript), callbacks from JavaScript into Clean and files in the browser; checked in Chromium, Firefox and Safari.
+- Fusion fixes (the compiler's default): parser-combinator programs crashed or cocl stopped with 'unification in module trans failed' (both also in 20261203b); an unused strict argument was dropped unevaluated, so seq lost its effect (cocl -fusion_drop_unused_strict gives the old behaviour); a consumer's extra arguments were lost when fusion gave up. Fusion now limits the arguments of a fused function by a rule (paraffins 2-3% faster with 29% less code).
+- New compiler options, all off by default: clm -hoist shares a list comprehension's inner generator that doesn't depend on the outer ones; clm -bodies lets the main module inline and fuse small exported functions of the modules it imports (M.bodies files next to the .abc); cocl -fusion_literals fuses list literals into recursive consumers (sum [e1,...,e9] builds no list).
+- Runtime: faster short string copies on real x86-64 CPUs (knucleotide 1.7x on an Intel Mac); console and file output, and freadline, without a lock per call; Windows reads stdin through a 64 KB buffer (sumcol 12% faster).
+- Generational collector, arm64, an experiment: a runtime with a nursery, a survivor step and the compactor as major collection, for programs whose modules are all built with cg -wb; run them with -gcg (-gcn SIZE for the nursery, -gcs statistics). Not yet a clm option; the default collectors are unchanged.
+- Clyde 0.3: lists the wasm32_js target, and its About window credits the engraved dodo icon. The download page groups the files by system and explains each kind.
+
+## 20261203b
+
+*New since 20261203.*
+
+- WebAssembly: clm -target wasm32_bc builds a program for abc-interpreter's WebAssembly interpreter (PROGRAM.pbc and PROGRAM.web; -run and -test through node), with our ABC extensions, named files through the host and the JavaScript interface; the target is the archive clean-target-wasm32_bc (see doc/CLM.md, WebAssembly, and man bcprelink).
+- abc-interpreter: interworking (ABC.Interpreter) on x86-64 too (macOS, Linux, Windows), and ccall in the interpreter with every ccall form (r, variadic '.', structs {...}) through libffi, so bytecode builds of clean-bindgen bindings work; serialising a thunk of library code built without descriptors gives an error naming clm -desc instead of 'Heap full.'; arm64 fixes for serialised compositions and macOS symbol lookup.
+- clean-bindgen: static inline functions with one-expression bodies and simple function-like macros are translated to Clean, without C glue (casts and token pasting still use glue); on Windows arm64 libclang finds its own headers.
+- Code generator: cheaper array index checks (one compare per array and index per block; nbody with checks 1.48x -> 1.28x the unchecked time on x86-64, no cost on arm64); a 2-byte integer field of a ccall struct result is zero-extended, as doc/CCALL.md says; two layout differences in the Windows x64 object writer fixed.
+- Windows x64: reading console input is about 2.5x faster, even with Nitrile's.
+- Runtime: the heap is reserved address space (mmap/VirtualAlloc), and cg -wb writes the barriers a generational collector will need (off by default; preparation, no behaviour change).
+- doc/CCALL.md: an I result is a C int on every target (use p for a 64-bit integer).
+- Clyde and clyde-lsp (the language server, its own version 0.7): Find References (Navigate > Find References), highlight of the name under the cursor, Rename across .icl and .dcl, search by type in Open Quickly (::), hover on an import line's module, and local where names no longer hide globals.
+
+## 20261203
+
+*New since 20261202.*
+
+- ccall: C floats (r), variadic functions ('.' before the variadic arguments) and structs by value ({...}, fields as Clean arguments, a struct result as a tuple) on every target, following each platform's calling convention; a new guide, doc/CCALL.md, with an example program (doc/examples/ccall). doc/ABC.md lists the ABC instructions.
+- clean-bindgen uses these forms instead of C glue (the spec line glue keeps the glue), binds the Objective-C runtime and macOS frameworks (<objc/runtime.h>, <CoreBluetooth/CoreBluetooth.h>) with messages as ccalls of objc_msgSend, no .m glue.
+- Compiler: the fusion loop of 20261202 is fixed (a loop detector instead of a depth limit), so -nfusion is no longer needed for an overloaded consumer of a recursive producer.
+- Windows: clm -g programs have DWARF line tables, so gdb and lldb (MSYS2) set breakpoints by .icl line.
+- abc-interpreter: on arm64 (macOS, Linux, Windows) a program can run bytecode itself with ABC.Interpreter (clm -IL abc-interpreter, -bytecode -exl; see doc/CLM.md, Bytecode).
+- Time profiles: Time(s) and Alloc are right (nanosecond ticks; they were zero or garbage).
+- clm: -fat links with function level linking by default again (a Universal hello was 1.28 MB instead of 172 KB); fusion's 'unused strict argument removed' warnings are off by default (-wsr shows them).
+- Clyde: File > New Module and Move to Trash, Settings in tabs, Toolchains/current for your PATH, an update button in the toolbar, Run and Debug for Linux and Windows targets through the target's runner, and an out-of-range release runs its own clm.
+- Packages: the Claude Code skill for Clean (doc/claude-skill/clean; Clyde installs it), man pages also under share/man, the tools' dSYMs in lib/debug.
+- Code generator: a ccall of a C function named like one of the module's labels calls the C function on Linux and Windows.
+
+## 20261202
+
+*New since 20261201b.*
+
+- Documentation: user guides in clean/doc (README.md lists them): installing, building with clm, profiling and heap dumps, Clyde, moving from Clean 3.1, and clean-bindgen with a worked example (doc/examples/bindgen-shapes).
+- clean-bindgen is in the packages now (20261201b had only its manual page): macOS arm64 and the Linux glibc packages, where libclang is installed.
+- Project templates in clean/templates (console program, command-line tool, library, Gast tests, shared library with a C host); Clyde's File > New Project makes a project from them.
+- Tools renamed: clean-heapdump, clean-heapdiff, clean-timeprof and clean-callgraph (shp, chp, stp and convertprofile, which still work as before). The language server is clyde-lsp (clyde-ls still works).
+- Clyde and clyde-lsp: completion from the language server, doc comments in hover, go to declaration, implementation and type definition, inferred-type hints and an action that adds a function's type, quick fixes (add an import, export to the .dcl, add strictness), folding ranges; the terminal library libghostty-vt 1.0.2.
+- Linux: the musl packages (linux_x64, linux_arm64_musl) have statically linked tools and run on any distribution, glibc ones included.
+- Compiler: cocl runs with a 1 GB heap, about 7% faster on big projects (more peak memory). Known: fusion (the default) can run out of memory or stack on an overloaded consumer of a producer that recurses through another function (hdL (sortU l) with an insertion sort); -nfusion compiles such a module.
+- clm: -test with -dll gives the tests the library (CLEAN_TEST_PROGRAM) and builds Clean tests as programs; -gcf below 2 is an error (such a program crashed at its first collection); macOS links no longer print 'could not associate debug note' warnings.
+- Target archives carry the licences of the code they contain (LICENSE.txt, THIRD_PARTY.txt, LICENSES/); the feed says that yaml (GPL-3.0) and regex (AGPL-3.0) cover programs that use them.
+- Examples: strict and unboxed lists (slists) and generic functions (generics).
+
+## 20261201b
+
+*New since 20261201.*
+
+- Compiler: fusion of list producers and consumers is on by default (clm -fusion; -nfusion turns it off), with fixes for the cases where it aborted, looped or crashed (fusion of functions with ABC bodies, curried self-applications, generics of two class variables, unused dictionary arguments). The C back end of cocl writes its ABC buffered (about 13% faster compiling the compiler). Upstream compiler fixes up to 8c55d3e are in.
+- ARRAYP2 arrays: nested instances (arrays of ARRAYP2 arrays, ARRAYP2 arrays of arrays) and append (the AppendArray class: in place while there is room, else a new array with about twice the room).
+- Bulk array operations with SIMD (StdBulkArray: vop_r, vaxpy_r, vsum_r, vdot_r, vfind_c, ...), done by runtime routines with NEON and SSE2; reductions add in a defined order.
+- Debugging: cg writes DWARF line tables on macOS and Linux, so plain lldb and gdb take file:line breakpoints and crash reports show lines (Windows COFF line tables come later).
+- Libraries: Nitrile layer 6, lib-compiler as a library with clean-parser, clean-types, clean-pretty-printer and the packages on it; Nitrile updates (base-lib 2.18.0, containers 2.9.0, gencons 1.0.3, gentype 3.1.1); generic-print writes valid UTF-8 ('\xNN' for other bytes) and GenParse reads it back.
+- New tools: the abc-interpreter on every target (clm -bytecode and -optabc make .bc programs, run with abci-interpret; no interworking with native code yet), and clean-bindgen, C headers to Clean bindings with C glue that clm compiles next to the module (where libclang is installed: not macOS x64 or Alpine). The cross targets carry the C headers of their sysroots, and clean-tool-mingw-headers the complete mingw-w64 headers for glue that includes windows.h.
+- Manual pages for every shipped tool (clm, cocl, cg, the runtime options, the debugger commands, clean-libs, clean-bindgen, clyde, ...): man finds them through PATH.
+- clm: -aCO,options passes extra options to every module compilation; -c with several modules checks them in parallel without code generation.
+- cg: -ci no longer crashes on a comprehension into a {32#Real} array; the Windows x64 assembly output (-s) with -pic is correct and tested.
+- Clyde: libraries in a workspace (a picker of installed and missing libraries, one ordered search path used by builds, navigation, the language server and the debugger, Copy into Workspace); Modules always groups by library; workspaces are reopened after a self-update.
+- Runtime (x64 Linux): GC and execution times are only measured when they are shown (upstream rts e916149).
+
+## 20261201
+
+*New since 20261130c.*
+
+- New package and target: macos_arm64e, Clean programs for the arm64e ABI (pointer authentication, Apple's Enhanced Security; macOS 26 or newer). The whole toolchain is there as clean-macos_arm64e, and as a target archive for a macos_arm64 installation (clm -target macos_arm64e, Clyde's Settings > Targets). The C library's and the system's code pointers are signed; Clean's own are not.
+- Libraries: graph-copy (Nitrile layer 5) in lib/Platform on every platform: copy_to_string and copy_from_string serialise any graph (closures and thunks too) for the same program, and dynamic_string (with clm -dynamics). A program built with clm -pg that deserialises still crashes on arm64.
+- clm: an object file that two modules import (import code from) is linked once (it gave duplicate symbols).
+- Clyde: a workspace whose libraries aren't in the Clean installation says so when it opens, with Open Settings (Settings > Libraries installs the library archives).
+- Correction to 20261130c: nested ARRAYP2 arrays and an ARRAYP2 append are not in yet; {32#:} arrays and the denotations are.
+
+## 20261130c
+
+*New since 20261130b.*
+
+- Clyde: no longer stops at startup with too many layout passes (the bottom panel's state was applied in every layout pass of the workspace window). If Clyde 20261130 or 20261130b doesn't start: defaults delete org.clean.clyde ClydeOpenWorkspaces.
+- Clyde: updates are looked for every 3 hours (was once a day), and Settings > Clyde has Check Now with the time and result of the last check.
+- Clyde: Help > Copy Version Information copies Clyde's version, the Clean release, macOS and the Mac, for a problem report.
+- Clyde: Toggle Breakpoint and the gutter look up breakpoints by the file's own path, and the gutter is redrawn at once; issue #2 (a breakpoint without a mark in the gutter) is still being looked into.
+- Libraries: lib/Platform keeps the Nitrile core (base-lib, containers, text, json, system, tcpip, ...); the other 21 Nitrile packages (gast, parser-combinators, html, http, xml, csv, yaml, regex, spdx-licenses, ...) are archives of their own, clean-lib-NAME-STAMP.tar.gz, installed with Clyde's Settings > Libraries (Install and Use installs them with a release) or unpacked into clean/lib; build with clm -IL NAME. A program that used one of them through Platform now needs its archive and -IL.
+- New library: spdx-licenses (the SPDX licence list, generated).
+- ARRAYP2 arrays: {32#:} element arrays, nested ARRAYP2 arrays, append and denotations; a denotation {1,2,3} typed {#Int:} is an ARRAYP2 array, {#1,2,3} always a {#Int}.
+- Runtime: string compares (eqAC, cmpAC) 16 bytes at a time with NEON and SSE2 (about 1.7 times faster on 1000-byte strings).
+- Windows arm64: function level linking (clm -fll) works, with COMDAT sections and their unwind data.
+- Debugger: the lines of a guard's then part have an address (a breakpoint there stops), and on Windows arm64 a stop is named by its function, not by a section's symbol.
+
+## 20261130b
+
+*New since 20261130.*
+
+- The examples come with every package as clean/examples: the classic programs (small) and the ones for the runtime's features (clyde), with a Makefile and Examples.clyde, their Clyde workspace. Clyde: Help > Open Examples copies them to ~/Documents/Clean Examples and opens them.
+- Clyde: a workspace made before its first module with a Start (a new folder, its workspace, then hello.icl) now gets that module as its program, also after a restart.
+- Clyde: target archives with a top-level targets/ entry install, and an archive the release replaced (a new checksum in the feed) is downloaded again (issue #1: the 20261130 target archives were replaced on 2026-11-30 for this).
+
+## 20261130
+
+*New since 20261129.*
+
+- The beta: releases are on GitHub (github.com/dvanarkel/clean-dva, with a getting-started guide and issues for problem reports) and in a signed web feed (dvanarkel.github.io/clean-dva) that Clyde reads: Settings downloads and installs a release, a target or a new Clyde from it, checked against the feed's signature and checksums, and an interrupted download resumes.
+- macOS: the tools of the macOS packages, the target archives and the lld archive are signed with a Developer ID and notarized, so a browser download runs without the xattr step.
+- Clyde: Clyde > Check for Updates…, a daily check and Updates Available… with a badge when a newer release or Clyde is there; Settings > Other Versions installs an earlier release; Add Feed… for another feed. Clyde says at its start when the Command Line Tools are missing (xcode-select --install). Help > Getting Started and Acknowledgements (the licences of the code Clyde carries).
+- Clyde: completion only after typing a name character, and it doesn't replace the typed word unless chosen; language server diagnostics no longer go stale after a fix; an Appearance setting (System, Light, Dark); the editor and panel fonts are kept; Remove Release removes older toolchains; a workspace with unsaved changes is reopened after a quit.
+- cocl's own heap is 256 MB (was 60 MB): Nitrile's Text.HTML and Data.GenCons compile without clm -aC,-h,256m.
+- clm -strip makes an executable as small as the command-line strip does.
+- examples_claude: the original Clean examples and those added for Clyde are apart.
+
+## 20261129
+
+*New since 20261128b.*
+
+- Debugger: Step Over, Step Into (the program's own modules) and Step Out; breakpoints on a function's name; a filter that stops at every garbage collection; arrays and lists shown in pages; shared nodes labelled. Stops and breakpoints inside a function's alternatives (cocl writes | line comments after case and else labels), the values of every frame's stack (clm -g passes cg -rl: a symbol at each return address), and PROGRAM.abcpaths next to a clm -g program, so the adapter finds its .abc files when the program is moved.
+- Run-time errors: every runtime has one entry, clean_runtime_error, with the kind (message, stack overflow, I/O error, abort) and the message, so one breakpoint stops at any run-time error. At a stack overflow the debugger shows the stack that overflowed.
+- Clyde IDE: Debug menu with Step Over/Into/Out (F6, F7, F8), Break on Function, a Breakpoints list and Stop on Garbage Collections; completion of the names used in the module and its .dcl/.icl; Jump to Definition (the .dcl) and Jump to Implementation, also in the editor's context menu; Cmd-/ switches between .dcl and .icl; library modules open at their .dcl; the gutter has its own background; ( [ { " ' typed with a selection wrap it; horizontal scrolling; no more flashing or jumping while typing; a module whose compile stopped at an imported module's error shows that at its import line.
+
+## 20261128b
+
+*New since 20261128.*
+
+- Debugging on Linux and Windows: the debug adapter (lib/debug/clean_dap.py, the Debug Adapter Protocol) runs on gdb where there is no lldb (Linux; the program's output comes as DAP output events), and the Clean commands and the adapter work with MSYS2's lldb on Windows (tested on arm64; Windows packages ship lib/debug). New: clean census (the live nodes counted per constructor, record and thunk) and the adapter's clean/heap and clean/graph requests.
+- Clyde IDE: the Debug tab's Heap scope lists the live nodes per constructor, and Show Graph draws the graph of a node (thunks, sharing, cycles); the Types inspector lists every function with its line, declared types too (clm -ltp).
+- Compiler and clm: cocl -ltp and clm -ltp (clm API 18) list each function's type once with its file and line, declared or inferred, in M.types.
+- clm -cj N: N caching compilers at once (Unix, with a build directory): the modules a build needs are compiled ahead and taken in the usual order; compiling the compiler's 83 modules takes 0.84 s with 4 instead of 2.79 s. The default stays one compiler.
+- Shared libraries and foreign exports: an export may be called like one of the code generator's own labels (s5, n3, ea2); on ELF and COFF such a library didn't link.
+- Profiling: the distribution build checks -pt, -tst, -pg, stp and convertprofile on every platform; convertprofile -o x.html opens the page on Windows (cmd said 'start' was not recognized).
+
+## 20261128
+
+*New since 20261126c.*
+
+- arm64 (macOS, Linux, Windows): stack overflow is detected for big frames too (a probe instead of relying on one guard page; clm -os), and the A and B stack ends are checked against the stacks the runtime maps.
+- Windows x64: the fixed-base runtime is assembled with clang, so lld links it, and -fll (function level linking) works on Windows x64.
+- Shared libraries: foreign exports may have more than 8 Int and 8 Real arguments (the rest are passed on the stack).
+- clm: -server on Windows, and -watch on Linux (inotify) and Windows; code generator diagnostics and link-diagnostic logs on a Windows host.
+- Code generator: the x64-only ABC instructions cnzb, ctzb, rotl%, rotr% and cselect_b on arm64 too; new cross-platform ABC instructions for loads and stores through a pointer (load_ui16, load_ui32, load_si8, load_r, load_r32, store_i, store_i32, store_i16, store_i8, store_r, store_r32). System._Pointer (lib/Platform, heapview, convertprofile) is written with them instead of x86 and ARM machine code, so it works on every target, Windows arm64 included.
+- Compiler and clm: inferred types are shown with their strictness (!.Int), and the 'not all derived strictness information is exported' warning names the functions.
+- Clyde IDE: view a module's generated ABC and assembly, hover popovers that show the type or definition and close when the pointer leaves, copyable Types pane and Run terminal, error and warning counters kept across restarts, the Types pane filled after a failed build, summed counts on collapsed module packages, programs that use Bluetooth no longer abort (macOS privacy usage descriptions), point releases of the same day offered in Settings, and clm -server no longer dies after a Stop.
+
+## 20261126c
+
+*New since 20261126b.*
+
+- arm64 (macOS, Linux, Windows): a program with a foreign export (a Clean function that C calls back, for example an Objective-C method or a delegate callback) links again: the program runtime was missing clean_dll_enter and clean_dll_leave since the shared library support was added (November 23).
+- arm64 code generator: a ccall with a Real result ("R:R") returns the right value; it read the result as two stack elements and crashed (a bug from upstream).
+
+## 20261126b
+
+*New since 20261126.*
+
+- Compiler: an algebraic type with one constructor and only strict arguments (:: Complex = Complex !Real !Real) is passed and returned unboxed, like a record with strict fields (x2n1 about 1.3x, hash 1.75x faster; cocl -nucr turns it off, for all modules together).
+- Compiler: its output no longer depends on heap addresses (on Windows x64 the same module could compile to differently ordered code, so the compiler's own fixpoint check failed).
+- Code generator: fewer register moves at block ends, loads of the same stack or heap slot reused within a block and over fall-through blocks, a B stack push popped at once becomes a register move (arm64), and some tail jumps are no longer lost at random (an uninitialised field). Its output is now the same from run to run, and the .s it writes assembles in the few cases where it didn't.
+- arm64 runtime: the mark collector (clm -gcm, used by the compiler itself) followed strict record selectors wrongly and could crash; thunks with 7 or more arguments (eval_upd_7..32) read their arguments from the wrong place. Every package's compiler is rebuilt with the fixed runtime.
+- lib/Platform: Nitrile layers 3 and 4 (test, gast, generic-diff, and the formats and utilities), plus yaml and regex. Note: yaml is GPL-3.0 and regex AGPL-3.0, and their licence covers every program that uses them (Text.YAML also needs clm -dynamics); the rest of lib/Platform is BSD-2-Clause.
+- clm: cached build results are out of date when the search paths or libraries change which instance of an imported module is found, and a library module that failed before shows its messages again.
+- Clyde IDE: a Universal (arm64 + x64) macOS target when both macOS packages of a release are installed (clm -fat), its own app icon, Open Recent, a searchable and copyable Build Log, the bottom panel's state kept across restarts, build on save without switching panels, and issues for library modules that fail.
+
+## 20261126
+
+*New since 20261125.*
+
+- lib/Platform: the base libraries of the Nitrile packages (base-lib, containers, text, category-theory, generic-hash, syscall, posix/linux/windows, system and their neighbours), ported and tested on every target; use them with clm -IL Platform.
+- arm64 ccall fixes: array (A) arguments with the new array layout, and the ninth and later C arguments, are passed correctly; stdcall @n names are kept.
+- Windows: Clean import library files (import code from library "ws2_32_library") are linked as -l<dll>.
+- clm -tst on arm64 and macOS x64 exports stack_trace_depth, so Debug.StackTrace links.
+- clm -j no longer deadlocks when two builds fill an empty library cache at the same time (a clm waiting for a lock first finishes its own code generator jobs).
+- macOS packages ship lib/debug/clean_dap.py, a Debug Adapter Protocol adapter on lldb with Clean values and stacks (used by the Clyde IDE's Debug view).
+- lld for cross links comes in its own archive, clean-tool-lld-STAMP.tar.gz, besides the macOS cross package; the feed lists it as a tool.
+- Clyde IDE (Clyde-VERSION-STAMP.zip): installs Clean releases side by side and switches between them, a clyde command line tool, a Debug view, reopening the workspaces open at quit, terminal input methods and mouse reports, and it updates itself from the feed (signature and notarization checked, then replace and relaunch).
+
+## 20261125
+
+*New since 20261124d.*
+
+- Function level linking (clm -fll: functions a program doesn't use are left out) is now the default on macOS and Linux; clm -nfll turns it off. Windows has no -fll yet. On macOS x64 such programs keep their local symbols, so maps and lldb still show Clean names.
+- On Linux clm uses a build directory by default too, as on macOS and Windows: .clean-build in the current folder, with the libraries in the shared cache (clm -nbd or CLEANBUILDDIR="" for the old behaviour). libclm API 16 and clm -json's version line say which defaults a clm has ("default_build_dir", "fll_default").
+- clm -server no longer hangs on the next build of a module that a kept caching compiler compiled before (the module's lock file was inherited by the compiler; 20261124d has this bug).
+- The caching compiler can compile a module again after it changed, so clm -server and libclm hosts keep one warm compiler across edits instead of starting a new one (cocl --capabilities says so; clm still replaces an older cocl).
+- libclm (API 15) has clm_program_main: a program linked with lib/libclm.a can be clm itself, with all of its options and -server (the Clyde IDE's bundled clyde helper is such a program).
+- Each package has a clean/RELEASE file ("TARGET STAMP api N"), and the release has a clean-feed-STAMP.json listing every package and target archive with its size and SHA-256, which the Clyde IDE uses to install and update toolchains and targets.
+- arm64: a call followed directly by a return becomes a jump (tail call), and the padding that aligns a loop head right after a function's entry is moved out of the executed path, so the code doesn't run through the nops (spectralnorm about 1.36x faster on Linux arm64; macOS, whose sections are laid out differently, about the same).
+
+## 20261124d
+
+*New since 20261124c.*
+
+- Import code from framework "Name": a Clean module can link a macOS framework (clm passes -framework Name; on other targets it warns). New clm options -L DIR (library folder) and -F DIR (framework folder, macOS). A library string clm can't link (such as -L. or a bare name) is now a warning instead of being left out silently. The compiler, code generator and clm of this release go together: an older code generator rejects the new .impframework line (libclm API 14).
+- libclm (API 13) and clm -json mark the modules of the folder that the program doesn't import ("extra":true, "failed_extra" in the summary); their failures don't stop the link, and a link_skipped event says which of the program's own modules failed when the link is left out.
+- arm64: loop heads are aligned to 16 bytes (cg -align P2, 0 for the old code), so a program's speed depends much less on where its code happens to land (on an M4 the spread of spectralnorm over code placements went from 1.43x to 1.02x); code is about 0.3-0.5% bigger.
+- arm64: the last B stack push before a call is paired with the push of the return address (one stp instead of two stores).
+
+## 20261124c
+
+*New since 20261124b.*
+
+- Debugging: lib/debug has Clean commands for lldb (clean_lldb.py, macOS) and gdb (clean_gdb.py, Linux): nodes printed as Clean values, the A and B stacks, a Clean backtrace, the arguments at a function entry, the CAFs. clm -g builds a program for a debugger (readable names and descriptors, symbols kept). See DEBUGGING WITH LLDB or GDB below (not in the old array layout packages, nor on Windows yet).
+- Windows: paths longer than 260 characters (MAX_PATH) work, without a registry setting: clm, the compiler, the code generator and programs' file I/O (StdFile, the profile files) use the long form (\\?\) of a path that needs it, so a project in a deep folder builds with the default .clean-build directory. A link with a command line over Windows' 32767 characters gets a response file.
+- libclm (API 12) and clm -json name a module's .abc and its kept .types and .diag files in the compile phase's module_finished and module_up_to_date events ("abc", "types", "diag"), and a module compiled with -lt or -lat has a .types file, empty when nothing was listed.
+- arm64: faster big integer arithmetic: chains of addLU (add with carry) become adds/adcs instructions (the pidigits benchmark runs about 1.2x faster), and divLU (128 by 64 bit division) is an inline instruction sequence instead of a call.
+- arm64: fewer instructions for A-stack shuffling (stores of a value just loaded from the same place are left out) and for integer arithmetic (three operand instructions instead of a move and a two operand one); spectralnorm runs about 1.14x faster on an M4, most programs about the same.
+
+## 20261124b
+
+*New since 20261124.*
+
+- On Windows clm uses a build directory by default too, as on macOS: .clean-build in the current folder, with the libraries in the shared cache %LOCALAPPDATA%\Clean\Cache (clm -nbd or CLEANBUILDDIR="" for the old behaviour). On Windows x64 this keeps the objects of -pic and -dll builds apart from the others, so switching no longer regenerates StdEnv's objects.
+- Windows x64 programs are position independent with ASLR (dynamic base, high entropy VA) by default, in the PC-relative layout every other target already has; clm -npic gives the old absolute layout at a fixed image base.
+- Messages from the code generator name the function and its line in the .icl, not only the line in the .abc (libclm API 10).
+- clm -kg (keep going; the default with -json and for libclm): after a module fails, every other module that can be compiled still is, so one build reports all errors.
+- Kept diagnostics: clm keeps each module's compiler and code generator output and its diagnostic records (M.diag) in the build directory; clm -json starts with a version line ({"event":"version","clm":"3.1","api":11}) and -kept resends the records of modules that are up to date.
+- Link errors are reported as records too (file, symbol, message), from both the system linkers and lld (libclm API 8).
+- clm -run runs the program after a good link (its arguments after --), clm -test runs the tests in the tests folder after a good build, and clm -watch rebuilds when a source file changes (macOS).
+- clm -fat (macOS): universal programs for arm64 and x86-64 in one file.
+- Faster builds: code generation runs in two processes by default, pipelined behind the compiler (clm -j N); on macOS the code generator no longer locks stdio for every character and clm calls the developer tools' clang directly.
+- clm -server: a build server speaking JSON lines on stdin and stdout (build, cancel, watch), for an IDE; not on Windows yet.
+- The caching compiler (one cocl for the whole build) keeps a consistent cache after a module fails, so the next build in the same process is correct; clm -ccr starts a new caching compiler after a failure instead.
+- Windows: opening a file while another file is open no longer fails with "FOpen: file already open" (a file is recognised by its file index, not by stat); arm64 Linux and Windows programs built with clm -tst or -pg no longer fail to start.
+- License files: LICENSE.txt, THIRD_PARTY.txt and LICENSES/ in the clean folder list the licenses of Clean and of the third-party code in the package.
+- Several releases side by side: the shared cache and each project's .clean-build keep the files of each release apart (by its VERSIONS and its compiler and code generator, not only its path), and a Clean System Files folder has a clm.tools file that says which release made its files, so a new release unpacked at an old one's path never reuses the old compiled modules. See UPGRADING AND SEVERAL RELEASES below.
+- The first build no longer warns "not all derived strictness information is exported" for StdEnv's _SystemStrictLists and _SystemEnumStrict: StdEnv exports that strictness, and cocl no longer gives the warning for specials and derives, which a definition module can't annotate.
+
+## 20261124
+
+*New since 20261123c.*
+
+- libclm: clm as a C library, for an IDE or other tools: the header include/libclm.h and the static library lib/libclm.a (`cc -I$CLEAN_HOME/include prog.c $CLEAN_HOME/lib/libclm.a`). clm_build runs a build described by clm's command line and reports it as events (modules started, finished, failed or up to date, messages, the link) to a callback; it never exits the process. See CLM AS A LIBRARY below.
+- clm -json prints the same events as JSON lines on stdout, one object per event, the last {"event":"build_finished","status":0}.
+- clm -target NAME (or CLEANTARGET): the target is data, not fixed when clm is compiled. The macOS clm knows all six targets, the Linux and Windows clm their own; a target other than the default one needs its code generator and runtime installed in lib/targets/NAME (none are in these packages).
+- Shared build cache: with a build directory (-bd DIR or CLEANBUILDDIR) the library modules are compiled once into a cache that every project shares (-cache DIR or CLEANCACHEDIR; ~/Library/Caches/Clean on macOS, ~/.cache/clean on Linux, %LOCALAPPDATA%\Clean\Cache on Windows), with locks so that several clm processes can use it at once.
+- On macOS clm uses a build directory by default: .clean-build in the current folder (clm -nbd, or CLEANBUILDDIR="", for the old behaviour: files in Clean System Files next to the sources).
+- Debugger symbols: stripped programs keep the runtime's symbols that debuggers read (the clean_lldb commands); on Linux a program keeps only those (about 45 symbols) and clm -ns keeps all of them.
+
+## 20261123c
+
+*New since 20261123b.*
+
+- Shared libraries: `clm -dll Lib` links a library (libLib.dylib, libLib.so, or Lib.dll with Lib.dll.a) that exports the module's `foreign export` functions, and writes their C declarations to Lib.h. The library starts its own Clean heap when it is loaded; a Clean error (abort, heap full, stack overflow) returns to the C caller, which sees it with clean_library_error() and clean_library_error_message(). See SHARED LIBRARIES below.
+- Code generator fixes found by new tests of every ABC instruction: integer division and overflow checks.
+- arm64: faster Real arithmetic (three operand floating point instructions).
+- Reading stdin (freadi, freadr, freadc, freadline on stdio) is much faster, and a freadr hang on Windows x64 is gone.
+- Curried functions applied to three or more arguments at once built wrong nodes (arm64 and x86-64 runtimes); on x86-64 this made some programs run out of heap.
+- Windows x64: time and callgraph profiling programs (clm -pt, -pg) no longer crash, and records with one pointer field no longer crash the copying collector.
+- clm -pic fixes (x86-64 Linux: small integers, characters and exported descriptors); the Windows x64 assembly output (cg -s) assembles again.
+- clm: an object file as old as its .abc counts as up to date (no needless code generation on file systems with coarse file times).
+
+## 20261123b
+
+*New since 20261123.*
+
+- clm -fll: function level linking (unused functions left out) on every target but Windows.
+- clm -pic on Windows x64: position independent programs with ASLR.
+- Windows arm64: unwind data, so debuggers, profilers and Windows' exception handling can walk Clean frames.
+- clm generates the object file of _system itself (the package ships only _system.abc).
+- clm -bd DIR (or CLEANBUILDDIR): every file clm makes goes to DIR, so the clean folder can stay read-only.
+
+## 20261123
+
+The first preview.
