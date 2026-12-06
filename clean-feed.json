@@ -215,8 +215,8 @@
      "needs": [
       "lld"
      ],
-     "size": 15825312,
-     "sha256": "fd53edf98e79af6252236da18a9b0d9a39364b1e398b87badfa9bb3e81a9e18f",
+     "size": 15825355,
+     "sha256": "da02dc26c390fc8e364e154718ad119a429b79bff48f98fb70a01e484bfc9d27",
      "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261206/clean-target-wasm32_wasi-macos_arm64-20261206.tar.gz"
     },
     {
@@ -231,8 +231,8 @@
      "needs": [
       "lld"
      ],
-     "size": 17809753,
-     "sha256": "6ec79c8f31a956a7c2a14735d6f5a8923043bd941dffc0a229d4f57f6e797438",
+     "size": 17809589,
+     "sha256": "bc04fb7c0bca5a86c0aa38285b7e9ce14d49c5f9761a193c7fb6bc1082a5689b",
      "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261206/clean-target-wasm32_wasi-macos_x64-20261206.tar.gz"
     },
     {
@@ -244,8 +244,8 @@
      ],
      "root": "targets/wasm32_wasi",
      "description": "compiled WebAssembly programs for WASI (clm -target wasm32_wasi; lld included; wasmtime runs them)",
-     "size": 39774018,
-     "sha256": "fd5cfddde44029fb63a698efeecac57e651b5c1146dc892694d054a8b9e32a49",
+     "size": 39774041,
+     "sha256": "84498afc607a0c3908fa5024e6b6aeeec996b7768ba5fea16d9d757bfb0e0ea5",
      "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261206/clean-target-wasm32_wasi-linux_arm64_glibc-20261206.tar.gz"
     },
     {
@@ -257,8 +257,8 @@
      ],
      "root": "targets/wasm32_wasi",
      "description": "compiled WebAssembly programs for WASI (clm -target wasm32_wasi; lld included; wasmtime runs them)",
-     "size": 39893953,
-     "sha256": "d3176299e414ebd259f0419e9de05d9b6d677ca9694341de8e829b056af99a1f",
+     "size": 39893944,
+     "sha256": "df13b0b76bea8b0551f1ad6c7271a3b92a0c542ea61d4784fdf6306192b1967a",
      "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261206/clean-target-wasm32_wasi-linux_arm64-20261206.tar.gz"
     },
     {
@@ -270,8 +270,8 @@
      ],
      "root": "targets/wasm32_wasi",
      "description": "compiled WebAssembly programs for WASI (clm -target wasm32_wasi; lld included; wasmtime runs them)",
-     "size": 42012422,
-     "sha256": "6d2bd1397003f63eb8a221ebfd1e469956a29b99212b07b421b25bfeacfe3860",
+     "size": 42012528,
+     "sha256": "b09b46bd0769b651c1364cfd5a7733a67e449a75c968289764c8749f5eb4e641",
      "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261206/clean-target-wasm32_wasi-linux_x64-20261206.tar.gz"
     },
     {
@@ -283,8 +283,8 @@
      ],
      "root": "targets/wasm32_wasi",
      "description": "compiled WebAssembly programs for WASI (clm -target wasm32_wasi; lld included; wasmtime runs them)",
-     "size": 39950464,
-     "sha256": "338d40ba9b2bd9b1a36b61bd4394da41144a1a2a8b58f27587b57c512d52ce87",
+     "size": 39950540,
+     "sha256": "90801583ce48242ea4f585283fc983620dd45b87fb120d3b34178bc812b6fc80",
      "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261206/clean-target-wasm32_wasi-linux_x64_glibc-20261206.tar.gz"
     },
     {
@@ -296,8 +296,8 @@
      ],
      "root": "targets/wasm32_wasi",
      "description": "compiled WebAssembly programs for WASI (clm -target wasm32_wasi; lld included; wasmtime runs them)",
-     "size": 33511944,
-     "sha256": "192ca9bd7c5f3a58cf90ae3876a67202d5b922e81443134decab123c3c89708c",
+     "size": 33511970,
+     "sha256": "e8e123f1d773f72819071e941c8c53f4adb16ef6d1133d931b71df5dfe104883",
      "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261206/clean-target-wasm32_wasi-windows_x64-20261206.tar.gz"
     },
     {
@@ -309,8 +309,8 @@
      ],
      "root": "targets/wasm32_wasi",
      "description": "compiled WebAssembly programs for WASI (clm -target wasm32_wasi; lld included; wasmtime runs them)",
-     "size": 30239223,
-     "sha256": "c40fcfdce9b91f3155a2ed556b8f8009e6b8a045e471300851557e1b94612dd9",
+     "size": 30239249,
+     "sha256": "d2aa75d4860441ac1bbef1dada50e51c83b7d948d7efa85c94c2fd0d7b1730b0",
      "url": "https://github.com/dvanarkel/clean-dva/releases/download/20261206/clean-target-wasm32_wasi-windows_arm64-20261206.tar.gz"
     },
     {
