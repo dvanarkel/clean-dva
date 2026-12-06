@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Variants and targets: Clean</title>
+<style>
+:root { --bg: #fff; --fg: #1d1d1f; --muted: #6e6e73; --line: #d2d2d7; --link: #0a5cc2; --card: #f5f5f7; }
+@media (prefers-color-scheme: dark) { :root { --bg: #1c1c1e; --fg: #f5f5f7; --muted: #a1a1a6; --line: #3a3a3c; --link: #6cb4ff; --card: #2c2c2e; } }
+body { background: var(--bg); color: var(--fg); font: 15px/1.5 -apple-system, system-ui, sans-serif; margin: 0 auto; max-width: 1100px; padding: 16px 16px 32px; }
+a { color: var(--link); } h1 { margin: 8px 0 0; } .sub, .d { color: var(--muted); } .sub { margin-top: 4px; }
+.d { font-size: 12px; } h2 { margin-top: 36px; } h3 { margin-top: 28px; }
+nav.site { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+nav.site a { text-decoration: none; } nav.site a[aria-current] { font-weight: 600; color: var(--fg); }
+.hero { display: flex; gap: 20px; align-items: center; margin-top: 16px; } .hero svg { display: block; flex: none; }
+.lead { font-size: 17px; max-width: 70ch; }
+@media (max-width: 600px) { .hero { flex-direction: column; align-items: flex-start; } }
+.wrap { overflow-x: auto; } table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+td[title] { cursor: help; text-decoration: underline dotted var(--muted); text-underline-offset: 3px; }
+td.n { text-align: right; white-space: nowrap; } td code { font-size: 11px; word-break: break-all; }
+.doc td code, .doc li code, .doc p code { font-size: 13px; word-break: normal; }
+ol li { margin-bottom: 6px; } pre { background: color-mix(in srgb, var(--fg) 6%, transparent); padding: 8px 12px; border-radius: 6px; overflow-x: auto; }
+.ways, .highlights { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.highlights { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.way, .hl { background: var(--card); border-radius: 10px; padding: 4px 16px 8px; min-width: 0; }
+.hl { padding: 10px 16px; } .hl b { display: block; margin-bottom: 2px; }
+.way h3 { margin-top: 12px; } .way pre { font-size: 12px; }
+.tag { font-size: 11px; font-weight: 500; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; white-space: nowrap; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; font-size: 14px; } dt { font-weight: 600; } dd { margin: 0; }
+@media (max-width: 600px) { dl { grid-template-columns: 1fr; } dd { margin-bottom: 8px; } }
+.doc { max-width: 820px; } .doc table { font-size: 14px; }
+footer { margin-top: 40px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+</style></head><body>
+<nav class=site><a href="index.html">Downloads</a><a href="news.html">News</a><a href="variants.html" aria-current="page">Variants and targets</a><a href="editors.html">Other editors</a><a href="benchmarks.html">Benchmarks</a><a href="https://github.com/dvanarkel/clean-dva">GitHub</a><a href="https://github.com/dvanarkel/clean-dva/discussions">Discussions</a><a href="https://github.com/dvanarkel/clean-dva/issues/new/choose">Report a problem</a></nav>
+<div class=doc><h1 id="variants-and-targets">Variants and targets</h1>
+<p>A release has more files than the toolchain for your system. This page says what the others are for, and how to use each. All are on the <a href="index.html">download page</a>; <code>STAMP</code> in a file name is the release date, like <code>20261205</code>.</p>
+<p>New to Clean? Start with <a href="index.html#getting-started">Clyde</a> on a Mac, or the toolchain in the first column below, and come back here when you need one of the others.</p>
+<h2 id="which-toolchain">Which toolchain</h2>
+<div class=wrap><table><tr><th>Your system</th><th>Download this</th><th>Other variants</th></tr><tr><td>macOS, Apple silicon</td><td><code>clean-macos_arm64-STAMP.tar.gz</code></td><td><code>macos_arm64e</code></td></tr><tr><td>macOS, Intel</td><td><code>clean-macos_x64-STAMP.tar.gz</code></td><td></td></tr><tr><td>Linux x86-64</td><td><code>clean-linux_x64-STAMP.tar.gz</code></td><td><code>linux_x64_glibc</code></td></tr><tr><td>Linux arm64</td><td><code>clean-linux_arm64-STAMP.tar.gz</code></td><td><code>linux_arm64_glibc</code></td></tr><tr><td>Windows x86-64</td><td><code>clean-windows_x64-STAMP.zip</code></td><td></td></tr><tr><td>Windows arm64</td><td><code>clean-windows_arm64-STAMP.zip</code></td><td></td></tr></table></div>
+<p>You only need one of the variants for a particular reason. On Linux the plain name (<code>linux_x64</code>, <code>linux_arm64</code>) runs on any distribution, and <code>_glibc</code> is the other build. (Up to 20261205 the arm64 names were different: the old <code>linux_arm64_musl</code> is now <code>linux_arm64</code>, and the old <code>linux_arm64</code> (glibc) is now <code>linux_arm64_glibc</code>.)</p>
+<ul><li><b><code>macos_arm64e</code></b>: makes arm64e programs. arm64e is Apple's variant of arm64 with pointer authentication, a hardware check against overwritten code pointers (macOS 26 or newer). For programs that must run with the system's arm64e security features.</li><li><b><code>_glibc</code></b> (<code>linux_x64_glibc</code>, <code>linux_arm64_glibc</code>): the tools use the system's C library, glibc 2.35 or newer (most distributions have glibc; Alpine has musl instead). The plain ones carry their own C library (musl), so they run on any distribution, Alpine included. Both kinds make the same programs; <code>clean-bindgen</code> (C headers to Clean) is only in the <code>_glibc</code> ones, since it needs the system's libclang.</li></ul>
+<p>On an Apple silicon Mac, Clyde picks the right toolchain for you.</p>
+<h2 id="programs-for-both-kinds-of-mac">Programs for both kinds of Mac</h2>
+<p>A Universal program (Apple's name for a program with code for both kinds of Mac) runs on Apple silicon and on Intel Macs. It needs the other Mac's target next to your toolchain: on Apple silicon <code>macos_x64</code>, on an Intel Mac <code>macos_arm64</code>. Both ways below make the same program.</p>
+<p><b>In Clyde:</b> Settings &gt; Targets, install the other Mac's target. Then in the workspace's Options tab, set Target to <b>Universal (arm64 + x64)</b>, and build as usual.</p>
+<p><b>On the command line:</b> unpack <code>clean-target-macos_x64-STAMP.tar.gz</code> (or <code>macos_arm64</code>) in <code>clean/lib</code>, then</p>
+<pre>clm -fat hello -o hello</pre>
+<h2 id="programs-for-linux-and-windows-from-a-mac">Programs for Linux and Windows, from a Mac</h2>
+<p>A Mac toolchain can build programs for the other systems: you need the target for each system and lld, the linker for the other systems (from the LLVM project).</p>
+<p><b>In Clyde:</b> Settings &gt; Targets lists the targets of the release; Install brings a target, and lld with it. Then in the workspace's Options tab, set Target to the system, for example Linux x86-64, and build. Clyde can also run and debug such a program on the other system through a runner, a command that runs it there (see Clyde's manual).</p>
+<p><b>On the command line:</b> add to the toolchain you have (unpack each in <code>clean/lib</code>):</p>
+<ul><li><b><code>clean-tool-lld-STAMP.tar.gz</code></b>: the linker for the other systems. After unpacking it, link it where clm looks for it: <code>ln -s ../llvm/bin/lld clean/lib/exe/lld</code>;</li><li><b><code>clean-target-NAME-STAMP.tar.gz</code></b>: one per system, for example <code>linux_x64</code> or <code>windows_x64</code>.</li></ul>
+<p>Or take <b><code>clean-macos-cross-STAMP.tar.gz</code></b> instead of the normal Mac toolchain: it has lld in place and the two macOS targets; add the others with its <code>clean-targets</code> command, for example <code>clean-targets add clean-target-linux_x64-STAMP.tar.gz</code> (<code>clean-targets list</code> shows what is installed). Then:</p>
+<pre>clm -target linux_x64 hello -o hello-linux
+clm -target windows_x64 hello -o hello.exe</pre>
+<p>Linux programs from a Mac are linked statically, so they run on any distribution; Windows programs need nothing else installed. The compiled modules are shared between targets, so a second target builds quickly. The Linux and Windows toolchains build only for their own system.</p>
+<h2 id="webassembly">WebAssembly</h2>
+<p>Clean programs can run in a web browser, under node, or under a WebAssembly runtime such as wasmtime. WASI is the standard interface such programs use for files and the console. There are two ways:</p>
+<div class=wrap><table><tr><th></th><th>Compiled</th><th>Interpreted</th></tr><tr><td>target</td><td><code>wasm32_wasi</code>, and <code>wasm32_js</code> for browsers and node</td><td><code>wasm32_bc</code></td></tr><tr><td>speed</td><td>about 2-4 times slower than native</td><td>about 30 times slower than native</td></tr><tr><td>download</td><td><code>clean-target-wasm32_wasi-HOST-STAMP.tar.gz</code>, HOST the system you build on (for example <code>macos_arm64</code>); it has <code>wasm32_js</code> too</td><td><code>clean-target-wasm32_bc-STAMP.tar.gz</code>, any system</td></tr><tr><td>also needs</td><td>on macOS <code>clean-tool-lld</code>; on Linux and Windows nothing</td><td>node to run it, or a web server for a browser</td></tr></table></div>
+<p>In Clyde, install the target in Settings &gt; Targets and choose it in the Options tab's Target. On the command line, unpack it in <code>clean/lib</code>. Then, compiled:</p>
+<pre>clm -target wasm32_wasi -run hello -o hello.wasm</pre>
+<p>builds <code>hello.wasm</code> and runs it with the wasmtime that comes with the target. Without <code>-run</code>, or on another machine, <code>wasmtime run --dir=. hello.wasm</code> runs it.</p>
+<p>For a web page, a program uses the module <code>Wasm.JavaScript</code>, which comes with the target, and is built for <code>wasm32_js</code>, which also makes a folder <code>main.web</code> with an <code>index.html</code> to serve:</p>
+<pre>clm -nr -IL Platform -target wasm32_js -run main -o main.wasm</pre>
+<p>(<code>-nr</code> and <code>-IL Platform</code> are the options such programs are built with; <code>-run</code> runs it under node.) The module <code>Wasm.JavaScript</code> lets Clean call JavaScript and the other way round. Serve the folder over http, for example with <code>python3 -m http.server</code> in it, and open it in a browser.</p>
+<p>Interpreted:</p>
+<pre>clm -target wasm32_bc -run hello -o hello</pre>
+<p>makes <code>hello.pbc</code> and the folder <code>hello.web</code>, and runs it with node.</p>
+<h2 id="bytecode-for-any-system">Bytecode for any system</h2>
+<pre>clm -bytecode hello -o hello
+abci-interpret hello.bc</pre>
+<p><code>-bytecode</code> builds the native program and also <code>hello.bc</code>, which the ABC interpreter (<code>abci-interpret</code>, in every toolchain) runs on every platform. A native program can run bytecode too, and send functions to another program as data (the <code>abc-interpreter</code> library).</p>
+<h2 id="shared-libraries">Shared libraries</h2>
+<pre>clm -dll mylib -o libmylib.dylib</pre>
+<p>makes a shared library (<code>.dylib</code>, <code>.so</code> or <code>.dll</code>) of the functions a module exports with <code>foreign export</code>, with a C header for them, so C, Swift or Python programs can call Clean.</p>
+<h2 id="the-generational-garbage-collector">The generational garbage collector</h2>
+<pre>clm -gen hello -o hello</pre>
+<p>builds the program for the generational collector (or <code>CLEANGEN=1</code>, or Clyde's Collector setting). It is about as fast as the default collector on average and faster for some programs that keep a lot of data alive (one benchmark in 0.41 of the time); small programs use more memory, which is why it isn't the default yet.</p>
+<h2 id="debugging-and-profiling">Debugging and profiling</h2>
+<div class=wrap><table><tr><th>Build with</th><th>You get</th></tr><tr><td><code>clm -g</code></td><td>a program lldb and gdb can debug, with breakpoints at <code>file.icl:line</code> (Clyde's Debug view uses this)</td></tr><tr><td><code>clm -tst</code></td><td>the call stack printed when the program stops with an error</td></tr><tr><td><code>clm -pt</code></td><td>a time profile: <code>clean-timeprof hello</code> makes a table of it</td></tr><tr><td><code>clm -pg</code></td><td>a call-graph profile: <code>clean-callgraph -o hello.html hello.pgcl</code> makes a web page of it</td></tr><tr><td><code>clm -wh</code></td><td>the heap written at exit, for <code>clean-heapdump</code></td></tr></table></div>
+<h2 id="libraries">Libraries</h2>
+<p>The toolchain comes with StdEnv (the standard environment), StdLib, ArgEnv and <b>Platform</b>, a large set of libraries for data structures, text, files, networking, JSON and more. <code>-IL NAME</code> tells clm to use a library:</p>
+<pre>clm -IL Platform hello -o hello</pre>
+<p>More libraries come as <code>clean-lib-NAME-STAMP.tar.gz</code>, the same file for every system: Gast (testing), parser combinators, html, http, xml, csv, yaml, regex and others. Unpack one in <code>clean/lib</code> and use it with <code>clm -IL NAME</code>, or install it in Clyde's Settings &gt; Targets, under Libraries. Two of them, yaml and regex, are under the GPL and AGPL licences, which then apply to your program.</p>
+<h2 id="more">More</h2>
+<p>Each toolchain has the full guides in <code>clean/doc</code> and manual pages (<code>man clm</code>, <code>man clean-runtime</code>).</p></div>
+<footer>Release 0.7, a reworked distribution of Clean by Diederik van Arkel, not an official Clean release. The Clean
+language: <a href="https://clean-lang.org">clean-lang.org</a> · <a href="https://clean.cs.ru.nl">clean.cs.ru.nl</a></footer>
+</body></html>
