@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+	Clean for BBEdit 14 or later: a codeless language module (colours,
+	comments, the function menu) that also starts clyde-lsp, Clean's language
+	server, for .icl and .dcl files. Install with install.sh next to this file
+	(or copy it to ~/Library/Application Support/BBEdit/Language Modules/).
+-->
+<plist version="1.0">
+<dict>
+	<key>BBEditDocumentType</key>
+	<string>CodelessLanguageModule</string>
+	<key>BBLMLanguageDisplayName</key>
+	<string>Clean</string>
+	<key>BBLMLanguageCode</key>
+	<string>Clen</string>
+	<key>BBLMFilenameExtensions</key>
+	<array>
+		<string>icl</string>
+		<string>dcl</string>
+	</array>
+	<key>BBLMPreferredFilenameExtension</key>
+	<string>icl</string>
+	<key>BBLMColorsSyntax</key>
+	<true/>
+	<key>BBLMIsCaseSensitive</key>
+	<true/>
+	<key>BBLMScansFunctions</key>
+	<true/>
+	<key>BBLMCommentLineDefault</key>
+	<string>// </string>
+	<key>BBLMLanguageServerInfo</key>
+	<dict>
+		<key>ServerCommand</key>
+		<string>clyde-lsp</string>
+		<key>ServerLanguageID</key>
+		<string>clean</string>
+	</dict>
+	<key>BBLMKeywords</key>
+	<array>
+		<dict>
+			<key>RunKind</key>
+			<string>com.barebones.bblm.keyword</string>
+			<key>Keywords</key>
+			<array>
+				<string>as</string>
+				<string>case</string>
+				<string>class</string>
+				<string>code</string>
+				<string>definition</string>
+				<string>derive</string>
+				<string>dynamic</string>
+				<string>export</string>
+				<string>foreign</string>
+				<string>from</string>
+				<string>generic</string>
+				<string>if</string>
+				<string>implementation</string>
+				<string>import</string>
+				<string>in</string>
+				<string>infix</string>
+				<string>infixl</string>
+				<string>infixr</string>
+				<string>inline</string>
+				<string>instance</string>
+				<string>let</string>
+				<string>module</string>
+				<string>of</string>
+				<string>otherwise</string>
+				<string>qualified</string>
+				<string>special</string>
+				<string>system</string>
+				<string>where</string>
+				<string>with</string>
+			</array>
+		</dict>
+		<dict>
+			<key>RunKind</key>
+			<string>com.barebones.bblm.predefined-symbol</string>
+			<key>Keywords</key>
+			<array>
+				<string>Bool</string>
+				<string>Char</string>
+				<string>False</string>
+				<string>File</string>
+				<string>Int</string>
+				<string>Real</string>
+				<string>Start</string>
+				<string>String</string>
+				<string>True</string>
+				<string>World</string>
+			</array>
+		</dict>
+	</array>
+	<key>Language Features</key>
+	<dict>
+		<key>Identifier and Keyword Character Class</key>
+		<string>A-Za-z0-9_`</string>
+		<!-- // to the end of the line; /* */ that nest, as in Clean -->
+		<key>Comment Pattern</key>
+		<string>(?x:
+			(?&gt; // .* $ ) |
+			(?P&lt;nested&gt; /\* (?: (?&gt; [^*/]+ ) | \*(?!/) | /(?!\*) | (?P&gt;nested) )* \*/ )
+		)</string>
+		<!-- "strings" and 'c' characters (or character lists), \ escapes -->
+		<key>String Pattern</key>
+		<string>(?x:
+			(?&gt; " (?s: \\. | [^"\\] )* " ) |
+			(?&gt; ' (?: \\. | [^'\\\r\n] )* ' )
+		)</string>
+		<key>Skip Pattern</key>
+		<string>(?x: (?P&gt;comment) | (?P&gt;string) )</string>
+		<!-- a function: its name (or (operator)) in column 1, macros too, not a keyword,
+		     with its type declaration and all its clauses (lines that start with
+		     the same name), and the indented lines, where and with lines and //
+		     comments between them, so each function is in the menu once and its
+		     clauses aren't listed as more functions; BBEdit's lines end in \r -->
+		<key>Function Pattern</key>
+		<string>(?x:
+			^ (?P&lt;function&gt;
+				(?! (?: import | from | module | implementation | definition | system | where | with | class | instance | derive | generic | special ) \b )
+				(?P&lt;function_name&gt; [A-Za-z_][A-Za-z0-9_`]* | \( [^\s()]+ \) )
+				(?! [A-Za-z0-9_`] )
+				[^\r\n]*
+				(?: (?: \r [ \t]* )*? \r (?: [ \t]+ \S | (?P=function_name) (?! [A-Za-z0-9_`] ) | (?: where | with ) \b | // ) [^\r\n]* )*
+			)
+		)</string>
+	</dict>
+</dict>
+</plist>
