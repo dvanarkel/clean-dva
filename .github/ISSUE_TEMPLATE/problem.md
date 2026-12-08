@@ -1,7 +1,7 @@
 ---
 name: Problem
 about: Something went wrong or looks odd in Clyde, clm, the language server or a Clean release
-labels: beta
+labels: bug
 ---
 
 **What happened** (and what you expected):
