@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clean sandbox</title>
+<link rel="stylesheet" href="sandbox.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+	<h1>Clean sandbox</h1>
+	<div class="bar">
+		<button id="run" class="primary" disabled title="Compile and run (Ctrl+Enter)">Run</button>
+		<button id="stop" disabled>Stop</button>
+		<label>Example <select id="examples"><option value="">…</option></select></label>
+		<label title="The program's heap">Heap <select id="heap">
+			<option value="16">16 MB</option><option value="64" selected>64 MB</option><option value="256">256 MB</option><option value="1024">1 GB</option>
+		</select></label>
+		<label title="The program's stack">Stack <select id="stack">
+			<option value="1">1 MB</option><option value="8" selected>8 MB</option><option value="64">64 MB</option>
+		</select></label>
+		<label id="compiled-label" title="Compile the program to WebAssembly (cg and a linker, loaded the first time) instead of interpreting it: many times faster"><input type="checkbox" id="compiled"> Compiled</label>
+		<button id="share" title="Copy a link with this program in it">Share</button>
+		<span id="status" class="status">Loading…</span>
+	</div>
+</header>
+<main>
+	<section class="editor-pane">
+		<div class="pane-head"><span id="filename">Main.icl</span></div>
+		<div id="editor"></div>
+	</section>
+	<section class="side">
+		<div class="tabs" role="tablist">
+			<button role="tab" data-tab="output" aria-selected="true">Output</button>
+			<button role="tab" data-tab="build">Build</button>
+			<button role="tab" data-tab="files">Files</button>
+			<button role="tab" data-tab="about">About</button>
+		</div>
+		<pre id="output" class="tab-body" data-tab="output"></pre>
+		<div id="build" class="tab-body" data-tab="build" hidden></div>
+		<div id="files" class="tab-body" data-tab="files" hidden><p class="muted">Files the program writes appear here.</p></div>
+		<div id="about" class="tab-body doc" data-tab="about" hidden>
+			<p>Everything runs in your browser: the Clean compiler (cocl, built for WebAssembly) compiles
+			the program, abc-interpreter's tools turn it into bytecode, and the WebAssembly interpreter runs it.
+			Nothing is sent to a server.</p>
+			<ul>
+				<li>The module name must match the <code>module</code> line; StdEnv is there.</li>
+				<li>Programs are interpreted, so they run a few dozen times slower than compiled Clean.
+				With <b>Compiled</b> on, the code generator and a linker (also WebAssembly, about 2 MB more
+				the first time) make the program a WebAssembly module instead, which runs about as fast as
+				Clean compiled for WebAssembly elsewhere. Its calls don't nest on the browser's own stack
+				(which holds a few thousand nested calls), so it recurses as deep as the <b>Stack</b>
+				setting allows, as the interpreter does.</li>
+				<li><b>Stop</b> ends a program that runs too long. The program's input is the text under <b>Input</b>.</li>
+				<li>Files the program writes stay in memory and are listed under <b>Files</b>.</li>
+				<li><b>Share</b> puts the program in the link (compressed); opening it does not run it.</li>
+				<li>The <b>Example</b> menu also has the classic small programs of the Clean distribution
+				(<code>examples/small</code> in the toolchain packages).</li>
+			</ul>
+			<p><a href="bench.html">Benchmarks in your browser</a>: six programs, interpreted and compiled, next to native times.</p>
+			<p class="muted"><span id="version"></span> · <a href="THIRD_PARTY.txt">Third-party licences</a></p>
+		</div>
+		<details class="input" id="input-box">
+			<summary>Input</summary>
+			<textarea id="stdin" spellcheck="false" placeholder="Standard input for the program"></textarea>
+		</details>
+	</section>
+</main>
+</body>
+</html>

@@ -1,0 +1,14 @@
+/* bench.css: the in-browser benchmarks page (REL-43), on top of sandbox.css */
+body.bench { display: block; height: auto; }
+.bench-main { display: block; max-width: 1100px; padding: 6px 18px 30px; }
+#results { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; margin: 10px 0; }
+#results th, #results td { text-align: left; padding: 5px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+#results th { font-weight: 600; font-size: 13px; color: var(--muted); }
+#results td.num { text-align: right; white-space: nowrap; }
+#results td.ok { color: #2f9e44; } #results td.bad { color: var(--errfg); }
+#results td.run { color: var(--muted); }
+a { color: var(--link); }
+
+/* no bench-native.json: no native columns */
+body.no-native .native { display: none; }
+#results td.bad { white-space: pre-wrap; }

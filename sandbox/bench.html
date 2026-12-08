@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clean benchmarks in your browser</title>
+<link rel="stylesheet" href="sandbox.css">
+<link rel="stylesheet" href="bench.css">
+<script type="module" src="bench.js"></script>
+</head>
+<body class="bench">
+<header>
+	<h1>Clean benchmarks in your browser</h1>
+	<div class="bar">
+		<button id="go" class="primary" disabled>Run the benchmarks</button>
+		<label title="Interpreted runs take most of the time (about half a minute in all)"><input type="checkbox" id="interp" checked> Interpreted</label>
+		<label title="Compiled to WebAssembly (loads about 2 MB more the first time)"><input type="checkbox" id="compiled" checked> Compiled</label>
+		<label>Runs <select id="reps"><option>1</option><option selected>3</option><option>5</option></select></label>
+		<button id="copy" disabled title="Copy the table as tab-separated text">Copy results</button>
+		<span id="status" class="status">Loading…</span>
+	</div>
+</header>
+<main class="doc bench-main">
+	<p>Six programs from the Computer Language Benchmarks Game, compiled and run here in your browser
+	by the same compiler as the <a href="index.html">sandbox</a>: <b>interpreted</b> (the program as
+	bytecode in the WebAssembly interpreter) and <b>compiled</b> (the program compiled to
+	WebAssembly). <span class="native">Next to them, for reference, the same programs as native code on
+	<span class="native-machine">our test machine</span> with the release toolchain (not your machine).</span>
+	Each time is the best of the runs; building is not counted.</p>
+	<table id="results">
+		<thead><tr><th>Program</th><th>What it does</th><th>Size</th><th>Interpreted</th><th>Compiled</th><th class="native" id="native-head">Native (reference)</th><th>Interpreted / compiled</th><th class="native">Compiled / native</th><th>Output</th></tr></thead>
+		<tbody></tbody>
+	</table>
+	<p class="muted" id="env"></p>
+	<p class="muted">Your browser's times depend on its WebAssembly compiler and your machine.<span class="native"> The
+	native times were measured once by us: <span id="native-from"></span>.</span> Programs: <a
+	href="https://github.com/dvanarkel/clean-dva/blob/main/BENCHMARKS.md">the benchmarks</a> (Revised BSD
+	licence). Open one in the sandbox to read or change it.</p>
+</main>
+</body>
+</html>
