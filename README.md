@@ -35,19 +35,22 @@ Highlights:
   `share/editors`).
 - **Debugging**: breakpoints on Clean functions, the Clean stack and values, in Clyde's Debug view,
   in lldb and gdb, and in any editor with a debugger client (through a debug adapter, DAP).
-- **Fast code**: on our 77 benchmark programs, GHC (the main Haskell compiler) takes about twice
-  as long, and Nitrile's Clean compilers are on a par or slower; see the
+- **Fast code**, faster by default in 0.8 (inlining before strictness analysis, a new strictness
+  analyser, tail recursion modulo context, list-literal fusion, deep returns): on our 80 benchmark
+  programs 0.8 is 11-24% faster than 0.7 on every machine we measure, GHC (the main Haskell
+  compiler) takes about 2.3-3 times as long, and Nitrile's Clean compilers 11-19% longer; see the
   [benchmarks](https://dvanarkel.github.io/clean-dva/benchmarks.html).
 - **Cross builds**: from a Mac, build programs for Linux and Windows, and Universal programs for
   both kinds of Mac.
-- **C libraries** without hand-written glue: `clean-bindgen` turns C headers into Clean (on Apple
-  silicon Macs with the Command Line Tools, Windows with MSYS2's libclang, and the Linux `_glibc`
-  toolchains).
+- **Windows without MSYS2**: since 0.8 the Windows toolchains bring their own linker and C runtime
+  files, so clm builds, runs and tests programs from cmd or PowerShell.
+- **C libraries** without hand-written glue: `clean-bindgen` turns C headers into Clean, in every
+  toolchain (on macOS with the Command Line Tools' libclang).
 - **Shared libraries** (`clm -dll`), time and call-graph profiling, heap dumps.
 - **Libraries**: StdEnv, and the libraries of the Nitrile packages (containers, text, JSON,
   networking, testing with Gast, parsers, ...), included or as add-ons.
 
-This is **release 0.7**, made by Diederik van Arkel; it is not an official Clean release. What is new compared with Clean 3.1 and with Nitrile:
+This is **release 0.8**, made by Diederik van Arkel; it is not an official Clean release. What is new compared with Clean 3.1 and with Nitrile:
 [the news page](https://dvanarkel.github.io/clean-dva/news.html). Every change between previews:
 [CHANGELOG.md](CHANGELOG.md).
 
@@ -73,6 +76,9 @@ $ clm -nt primes -o primes && ./primes
 `Start` is the program's result, and the program prints it. Without `-nt` it also prints how long
 it ran.
 
+[Try it in your browser](https://dvanarkel.github.io/clean-dva/sandbox/#src=NY87D8IwDIRn8ituYwIKYwRsDMyMbYaIGhrRPBS7tEj8eMLLk23Zd9_52A49IWXniZXzKWbBSdpDuCv13UJr1Mcg5j_vwI7uhHqzXBqUWq1gA1y4uOCE0DsWjRj6B8bOChxjYGpxJWGco0-DUKvGjjKp2U8q6YlNUa4T9F9-QtNgwnaBifEsXSaPhO0elTFKncQW1h3E3gjr6pfhQyPdO1K8ZuvnXN546D8Y5SS8vV8): the [sandbox](https://dvanarkel.github.io/clean-dva/sandbox/) compiles
+and runs Clean in the page, nothing to install.
+
 The smallest program, used in the steps below as `hello.icl`:
 
 ```clean
@@ -81,19 +87,19 @@ import StdEnv
 Start = "Hello, Clean!"
 ```
 
-It prints `"Hello, Clean!"`, with the quotes: that's how Clean shows a string.
+It prints `"Hello, Clean!"`, with the quotes: that's how Clean shows a string. [Try it](https://dvanarkel.github.io/clean-dva/sandbox/#src=y81PKc1JVchIzcnJ58rMLcgvKlEILklxzSvjCi5JBHJsFZQ8QJI6Cs45qYl5ikpcAA).
 
 ## Which download?
 
 | You have | Download | Then |
 |---|---|---|
-| A Mac with macOS 26 or newer, Apple silicon | `Clyde-0.7-STAMP.zip` | Clyde installs the toolchain: [Getting started on a Mac](#getting-started-on-a-mac-with-clyde) |
+| A Mac with macOS 26 or newer, Apple silicon | `Clyde-0.8-STAMP.zip` | Clyde installs the toolchain: [Getting started on a Mac](#getting-started-on-a-mac-with-clyde) |
 | Any Mac, command line | `clean-macos_arm64-STAMP.tar.gz` (Apple silicon) or `clean-macos_x64-STAMP.tar.gz` (Intel) | [On a Mac, command line](#on-a-mac-command-line-only) |
 | Linux | `clean-linux_x64-STAMP.tar.gz` (x86-64) or `clean-linux_arm64-STAMP.tar.gz` (arm64) | [On Linux](#on-linux-preview) |
 | Windows | `clean-windows_x64-STAMP.zip` or `clean-windows_arm64-STAMP.zip` | [On Windows](#on-windows-preview) |
 
-`STAMP` is the release's date, like `20261205`: release 0.7's files are named by its date, and only
-Clyde's has the version too (`Clyde-0.7-STAMP.zip`). All files are on the
+`STAMP` is the release's date, like `20261209`: release 0.8's files are named by its date, and only
+Clyde's has the version too (`Clyde-0.8-STAMP.zip`). All files are on the
 [download page](https://dvanarkel.github.io/clean-dva/) with their checksums, and under
 [Releases](https://github.com/dvanarkel/clean-dva/releases). To check a download against its checksum:
 `shasum -a 256 FILE` (macOS), `sha256sum FILE` (Linux), `certutil -hashfile FILE SHA256` (Windows).
@@ -108,17 +114,17 @@ it: **[variants and targets](https://dvanarkel.github.io/clean-dva/variants.html
 |---|---|
 | macOS | macOS 11 or newer for the toolchains, macOS 26 or newer on Apple silicon for Clyde. A linker: Clyde installs one (lld), or Apple's Command Line Tools (`xcode-select --install`), which the debugger and C glue need. |
 | Linux | Any distribution, with gcc (clm links programs with it). |
-| Windows | Windows 10 or 11 and [MSYS2](https://www.msys2.org), with its gcc (x86-64) or clang and lld (arm64). |
+| Windows | Windows 10 or 11 (x86-64) or Windows 11 (arm64); nothing else. Only C code of your own needs a C compiler ([llvm-mingw](https://github.com/mstorsjo/llvm-mingw), or [MSYS2](https://www.msys2.org)). |
 | x86-64 | Programs use BMI2 by default, and so do the x86-64 toolchains: they need an x86-64 processor from 2013 or later with BMI2 (Intel Haswell, AMD Excavator; not every Pentium or Celeron); under Rosetta 2, macOS 15 or later; on Windows on Arm, the late-2025 Prism update (KB5066835). Build with `clm -nbm` for anything else. |
-| Disk | About 35 MB per unpacked toolchain, more as the libraries you use get compiled; on macOS the linker Clyde installs adds about 65 MB. |
+| Disk | Unpacked: about 45-55 MB on macOS, 35 MB for the Linux `_glibc` toolchains, about 95 MB for the musl ones (a static clean-bindgen), 165-190 MB on Windows (their own linker, sysroot and a static clean-bindgen); more as the libraries you use get compiled. On macOS the linker Clyde installs is a 65 MB download, about 160 MB on disk. |
 
 ## Getting started on a Mac with Clyde
 
-1. **Install Clyde.** Download `Clyde-0.7-STAMP.zip` from the
+1. **Install Clyde.** Download `Clyde-0.8-STAMP.zip` from the
    [download page](https://dvanarkel.github.io/clean-dva/), unzip it and move `Clyde.app` to your
    Applications folder. It is signed and notarized, so it opens without warnings. Open it from
    Applications (not from Downloads: it can only update itself where it can replace itself).
-   Clyde's version goes with the release: Clyde 0.7 for release 0.7.
+   Clyde's version goes with the release: Clyde 0.8 for release 0.8.
 
 2. **Install Clean.** Open Clyde > Settings… > Releases and click **Install … and Use** (the button
    names the newest release):
@@ -161,7 +167,9 @@ Without Clyde, or for scripts and other editors:
    lld from `clean-tool-lld-STAMP.tar.gz`:
 
        tar -xzf clean-tool-lld-STAMP.tar.gz -C ~/clean/lib
-       ln -s ../llvm/bin/lld ~/clean/lib/exe/lld
+
+   clm finds it in `lib/llvm/bin` by itself (a 0.7 or older toolchain also needs
+   `ln -s ../llvm/bin/lld ~/clean/lib/exe/lld`).
 
 4. Build and run `hello.icl`: `clm -nt hello -o hello && ./hello` prints `"Hello, Clean!"`
    (`-nt`: without the timing line). The package's `README.txt` has the details, `man clm` the
@@ -176,7 +184,7 @@ To use the language server and the debugger in VS Code, Neovim or another editor
    `sudo apk add gcc musl-dev` (Alpine).
 2. Download the toolchain: `clean-linux_x64-STAMP.tar.gz` (x86-64) or
    `clean-linux_arm64-STAMP.tar.gz` (arm64). Both run on any distribution, Alpine included.
-   (The `_glibc` downloads, for glibc 2.35 or newer, are on the
+   (The `_glibc` downloads, for glibc 2.28 or newer, are on the
    [variants page](https://dvanarkel.github.io/clean-dva/variants.html).)
 3. Unpack it, which makes the folder `~/clean`, and put it on the PATH (add the export line to
    `~/.profile`):
@@ -188,17 +196,22 @@ To use the language server and the debugger in VS Code, Neovim or another editor
 
 ## On Windows (preview)
 
-1. Install [MSYS2](https://www.msys2.org) and in it the linker clm uses:
-   - x86-64: `pacman -S mingw-w64-x86_64-gcc`, and use the MINGW64 shell;
-   - arm64: `pacman -S mingw-w64-clang-aarch64-clang mingw-w64-clang-aarch64-lld`,
-     and use the CLANGARM64 shell.
-2. Download `clean-windows_x64-STAMP.zip` or `clean-windows_arm64-STAMP.zip` and unzip it to `C:\`
-   (gives `C:\clean`).
-3. In that MSYS2 shell (add the line to `~/.bashrc`):
+1. Download `clean-windows_x64-STAMP.zip` (x86-64) or `clean-windows_arm64-STAMP.zip` (arm64) and
+   unzip it to `C:\` (gives `C:\clean`): in Explorer (Extract All), or in PowerShell
+   `Expand-Archive clean-windows_x64-STAMP.zip C:\`.
+2. Set `CLEAN_HOME` and put `C:\clean\bin` on the PATH, for your user (new windows see it), in
+   PowerShell:
 
-       export CLEAN_HOME=/c/clean PATH=/c/clean/bin:$PATH
+       [Environment]::SetEnvironmentVariable('CLEAN_HOME', 'C:\clean', 'User')
+       [Environment]::SetEnvironmentVariable('Path', 'C:\clean\bin;' + [Environment]::GetEnvironmentVariable('Path', 'User'), 'User')
 
-4. Build and run `hello.icl`: `clm -nt hello -o hello && ./hello`.
+3. In a new cmd or PowerShell window, build and run `hello.icl`: `clm -nt hello -o hello.exe`, then
+   `.\hello`.
+
+The toolchain has its own linker and C runtime files, so nothing else is needed. For C code of your
+own, add a C compiler: [llvm-mingw](https://github.com/mstorsjo/llvm-mingw) (its `bin` on the PATH),
+or [MSYS2](https://www.msys2.org) (the UCRT64 shell on x86-64, CLANGARM64 on arm64), where
+`export CLEAN_HOME=/c/clean PATH=/c/clean/bin:$PATH` in `~/.bashrc` sets up the same toolchain.
 
 ## Documentation
 
@@ -241,7 +254,8 @@ the old one can leave old files behind).
 ## Licences
 
 Clean is free software under the BSD 2-clause licence (Radboud University Nijmegen); the reworked parts
-here are under the same licence. Each package lists its third-party code and their licences in
+keep their upstream licence, with one copyright line for the changes, and Clyde is BSD 2-clause too.
+Each package says who made what in `NOTICE.txt` and lists its third-party code and their licences in
 `LICENSE.txt`, `THIRD_PARTY.txt` and `LICENSES/`. Two optional libraries, yaml and regex, are under the
 GPL and AGPL: a program that uses them takes on their licence.
 
