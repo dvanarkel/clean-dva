@@ -5,7 +5,17 @@ Clean 3.1 and Nitrile are on the [news page](https://dvanarkel.github.io/clean-d
 Until version 1.0 this file lists every preview; the previews are named by their date (20261205 is
 5 December 2026, a letter after it a second release that day).
 
-## 0.8 (20261209)
+## 0.8.1 (20261209b)
+
+*New since 20261209.*
+
+- 0.8.1 is a point release with fixes found after 0.8, mostly for speed on native x86-64 machines and for older systems. The benchmarks page now compares Nitrile on native hardware only (an Intel N150 under Windows and a Linux x64 VM on an Intel i7): there, measured with 0.8, Nitrile takes 14-31% longer than ours without index checks, and GHC 2.3-2.8 times.
+- Faster: on x86-64 the copying collector keeps 512 KB after a collection instead of 0.8's 1 MB, so methcall, threadring and chameneosredux are 2-3x faster again on an Intel N150 (0.8's known issue; RT-49). On Linux the heap is on transparent huge pages from 20 MB, as upstream's Linux runtime does, which saves most page faults (paraffins 1.48x, knucleotide2 1.42x, strcat 1.37x, regexdna 1.14x on a native Linux x64 machine; RT-50). On Windows the -h heap is reserved and committed as it is used, so start-up no longer commits all of it (hello with -h 512m 15.4 to 11.0 ms on the N150; RT-51). On arm64 the code generator puts its literal pools on a multiple of 8 bytes: an 8-byte Real constant could cross a page, which made mandelbrot 5.7x slower in some placements (CG-80).
+- Fixed: on macOS 11 and 12 with the Command Line Tools' older linker every link failed with "N_ALT_ENTRY bit set on first atom in section"; clm's default objects link there now (CG-79, also in 0.7). On Windows clm -run without -o runs a.exe (0.8 tried a.out; CLM-33). Windows x64 debugging: lib/debug/clean_gdb.py gives the clean commands in MSYS2's gdb (MSYS2's x64 lldb has no Python; WIN-09). clm no longer hangs when the caching compiler stops without an answer, for example on a stack overflow: it reports the module and stops (CLM-35). The arm64 callgraph profile's garbage collector line has the right cost-centre and freed words (RT-48).
+- The compiler's strictness analysis needs far less C stack (compiling nsieve from scratch: 163 KB instead of 1137 KB; the same code; CC-88). The browser sandbox's basic-values output prints a [String] as a native program does (the pascal example; XC-37). clm --version says "Clyde clm 0.8.1" and the manual pages carry the release; clyde --clyde-version gives Clyde's own (CLM-34). Each release now comes with its full source, clean-src-STAMP.tar.gz (REL-61).
+- Clyde 0.8.1: issues shown inline in the editor, signature help while typing, Rename Module, Import CleanIDE Project (.prj), debugger values on hover and conditional breakpoints, an Imports section, a Profile tab for time and callgraph profiles, Format Selection/Module, semantic colouring, a second editor and Recent Files, git change bars and Compare with HEAD, module documentation in hover and completion, Search Libraries by name and type, and a Claude menu (Claude Code and the Claude panel). Breakpoint marks, line numbers and gutter clicks keep working after the editor falls back to TextKit 1 (issue #2; IDE-121).
+
+## 20261209
 
 *New since 20261206.*
 
