@@ -251,6 +251,19 @@ shows **Updates Available…**; Settings installs the release or updates Clyde. 
 unpack the new toolchain in a new folder and point `CLEAN_HOME` and `PATH` at it (unpacking over
 the old one can leave old files behind).
 
+## Sources
+
+Every release from 0.8.1 on has its full source among its assets: `clean-src-STAMP.tar.gz`, one
+folder per repository (compiler, code generator, run-time systems, StdEnv, clm, libraries, tools,
+Clyde and clyde-lsp, examples) at the commits the packages were built from. Its `README.txt` says
+how to build it. It builds on the Clean system of Radboud University Nijmegen, whose sources are at
+[gitlab.com/clean-and-itasks](https://gitlab.com/clean-and-itasks).
+
+The examples' benchmarks include programs from GHC's
+[nofib suite](https://gitlab.haskell.org/ghc/nofib), which shows no licence; they are there for
+testing and comparison only, and `examples_claude/benchmarks/NOFIB.md` lists them and where they
+came from.
+
 ## Licences
 
 Clean is free software under the BSD 2-clause licence (Radboud University Nijmegen); the reworked parts
