@@ -35,7 +35,7 @@ let saveTimer = 0;
 function save() {
 	clearTimeout(saveTimer);
 	saveTimer = setTimeout(() => {
-		try { localStorage.setItem(STORE, JSON.stringify({ src: editor.get(), stdin: $('stdin').value, heap: $('heap').value, stack: $('stack').value, compiled: $('compiled').checked })); } catch {}
+		try { localStorage.setItem(STORE, JSON.stringify({ src: editor.get(), stdin: $('stdin').value, heap: $('heap').value, stack: $('stack').value, compiled: $('compiled').checked, basic: $('basic').checked })); } catch {}
 	}, 300);
 }
 const moduleName = src => (/^\s*(?:implementation\s+)?module\s+([A-Za-z_][\w`.]*)/m.exec(src) || [])[1];
@@ -86,10 +86,12 @@ function hover(line, character) {
 }
 const editor = createEditor($('editor'), '', () => { save(); updateName(); checkSoon(); }, { hover });
 $('stdin').oninput = save;
-$('heap').onchange = $('stack').onchange = $('compiled').onchange = save;
+$('heap').onchange = $('stack').onchange = $('compiled').onchange = $('basic').onchange = save;
 
-function load(src, stdin) {
+// basic: the Basic values only box (clm -b, XC-37), which an example sets (pascal) or clears
+function load(src, stdin, basic) {
 	editor.set(src);
+	if (basic !== undefined) $('basic').checked = !!basic;
 	editor.markLines([]);
 	$('stdin').value = stdin || '';
 	if (stdin) $('input-box').open = true;
@@ -112,7 +114,7 @@ addGroup('Sandbox', EXAMPLES);
 addGroup('Classic small examples', SMALL);
 $('examples').onchange = e => {
 	const ex = ALL[e.target.value];
-	if (ex) { load(ex.src, ex.stdin); save(); }
+	if (ex) { load(ex.src, ex.stdin, ex.basic); save(); }
 	e.target.value = '';
 };
 
@@ -121,7 +123,7 @@ async function sharedSource() {
 	if (x) {
 		const ex = ALL.find(e => e.id === x[1]);
 		if (ex) {
-			load(ex.src, ex.stdin);
+			load(ex.src, ex.stdin, ex.basic);
 			save();
 			sharedNote = `Loaded the example ${ex.name}; press Run to run it`;
 			setStatus(sharedNote);
@@ -132,7 +134,7 @@ async function sharedSource() {
 	const m = /^#src=([\w-]+)/.exec(location.hash);
 	if (!m) return false;
 	try {
-		load(await decodeSource(m[1]));
+		load(await decodeSource(m[1]), '', /&b=1\b/.test(location.hash));	// &b=1: Basic values only
 		save();
 		sharedNote = 'Loaded a shared program; press Run to run it';
 		setStatus(sharedNote);
@@ -146,14 +148,14 @@ async function initialSource() {
 	if (await sharedSource()) return true;
 	try {
 		const s = JSON.parse(localStorage.getItem(STORE));
-		if (s && s.src) { load(s.src, s.stdin); if (s.heap) $('heap').value = s.heap; if (s.stack) $('stack').value = s.stack; $('compiled').checked = !!s.compiled; return false; }
+		if (s && s.src) { load(s.src, s.stdin); if (s.heap) $('heap').value = s.heap; if (s.stack) $('stack').value = s.stack; $('compiled').checked = !!s.compiled; $('basic').checked = !!s.basic; return false; }
 	} catch {}
 	load(EXAMPLES[0].src);
 	return false;
 }
 
 $('share').onclick = async () => {
-	const url = location.origin + location.pathname + '#src=' + await encodeSource(editor.get());
+	const url = location.origin + location.pathname + '#src=' + await encodeSource(editor.get()) + ($('basic').checked ? '&b=1' : '');
 	try { await navigator.clipboard.writeText(url); setStatus(`Link copied (${url.length} characters)`); }
 	catch { prompt('Copy this link', url); }
 };
@@ -260,7 +262,8 @@ async function run(interpreted = false) {
 	setStatus('Compiling…');
 	const t0 = performance.now();
 	const compiled = $('compiled').checked && !interpreted, heap = (+$('heap').value) << 20, stack = (+$('stack').value) << 20;
-	const r = await build({ [main + '.icl']: src }, main, { compiled, heap, stack });
+	const basic = $('basic').checked;
+	const r = await build({ [main + '.icl']: src }, main, { compiled, heap, stack, basic });
 	const buildMs = performance.now() - t0;
 	const errs = showLog(r.log || [], main);
 	if (!r.ok) {
@@ -290,7 +293,7 @@ async function run(interpreted = false) {
 	};
 	runner.onerror = e => { flushOut(); append('\n' + (e.message || 'The program failed') + '\n', 'err'); finishRun('The program failed', true); };
 	if (compiled) runner.postMessage({ wasm: r.wasm.buffer, stdin: $('stdin').value }, [r.wasm.buffer]);
-	else runner.postMessage({ pbc: r.pbc.buffer, heap, stack, stdin: $('stdin').value }, [r.pbc.buffer]);
+	else runner.postMessage({ pbc: r.pbc.buffer, heap, stack, stdin: $('stdin').value, basic }, [r.pbc.buffer]);
 }
 runBtn.onclick = () => run();
 document.addEventListener('keydown', e => {

@@ -1,10 +1,11 @@
 // runner.js: runs a prelinked bytecode program (.pbc) in the WebAssembly abc-interpreter (the
 // target wasm32_bc's), with the console in callbacks and named files in a MemFS (BACKLOG XC-26).
 //
-//   const r = await runProgram(ABCInterpreter, files, pbc, { heap, stack, stdin, write, fs });
+//   const r = await runProgram(ABCInterpreter, files, pbc, { heap, stack, stdin, write, fs, basic });
 //   files: {'abc-interpreter.wasm': bytes, 'abc-interpreter-util.wasm': bytes}; r: {ok, error, code}
 //   (code 255 after abort or a range error, as native code: LIB-38)
 // write(file, string): file 1 stdout, 2 stderr; strings are bytes (latin1), as the interpreter's.
+// basic (XC-37): basic values only, as clm -b; a compiled program has it in its options object.
 //
 //   const r = await runCompiled(module, { stdin, write, fs });   (XC-28, the compiled mode)
 //   module: a WASI command module (WebAssembly.Module) from Toolchain.build's compiled mode; it sees
@@ -58,6 +59,7 @@ export async function runProgram(ABCInterpreter, files, pbc, opts) {
 			file_write: (f, s) => write(f, s),
 			stdin_read: () => { const s = stdin; stdin = null; return s === '' ? null : s; },
 			fs: opts.fs ? memFs(opts.fs) : null,
+			basic_values_only: !!opts.basic,	// XC-37: clm -b (print_sc prints nothing)
 			interpreter_imports: {
 				illegal_instr: function (addr, instr) {
 					error = 'illegal instruction ' + instr + ' (' + ABCInterpreter.instructions[instr] + ')' +

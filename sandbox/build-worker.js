@@ -2,7 +2,7 @@
 // and the library packs listed in assets/manifest.json once, then builds programs on request. The
 // files of the compiled mode (XC-28: cg.wasm and the object packs, "mode": "compiled") are loaded
 // with the first compiled build.
-//   in:  {type: 'build', id, sources: {name: text}, main, compiled, heap, stack}
+//   in:  {type: 'build', id, sources: {name: text}, main, compiled, heap, stack, basic}
 //   out: {type: 'progress', text, done, total} {type: 'ready', ms} {type: 'error', text}
 //        {type: 'built', id, ok, log, pbc or wasm, times, stage, module}
 import { Toolchain } from './toolchain.js';
@@ -85,6 +85,7 @@ async function build(msg) {
 		let r, tries = 0, nsad = false;
 		for (;;) {
 			const opts = msg.compiled ? { compiled: true, heap: msg.heap, stack: msg.stack } : {};
+			if (msg.basic) opts.basic = true;	// XC-37: clm -b
 			if (nsad) opts.coclOptions = ['-nsad'];
 			try { r = await toolchain.build(msg.sources, msg.main, opts); break; }
 			catch (e) {

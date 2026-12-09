@@ -1,6 +1,6 @@
 // run-worker.js: runs one program in the wasm abc-interpreter (BACKLOG XC-26); the page
 // terminates the worker to stop it. Output goes out in batches as the program runs.
-//   in:  {pbc, heap, stack, stdin} or {wasm, stdin} (the compiled mode, XC-28: a wasm32-wasi program)
+//   in:  {pbc, heap, stack, stdin, basic} or {wasm, stdin} (the compiled mode, XC-28: a wasm32-wasi program)
 //   out: {type: 'out', fd, text} ... {type: 'done', ok, code, error, stackOverflow, ms, files: [[name, bytes]]}
 import { ABCInterpreter } from './abc-interpreter.mjs';
 import { runProgram, runCompiled } from './runner.js';
@@ -21,7 +21,7 @@ function write(fd, s) {
 }
 
 onmessage = async e => {
-	const { pbc, wasm, heap, stack, stdin } = e.data;
+	const { pbc, wasm, heap, stack, stdin, basic } = e.data;
 	const fs = new MemFS();
 	let r, t0;
 	if (wasm) {
@@ -35,7 +35,7 @@ onmessage = async e => {
 			files[f] = new Uint8Array(await (await fetch('assets/' + f)).arrayBuffer());
 		t0 = performance.now();
 		last = t0;
-		r = await runProgram(ABCInterpreter, files, new Uint8Array(pbc), { heap, stack, stdin, write, fs });
+		r = await runProgram(ABCInterpreter, files, new Uint8Array(pbc), { heap, stack, stdin, write, fs, basic });
 	}
 	const ms = performance.now() - t0;
 	flush();

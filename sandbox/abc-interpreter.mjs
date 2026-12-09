@@ -613,6 +613,9 @@ class ABCInterpreter {
 			 * next part of the standard input as a string, or null at its end (by default there is none). */
 			file_write: null,
 			stdin_read: () => null,
+			/* clean_claude (BACKLOG XC-37): basic values only, as clm -b: print_sc prints nothing, and
+			 * print_symbol_sc a Char without quotes and no constructor names */
+			basic_values_only: false,
 			fs: null, /* node's fs module, for named files */
 			/* clean_claude (BACKLOG LIB-29): the functions a ccall can call, by the C name (ccall_imports) */
 			ccall_functions: {},
@@ -654,7 +657,7 @@ class ABCInterpreter {
 					throw new ABCError ('could not parse bytecode: invalid magic number (corrupt or outdated file?)');
 				if (prog[1] != 1) // settings.h: ABC_PRELINKED_VERSION
 					throw new ABCError ('could not parse bytecode: invalid prelinked bytecode version (incompatible toolset version?)');
-				if (prog[2] != 25) // settings.h: ABC_VERSION (24: clean_claude LIB-10, 25: LIB-29)
+				if (prog[2] != 26) // settings.h: ABC_VERSION (24: clean_claude LIB-10, 25: LIB-29, 26: XC-37)
 					throw new ABCError ('could not parse bytecode: invalid bytecode version (incompatible toolset version?)');
 
 				prog=prog.slice(3);
@@ -802,6 +805,7 @@ class ABCInterpreter {
 					print_bool: function (v) {
 						me.log(v==0 ? 'False' : 'True');
 					},
+					basic_values_only: () => opts.basic_values_only ? 1 : 0,
 					print_char: function (v) {
 						me.log("'"+String.fromCharCode(v)+"'");
 					},
@@ -2540,6 +2544,7 @@ ABCInterpreter.instructions=[
 	"vbreak_c",
 	"vtr_c",
 	"vutf8_c",
+	"print_sc",
 	"A_data_IIIla",
 	"A_data_IIl",
 	"A_data_IlI",

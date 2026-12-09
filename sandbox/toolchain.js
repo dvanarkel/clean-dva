@@ -56,6 +56,10 @@ export class Toolchain {
 	// options.heap and options.stack (bytes) go in its options object as clm's -h and -s.
 	// With the packs of deep mode (XC-33, the sandbox's) cg gets -deep: calls don't nest on the
 	// wasm call stack, so recursion is limited by the A and B stacks (options.stack), as natively.
+	// options.basic (XC-37): basic values only, as clm -b (the result's Ints, Reals, Chars, Bools
+	// and Strings without constructors, brackets, commas or quotes): the compiled runtime's flag 1.
+	// Interpreted it is an option of the run instead (runProgram's basic: the interpreter's
+	// print_sc and print_symbol_sc look at it), so the bytecode is the same either way.
 	async build(sources, main, options = {}) {
 		const fs = this.fs.clone(), log = [], times = {};
 		const timed = async (k, f) => { const t = performance.now(); const r = await f(); times[k] = (times[k] || 0) + performance.now() - t; return r; };
@@ -145,7 +149,7 @@ export class Toolchain {
 		}
 		const i64 = v => { const b = new Uint8Array(8); new DataView(b.buffer).setBigInt64(0, BigInt(v), true); return b; };
 		const optionsObject = dataObject('.data.clean_options', [['heap_size', i64(options.heap || 64 << 20)],
-			['ab_stack_size', i64(options.stack || 512 << 10)], ['flags', i64(options.noResult ? 16 : 0)]]);
+			['ab_stack_size', i64(options.stack || 512 << 10)], ['flags', i64((options.noResult ? 16 : 0) | (options.basic ? 1 : 0))]]);
 		const rt = this.runtime, file = p => ({ name: p.slice(p.lastIndexOf('/') + 1), bytes: fs.read(p) });
 		const r = await timed('link', async () => link([file(rt.crt1), ...objs, { name: 'options.o', bytes: optionsObject }, ...libs, ...rt.archives.map(file)]));
 		if (!r.ok) { log.push(...r.errors); return { ok: false, log, times, stage: 'link' }; }
