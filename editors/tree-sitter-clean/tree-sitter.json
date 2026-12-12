@@ -1,0 +1,19 @@
+{
+  "grammars": [
+    {
+      "name": "clean",
+      "camelcase": "Clean",
+      "scope": "source.clean",
+      "path": ".",
+      "file-types": ["icl", "dcl"],
+      "highlights": "queries/highlights.scm"
+    }
+  ],
+  "metadata": {
+    "version": "0.9.0",
+    "license": "BSD-2-Clause",
+    "description": "Forgiving Clean grammar for editors (Zed): items at column 0, token runs inside",
+    "links": { "repository": "https://github.com/dvanarkel/clean-dva" }
+  },
+  "bindings": { "c": false, "go": false, "node": false, "python": false, "rust": false, "swift": false }
+}
