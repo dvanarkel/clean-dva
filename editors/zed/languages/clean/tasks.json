@@ -1,0 +1,21 @@
+[
+  {
+    "label": "clyde: build $ZED_STEM",
+    "command": "clyde",
+    "args": ["-I", "$ZED_DIRNAME", "$ZED_STEM", "-o", "$ZED_STEM"],
+    "cwd": "$ZED_DIRNAME",
+    "tags": ["clean-start"]
+  },
+  {
+    "label": "clyde: run $ZED_STEM",
+    "command": "clyde -I \"$ZED_DIRNAME\" \"$ZED_STEM\" -o \"$ZED_STEM\" && \"./$ZED_STEM\"",
+    "cwd": "$ZED_DIRNAME",
+    "tags": ["clean-start"]
+  },
+  {
+    "label": "clyde: build $ZED_STEM for the debugger",
+    "command": "clyde",
+    "args": ["-g", "-I", "$ZED_DIRNAME", "$ZED_STEM", "-o", "$ZED_STEM"],
+    "cwd": "$ZED_DIRNAME"
+  }
+]
