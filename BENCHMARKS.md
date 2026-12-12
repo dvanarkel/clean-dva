@@ -4,10 +4,10 @@ How fast this toolchain's programs are, on ten machine and system combinations, 
 package manager, with its own builds of the Clean compiler) and GHC (the main Haskell compiler). The full tables,
 per program and per machine, are on the **[benchmark page](https://dvanarkel.github.io/clean-dva/benchmarks.html)**.
 
-These numbers were measured with **release 0.8** (packages 20261209, 2026-12-09), with its defaults:
-inlining before strictness analysis, the new strictness analyser, tail recursion modulo context,
-list-literal fusion and deep returns. GHC didn't change, so its times are from its earlier run
-(GHC 9.14.1, 2026-12-04).
+These numbers were measured with **release 0.9** (2026-12-11, with its defaults), built just
+before the release from the same compiler, code generator, runtime and libraries as the 0.9 packages. GHC
+didn't change, so its times are from its earlier run (GHC 9.14.1, 2026-12-04), except on the Linux
+x86-64 Intel machine, where it ran with the Clean programs.
 
 ## The programs
 
@@ -33,6 +33,7 @@ GHC's GMP, the thread ones, and the regular-expression ones.
 | Windows arm64 | a Windows on Arm laptop |
 | MacBook Pro 2020, Intel Core i7 | native x86-64 |
 | Intel N150 mini PC, Windows 11 | native x86-64 |
+| Linux x86-64 (Ubuntu 24.04) on the same MacBook Pro | native x86-64 in a virtual machine |
 | Linux x86-64, glibc and musl; macOS x86-64 | Rosetta 2 on the M4 (musl: the plain `linux_x64` package; glibc: `linux_x64_glibc`) |
 | Windows x86-64 | Prism emulation on the laptop |
 
@@ -51,36 +52,42 @@ native Intel machines.
   an error.
 - Geometric means (the average of the time ratios, multiplied rather than added) over the programs
   that run at least 0.05 s.
-- Nitrile: its newest base packages (Linux and Windows x86-64; it has no macOS or arm64 build).
+- Nitrile: its newest base packages (Linux and Windows x86-64; it has no macOS or arm64 build),
+  compared on the two native x86-64 machines only: under emulation its times say more about the
+  emulator than about the code.
   GHC 9.14.1 with `-O2` and its default run-time settings (not on Windows arm64). Both sides could be
   tuned per program (GHC with options such as `-fllvm` or a larger allocation area, `+RTS -A`; ours
   with `-h`, `-hoist` or `-fusion_literals`); the tables use the same settings for every program.
 
-## Results (release 0.8)
+## Results (0.9)
 
 Geometric mean of each column's time over the base (below 1 is faster than the base), over the 75
-programs that run at least 0.05 s; the last column is 0.7's time over 0.8's, both with their defaults:
+programs that run at least 0.05 s; the last column is 0.8's time over 0.9's, both with their defaults
+(above 1: 0.9 is faster):
 
-| machine | ours (`-ci`, default) | Nitrile | GHC | 0.8 against 0.7 |
+| machine | ours (`-ci`, default) | Nitrile | GHC | 0.9 against 0.8 |
 |---|---|---|---|---|
-| Linux x64 glibc (Rosetta) | 1.05 | 1.25 | 2.69 | 1.21 |
-| Linux x64 musl (Rosetta) | 1.04 | - | 2.88 | 1.22 |
-| Windows x64 (Prism) | 1.03 | 1.14 | 2.71 | 1.11 |
-| macOS x64 (Rosetta) | 1.02 | - | 3.01 | 1.17 |
-| macOS x64, Intel i7 | 1.01 | - | 2.63 | 1.11 |
-| Windows x64, Intel N150 | 1.01 | 1.14 | 2.75 | 1.13 |
-| macOS arm64, M4 | 1.03 | - | 2.70 | 1.17 |
-| Linux arm64 glibc | 1.01 | - | 2.34 | 1.23 |
-| Linux arm64 musl | 1.02 | - | 2.41 | 1.21 |
-| Windows arm64 | 1.01 | - | - | 1.24 |
+| Linux x64 glibc (Rosetta) | 1.05 | - | 2.68 | 1.00 |
+| Linux x64 musl (Rosetta) | 1.05 | - | 2.86 | 0.99 |
+| Windows x64 (Prism) | 1.02 | - | 2.85 | 1.05 |
+| macOS x64 (Rosetta) | 1.02 | - | 3.04 | 1.01 |
+| macOS x64, Intel i7 | 0.99 | - | 2.57 | 1.00 |
+| Windows x64, Intel N150 | 1.02 | 1.21 | 2.91 | 1.05 |
+| Linux x64, Intel i7 (virtual machine) | 1.02 | 1.31 | 2.42 | 1.09 |
+| macOS arm64, M4 | 1.02 | - | 2.80 | 1.05 |
+| Linux arm64 glibc | 1.02 | - | 2.38 | 1.02 |
+| Linux arm64 musl | 1.01 | - | 2.43 | 1.02 |
+| Windows arm64 | 1.02 | - | - | 1.04 |
 
-In short: 0.8 is 11-24% faster than 0.7 on every machine; GHC takes 2.3-3 times our time on the
-geometric mean; Nitrile's Clean compilers take 11-19% longer than ours with our defaults (14-25% longer
-without index checks, Nitrile's own setting) where they run; index checks cost 1-5%.
+In short: 0.9 is as fast as 0.8 under Rosetta and on the Intel Mac's macOS and 2-9% faster on the
+other machines; GHC takes 2.4-3 times our time on the geometric mean; Nitrile's Clean compilers take
+21-31% longer than ours without index checks (Nitrile's own setting) on the two native Intel
+machines; index checks cost 1-5%. The N150's three slow programs of 0.8 (methcall, threadring,
+chameneosredux) were fixed in 0.8.1 and stay fixed.
 
-Known in 0.8, fixed in the coming 0.8.1: on the Intel N150 three programs with little live data
-(methcall, threadring, chameneosredux) are 2-3x slower than in 0.7, because the collector keeps at
-least 1 MB of heap; `clm -gcm` avoids it.
+One program is clearly slower than in 0.8 on x86-64: integrate, 9-14% on four of the x86-64 machines
+(and faster on the others), because the collector now keeps a smaller minimum heap there, which suits
+most programs better.
 
 ## Where GHC is faster, and why
 
@@ -88,24 +95,27 @@ GHC wins some programs. Each was looked at with profiles, the generated assembly
 
 | program | GHC's time / ours | why |
 |---|---|---|
-| gen_regexps | 0.32-0.67 | an inner list-comprehension generator recomputed for every outer element; GHC shares it. `clm -hoist`: about 2.5x faster, level with GHC. |
-| bernouilli | 0.50-0.73 | big-integer arithmetic against GMP: our add and multiply loops do one limb at a time. |
-| sumcol | 0.49-0.92 | one C library call per number read; GHC parses a ByteString. Reading in 64 KB blocks in Clean matches GHC. |
-| solid, sched | 0.68-0.95 | GHC inlines small functions (selectors, wrappers) and specialises on known function arguments before strictness analysis; ours allocates thunks for some of them. |
-| kahan, nsievebits, parstof | 0.68-0.95 | calls GHC inlines; shift counts that x86-64 wants in one register. |
+| gen_regexps | 0.23-0.69 | an inner list-comprehension generator recomputed for every outer element; GHC shares it. `clm -hoist` shares it too (about 2.5x faster, level with GHC), but is not the default: the shared list can use a lot of memory. |
+| bernouilli | 0.48-0.75 | big-integer arithmetic against GMP, the hand-tuned C library GHC uses for its Integer. |
+| solid | 0.62-0.87 | more allocation than GHC, and our default collector has no nursery (`clm -gen` has one). |
+| sumcol | 0.49-0.95 | start-up and number parsing: a few hundredths of a second. |
+| kahan, nsievebits, parstof | 0.71-0.94 | on some x86-64 machines only; ours on arm64. |
+| sched | 0.91-0.92 | on four machines, by 5-9%. |
 
-No longer GHC wins in 0.8: integrate (GHC now takes 1.9-5x our time: imported bodies and list-literal
-fusion are defaults), ackermann (deep returns are the default: GHC 1.5-3.6x), digits_of_e2 (about even).
+No longer GHC wins: integrate (imported bodies and list-literal fusion are defaults: GHC takes
+1.6-4.5x our time), ackermann (deep returns: GHC 1.2-3.8x), mandelbrot and x2n1 (GHC 1.2-2.4x),
+methcall (its fair version: GHC 2.4x), digits_of_e2 (about even). harmonic, rfib and tak go GHC's
+way only under emulation.
 
 ## Other measurements
 
-- **Generational collector** (`clm -gen`, opt-in): within 1-2% of the default collector's time on the
+- **Generational collector** (`clm -gen`, opt-in; measured 2026-12-04): within 1-2% of the default collector's time on the
   geometric mean of the programs; integrate in 0.41 of the time, bernouilli 0.80; small programs use
   more memory, which is why it is not the default yet.
 - **Fusion and cross-module inlining**: over 65 programs, `-bodies` makes the geometric mean about 3%
   faster (integrate, genfft, fannkuchredux 30-40%); list-literal fusion another 4%. Both are defaults
   in 0.8.
-- **WebAssembly**: compiled (`-target wasm32_wasi`, under wasmtime) about 2.4x native time over 20
+- **WebAssembly** (measured with 0.8): compiled (`-target wasm32_wasi`, under wasmtime) about 2.4x native time over 20
   programs; loops over arrays and Reals about 1.2x, mandelbrot at native speed; the slowest are
   call- and allocation-heavy programs. The WebAssembly interpreter (`-target wasm32_bc`) is about 31x
   native.
