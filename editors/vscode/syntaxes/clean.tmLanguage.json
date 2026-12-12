@@ -1,0 +1,201 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Clean",
+  "scopeName": "source.clean",
+  "fileTypes": ["icl", "dcl"],
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#module-header" },
+    { "include": "#import" },
+    { "include": "#code-block" },
+    { "include": "#type-definition" },
+    { "include": "#type-signature" },
+    { "include": "#class-instance" },
+    { "include": "#expression" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.block.documentation.clean",
+          "begin": "/\\*\\*(?!/)",
+          "end": "\\*/",
+          "patterns": [{ "include": "#block-comment-nested" }]
+        },
+        { "include": "#block-comment" },
+        {
+          "name": "comment.line.documentation.clean",
+          "match": "//\\*.*$"
+        },
+        {
+          "name": "comment.line.double-slash.clean",
+          "match": "//.*$"
+        }
+      ]
+    },
+    "block-comment": {
+      "name": "comment.block.clean",
+      "begin": "/\\*",
+      "end": "\\*/",
+      "patterns": [{ "include": "#block-comment-nested" }]
+    },
+    "block-comment-nested": {
+      "begin": "/\\*",
+      "end": "\\*/",
+      "patterns": [{ "include": "#block-comment-nested" }]
+    },
+    "module-header": {
+      "match": "^\\s*(?:(implementation|definition|system)\\s+)?(module)\\s+([A-Za-z_][A-Za-z0-9_`.]*)",
+      "captures": {
+        "1": { "name": "keyword.other.module.clean" },
+        "2": { "name": "keyword.other.module.clean" },
+        "3": { "name": "entity.name.namespace.clean" }
+      }
+    },
+    "import": {
+      "patterns": [
+        {
+          "begin": "^\\s*(from)\\s+([A-Za-z_][A-Za-z0-9_`.]*)\\s+(import)\\b",
+          "beginCaptures": {
+            "1": { "name": "keyword.control.import.clean" },
+            "2": { "name": "entity.name.namespace.clean" },
+            "3": { "name": "keyword.control.import.clean" }
+          },
+          "end": "(?=^\\S)|(?=^\\s*$)",
+          "patterns": [
+            { "include": "#comments" },
+            { "match": "\\b(qualified|as|class|instance|generic|code|::)\\b", "name": "keyword.control.import.clean" },
+            { "include": "#upper-name" },
+            { "include": "#operators" }
+          ]
+        },
+        {
+          "begin": "^\\s*(import)\\b(\\s+qualified)?",
+          "beginCaptures": {
+            "1": { "name": "keyword.control.import.clean" },
+            "2": { "name": "keyword.control.import.clean" }
+          },
+          "end": "(?=^\\S)|(?=^\\s*$)",
+          "patterns": [
+            { "include": "#comments" },
+            { "match": "\\b(qualified|as|code)\\b", "name": "keyword.control.import.clean" },
+            { "match": "[A-Za-z_][A-Za-z0-9_`.]*", "name": "entity.name.namespace.clean" }
+          ]
+        }
+      ]
+    },
+    "code-block": {
+      "begin": "\\b(code)\\s*(inline)?\\s*\\{",
+      "beginCaptures": {
+        "1": { "name": "keyword.other.clean" },
+        "2": { "name": "keyword.other.clean" }
+      },
+      "end": "\\}",
+      "contentName": "meta.embedded.abc.clean",
+      "patterns": [
+        { "include": "#comments" },
+        { "match": "^\\s*[a-zA-Z_][a-zA-Z0-9_]*", "name": "support.function.abc.clean" },
+        { "include": "#literals" }
+      ]
+    },
+    "type-definition": {
+      "begin": "^\\s*(::)\\s*",
+      "beginCaptures": { "1": { "name": "keyword.operator.double-colon.clean" } },
+      "end": "(?=^\\S)|(?=^\\s*$)",
+      "patterns": [
+        { "include": "#comments" },
+        {
+          "match": "\\G[*!]?([A-Z][A-Za-z0-9_`]*|\\([^)]*\\))",
+          "captures": { "1": { "name": "entity.name.type.clean" } }
+        },
+        { "include": "#type-expression" }
+      ]
+    },
+    "type-signature": {
+      "match": "^\\s*((?:[A-Za-z_][A-Za-z0-9_`]*)|\\([^)\\s]+\\))\\s*(?:infix[lr]?\\s+\\d\\s*)?(::)(?!=)",
+      "captures": {
+        "1": { "name": "entity.name.function.clean" },
+        "2": { "name": "keyword.operator.double-colon.clean" }
+      }
+    },
+    "class-instance": {
+      "match": "^\\s*(class|instance|derive|generic)\\s+([A-Za-z_][A-Za-z0-9_`]*|\\([^)]*\\))",
+      "captures": {
+        "1": { "name": "keyword.other.clean" },
+        "2": { "name": "entity.name.type.class.clean" }
+      }
+    },
+    "type-expression": {
+      "patterns": [
+        { "include": "#comments" },
+        { "match": "->|=>|\\||:==|=:|=|\\.|&|\\*|!|\\^|\\[|\\]|\\{|\\}|,", "name": "keyword.operator.type.clean" },
+        { "include": "#keywords" },
+        { "include": "#basic-types" },
+        { "include": "#upper-name" },
+        { "match": "\\b[a-z][A-Za-z0-9_`]*\\b", "name": "variable.other.type.clean" }
+      ]
+    },
+    "expression": {
+      "patterns": [
+        { "include": "#comments" },
+        { "include": "#literals" },
+        { "include": "#keywords" },
+        { "include": "#basic-types" },
+        { "include": "#upper-name" },
+        { "include": "#definition-start" },
+        { "include": "#operators" }
+      ]
+    },
+    "definition-start": {
+      "match": "^([a-z_][A-Za-z0-9_`]*)(?=[^=\\n]*(?<![=:<>!])=(?![=:>]))",
+      "captures": { "1": { "name": "entity.name.function.clean" } }
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "match": "\\b(case|of|if|let!?|in|where|with|otherwise|dynamic|code|inline|special|foreign|export|ccall|stdcall|infix|infixl|infixr|class|instance|derive|generic|default|module|import|from|qualified|as|system|definition|implementation)\\b",
+          "name": "keyword.control.clean"
+        },
+        { "match": "#!?", "name": "keyword.control.let-before.clean" },
+        { "match": "\\b(True|False)\\b", "name": "constant.language.boolean.clean" }
+      ]
+    },
+    "basic-types": {
+      "match": "\\b(Int|Char|Real|Bool|String|File|World|Dynamic)\\b",
+      "name": "support.type.basic.clean"
+    },
+    "upper-name": {
+      "match": "\\b[A-Z][A-Za-z0-9_`]*\\b",
+      "name": "entity.name.type.clean"
+    },
+    "literals": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.clean",
+          "begin": "\"",
+          "end": "\"|$",
+          "patterns": [{ "include": "#escape" }]
+        },
+        {
+          "name": "string.quoted.single.clean",
+          "match": "'(?:[^'\\\\\\n]|\\\\(?:[nrtbfvae'\"\\\\?]|[0-7]{1,3}|x[0-9A-Fa-f]+|d[0-9]+))+'",
+          "captures": { "0": { "patterns": [{ "include": "#escape" }] } }
+        },
+        { "name": "constant.numeric.real.clean", "match": "(?<![A-Za-z0-9_`])[+-]?\\d+\\.\\d+(?:E[+-]?\\d+)?\\b" },
+        { "name": "constant.numeric.real.clean", "match": "(?<![A-Za-z0-9_`])[+-]?\\d+E[+-]?\\d+\\b" },
+        { "name": "constant.numeric.hex.clean", "match": "(?<![A-Za-z0-9_`])[+-]?0x[0-9A-Fa-f]+\\b" },
+        { "name": "constant.numeric.integer.clean", "match": "(?<![A-Za-z0-9_`])[+-]?\\d+\\b" }
+      ]
+    },
+    "escape": {
+      "match": "\\\\(?:[nrtbfvae'\"\\\\?]|[0-7]{1,3}|x[0-9A-Fa-f]+|d[0-9]+)",
+      "name": "constant.character.escape.clean"
+    },
+    "operators": {
+      "patterns": [
+        { "match": "->|<-|<-:|<\\||\\\\\\\\|=:|:==|=>|::|\\|", "name": "keyword.operator.clean" },
+        { "match": "[~@#$%^?!+\\-*<>\\\\/|&=:.]+", "name": "keyword.operator.clean" }
+      ]
+    }
+  }
+}
