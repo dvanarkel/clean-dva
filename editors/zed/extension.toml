@@ -1,0 +1,22 @@
+id = "clean"
+name = "Clean"
+version = "0.9.0"
+schema_version = 1
+authors = ["Diederik van Arkel"]
+description = "Clean: syntax, outline, clyde-lsp (diagnostics, hover, go to definition, completion) and the clean_dap debugger"
+repository = "https://github.com/dvanarkel/clean-dva"
+
+# The grammar lives next to this extension in ide_claude. Zed fetches it
+# with git: until it is published, editors/zed/dev.sh points this at the
+# local checkout (file://) for `zed: install dev extension`.
+[grammars.clean]
+repository = "https://github.com/dvanarkel/clean-dva"
+rev = "main"
+path = "LanguageServer/editors/tree-sitter-clean"
+
+[language_servers.clyde-lsp]
+name = "clyde-lsp"
+languages = ["Clean"]
+
+[debug_adapters.clean]
+schema_path = "debug_adapter_schemas/clean.json"
