@@ -14,7 +14,7 @@ fi
 cp "$here/Clean.plist" "$dest/Clean.plist"
 echo "installed $dest/Clean.plist"
 if ! command -v clyde-lsp > /dev/null; then
-	echo "clyde-lsp isn't in your PATH: put a Clean toolchain's bin there (it has clyde-lsp),"
-	echo "or link Clyde's (ln -s /Applications/Clyde.app/Contents/MacOS/clyde-lsp /usr/local/bin/clyde-lsp)"
+	echo "clyde-lsp isn't in your PATH: Clyde's Settings > General > Install Command Line Tool... links it"
+	echo "(to the release chosen in Clyde), or put a Clean toolchain's bin in your PATH (it has clyde-lsp)"
 	echo "or give its full path in BBEdit > Settings > Languages > Clean > Server."
 fi
