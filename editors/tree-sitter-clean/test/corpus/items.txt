@@ -1,0 +1,143 @@
+==================
+Module header, imports, signature and clauses
+==================
+
+implementation module M
+
+import StdEnv, qualified Data.Map as Map
+from StdList import map, :: T
+
+/* a /* nested */ comment */
+f :: !Int [a] -> (Int, a)
+f n [x:_] = (n + 1, x)
+f n []
+	| n > 0 = abort "f"
+	= undef
+
+Start = 'Map'.size Map.newMap
+
+---
+
+(source_file
+  (module_header
+    name: (module_name))
+  (import
+    (type_identifier)
+    (keyword)
+    (type_identifier)
+    (type_identifier)
+    (keyword)
+    (type_identifier))
+  (import
+    (type_identifier)
+    (identifier)
+    (type_identifier))
+  (block_comment)
+  (signature
+    name: (identifier)
+    (type_identifier)
+    (list
+      (identifier))
+    (parenthesized
+      (type_identifier)
+      (identifier)))
+  (function_definition
+    name: (identifier)
+    (identifier)
+    (list
+      (identifier)
+      (identifier))
+    (parenthesized
+      (identifier)
+      (operator)
+      (integer)
+      (identifier)))
+  (function_definition
+    name: (identifier)
+    (identifier)
+    (list)
+    (identifier)
+    (operator)
+    (integer)
+    (identifier)
+    (string)
+    (identifier))
+  (function_definition
+    name: (constructor)
+    (qualified_name)
+    (constructor)
+    (identifier)))
+
+==================
+Types, classes, instances, where at column 0
+==================
+
+:: *Tree a = Leaf | Node (Tree a) a (Tree a)
+:: R = { x :: !Int, y :: [Char] }
+
+class C a where
+	c :: a -> Int
+
+(+++) infixr 5 :: !String !String -> String
+
+instance == Bool
+where
+ (==) a b = code inline { eqB }
+
+instance 'Data.Error'.toError Int where toError _ = 0
+
+---
+
+(source_file
+  (type_definition
+    name: (type_identifier)
+    (identifier)
+    (type_identifier)
+    (type_identifier)
+    (parenthesized
+      (type_identifier)
+      (identifier))
+    (identifier)
+    (parenthesized
+      (type_identifier)
+      (identifier)))
+  (type_definition
+    name: (type_identifier)
+    (braces
+      (identifier)
+      (type_identifier)
+      (identifier)
+      (list
+        (type_identifier))))
+  (class_definition
+    name: (type_identifier)
+    (identifier)
+    (keyword)
+    (identifier)
+    (identifier)
+    (type_identifier))
+  (signature
+    name: (operator_name)
+    (integer)
+    (type_identifier)
+    (type_identifier)
+    (type_identifier))
+  (instance_definition
+    class: (operator_name)
+    (constructor)
+    (keyword)
+    (parenthesized
+      (operator))
+    (identifier)
+    (identifier)
+    (keyword)
+    (keyword)
+    (braces
+      (identifier)))
+  (instance_definition
+    class: (qualified_name)
+    (constructor)
+    (keyword)
+    (identifier)
+    (identifier)
+    (integer)))
