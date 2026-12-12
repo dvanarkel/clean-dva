@@ -657,7 +657,7 @@ class ABCInterpreter {
 					throw new ABCError ('could not parse bytecode: invalid magic number (corrupt or outdated file?)');
 				if (prog[1] != 1) // settings.h: ABC_PRELINKED_VERSION
 					throw new ABCError ('could not parse bytecode: invalid prelinked bytecode version (incompatible toolset version?)');
-				if (prog[2] != 26) // settings.h: ABC_VERSION (24: clean_claude LIB-10, 25: LIB-29, 26: XC-37)
+				if (prog[2] != 27) // settings.h: ABC_VERSION (24: clean_claude LIB-10, 25: LIB-29, 26: XC-37, 27: LIB-40)
 					throw new ABCError ('could not parse bytecode: invalid bytecode version (incompatible toolset version?)');
 
 				prog=prog.slice(3);
@@ -2545,6 +2545,8 @@ ABCInterpreter.instructions=[
 	"vtr_c",
 	"vutf8_c",
 	"print_sc",
+	"fillcp",
+	"fillcp_u",
 	"A_data_IIIla",
 	"A_data_IIl",
 	"A_data_IlI",

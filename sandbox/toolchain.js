@@ -14,9 +14,9 @@ import { MemFS, runWasi } from './wasi.js';
 import { readPack } from './pack.js';
 import { link, dataObject } from './wasmld.js';
 
-// -noltr: lazy tuple recursion (CC-74, on by default since 2026-12-08) emits fillcp, which the
-// interpreter's bcgen doesn't know; the sandbox compiles without it (both modes, so they agree)
-export const COCL_OPTIONS = ['-dynamics', '-fusion', '-wmt', '-noltr'];
+// lazy tuple recursion (CC-74, cocl's default) emits fillcp, which bcgen and the interpreter know
+// since LIB-40 (ABC_VERSION 27); before that the sandbox compiled with -noltr (LIB-39)
+export const COCL_OPTIONS = ['-dynamics', '-fusion', '-wmt'];
 
 export class Toolchain {
 	constructor(modules, packs = []) {

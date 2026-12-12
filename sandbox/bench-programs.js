@@ -1,5 +1,5 @@
 // bench-programs.js, made by tools/bench_programs.py from examples_claude/benchmarks
-// (Benchmarks Game programs, Revised BSD licence: LICENSE.benchmarksgame there).
+// (Benchmarks Game programs, Revised BSD licence: THIRD_PARTY.txt).
 export const PROGRAMS = [
  {
   "name": "fibo",
