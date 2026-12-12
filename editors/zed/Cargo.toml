@@ -1,0 +1,14 @@
+[package]
+name = "zed-clean"
+version = "0.9.0"
+edition = "2021"
+license = "BSD-2-Clause"
+publish = false
+
+[lib]
+path = "src/lib.rs"
+crate-type = ["cdylib"]
+
+[dependencies]
+zed_extension_api = "0.7.0"
+serde_json = "1"
