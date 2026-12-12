@@ -1,0 +1,16 @@
+{
+  "type": "object",
+  "required": ["request", "program"],
+  "properties": {
+    "request": { "type": "string", "enum": ["launch"], "description": "clean_dap starts the program" },
+    "program": { "type": "string", "description": "The Clean program, built with clm -g (clyde -g)" },
+    "args": { "type": "array", "items": { "type": "string" }, "description": "Program arguments" },
+    "cwd": { "type": "string", "description": "Working directory of the program" },
+    "env": { "type": "object", "additionalProperties": { "type": "string" }, "description": "Extra environment variables" },
+    "sourcePaths": { "type": "array", "items": { "type": "string" }, "description": "Folders with the program's .icl files" },
+    "abcDirs": { "type": "array", "items": { "type": "string" }, "description": "Folders with the program's .abc files, when they are not next to the sources" },
+    "mainModule": { "type": "string", "description": "The main module, when the program's name is not its name" },
+    "stopOnEntry": { "type": "boolean", "description": "Stop at the program's first Clean function" },
+    "runtimeErrors": { "type": "boolean", "default": true, "description": "Stop on Clean run-time errors" }
+  }
+}
