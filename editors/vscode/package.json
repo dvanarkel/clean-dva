@@ -1,22 +1,178 @@
 {
-  "name": "clyde-lsp",
-  "displayName": "Clean (clyde-lsp)",
-  "description": "Clean language support through clyde-lsp: diagnostics as you type, hover types, go to definition, symbols.",
-  "version": "0.1.0",
-  "publisher": "clean",
+  "name": "clean-clyde",
+  "displayName": "Clean (Clyde)",
+  "description": "The Clean functional language: clyde-lsp's diagnostics, types, completion, references and rename; .clyde workspaces; build, run and test through the clyde command; debugging with clean_dap.",
+  "version": "0.9.0",
+  "publisher": "clean-dva",
+  "license": "SEE LICENSE IN LICENSE",
+  "repository": { "type": "git", "url": "https://github.com/dvanarkel/clean-dva" },
   "engines": { "vscode": "^1.90.0" },
-  "categories": ["Programming Languages"],
+  "categories": ["Programming Languages", "Debuggers", "Linters", "Testing"],
+  "keywords": ["clean", "functional", "clyde", "icl", "dcl"],
   "main": "./extension.js",
-  "activationEvents": [],
+  "activationEvents": ["workspaceContains:**/*.clyde", "workspaceContains:**/*.icl"],
   "contributes": {
-    "languages": [{ "id": "clean", "aliases": ["Clean"], "extensions": [".icl", ".dcl"], "configuration": "./language-configuration.json" }],
-    "configuration": {
-      "title": "Clean (clyde-lsp)",
-      "properties": {
-        "clyde-lsp.path": { "type": "string", "default": "clyde-lsp", "description": "The clyde-lsp executable." },
-        "clyde-lsp.searchPaths": { "type": "array", "items": { "type": "string" }, "default": [], "description": "Folders to find imported modules in, besides the workspace folders and CLEAN_HOME's StdEnv." }
+    "languages": [
+      {
+        "id": "clean",
+        "aliases": ["Clean", "clean"],
+        "extensions": [".icl", ".dcl"],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "clyde-workspace",
+        "aliases": ["Clyde workspace"],
+        "extensions": [".clyde"],
+        "configuration": "./clyde-configuration.json"
       }
-    }
+    ],
+    "grammars": [
+      { "language": "clean", "scopeName": "source.clean", "path": "./syntaxes/clean.tmLanguage.json" },
+      { "language": "clyde-workspace", "scopeName": "source.clyde", "path": "./syntaxes/clyde.tmLanguage.json" }
+    ],
+    "breakpoints": [{ "language": "clean" }],
+    "configuration": {
+      "title": "Clean",
+      "properties": {
+        "clean.home": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "The Clean installation (its folder with `bin`, `lib` and `man`). Empty: `CLEAN_HOME`, else the one the `clyde` command on the PATH chooses."
+        },
+        "clean.clydeLsp.path": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "The `clyde-lsp` language server. Empty: the installation's `bin/clyde-lsp`, else `clyde-lsp` on the PATH."
+        },
+        "clean.clyde.path": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "The `clyde` command that builds, runs and tests. Empty: the installation's `bin/clyde`, else `clyde` on the PATH, else `clm`."
+        },
+        "clean.searchPaths": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": [],
+          "description": "Folders to find imported modules in, besides the workspace folders and the installation's StdEnv (without a .clyde workspace)."
+        },
+        "clean.build.extraArguments": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": [],
+          "description": "clm options added to every build (for example -h 64m)."
+        },
+        "clean.debug.python": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "The Python that runs the debug adapter `clean_dap.py`. Empty: `/usr/bin/python3` on macOS (the Python lldb belongs to), `python3` on Linux, `python` on Windows; on Windows MSYS2's CLANG64 or CLANGARM64 Python, which lldb belongs to."
+        },
+        "clean.debug.adapter": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "The debug adapter. Empty: the installation's `lib/debug/clean_dap.py`."
+        },
+        "clean.trace.server": {
+          "type": "string",
+          "enum": ["off", "messages", "verbose"],
+          "default": "off",
+          "description": "Log the messages between VS Code and clyde-lsp in the Clean output."
+        }
+      }
+    },
+    "commands": [
+      { "command": "clean.build", "title": "Build", "category": "Clean", "icon": "$(tools)" },
+      { "command": "clean.run", "title": "Run", "category": "Clean", "icon": "$(play)" },
+      { "command": "clean.test", "title": "Run Tests", "category": "Clean", "icon": "$(beaker)" },
+      { "command": "clean.selectProgram", "title": "Select Program", "category": "Clean" },
+      { "command": "clean.selectWorkspace", "title": "Select Clyde Workspace", "category": "Clean" },
+      { "command": "clean.selectRelease", "title": "Select Clean Release", "category": "Clean" },
+      { "command": "clean.restartServer", "title": "Restart Language Server", "category": "Clean" },
+      { "command": "clean.modules.refresh", "title": "Refresh", "category": "Clean", "icon": "$(refresh)" },
+      { "command": "clean.modules.open", "title": "Open Module", "category": "Clean" }
+    ],
+    "menus": {
+      "view/title": [
+        { "command": "clean.build", "when": "view == cleanModules", "group": "navigation@1" },
+        { "command": "clean.run", "when": "view == cleanModules", "group": "navigation@2" },
+        { "command": "clean.modules.refresh", "when": "view == cleanModules", "group": "navigation@3" }
+      ],
+      "editor/title/run": [
+        { "command": "clean.run", "when": "resourceLangId == clean", "group": "navigation@1" }
+      ],
+      "commandPalette": [
+        { "command": "clean.modules.open", "when": "false" },
+        { "command": "clean.modules.refresh", "when": "false" }
+      ]
+    },
+    "keybindings": [
+      { "command": "clean.build", "key": "ctrl+shift+b", "mac": "cmd+b", "when": "resourceLangId == clean && !inDebugMode" }
+    ],
+    "views": {
+      "explorer": [
+        { "id": "cleanModules", "name": "Clean Modules", "when": "clean.active" }
+      ]
+    },
+    "taskDefinitions": [
+      {
+        "type": "clean",
+        "required": ["task"],
+        "properties": {
+          "task": { "type": "string", "enum": ["build", "run", "test"], "description": "What to do: build the program, build and run it, or build and run its tests." },
+          "program": { "type": "string", "description": "The program (its main module's name or path, as in the .clyde workspace); default: the selected one." },
+          "workspace": { "type": "string", "description": "The .clyde workspace file; default: the selected one." },
+          "debug": { "type": "boolean", "description": "Build for the debugger (clm -g)." },
+          "module": { "type": "string", "description": "Without a .clyde workspace: the main module's .icl file." }
+        }
+      }
+    ],
+    "problemMatchers": [
+      {
+        "name": "clean",
+        "owner": "clean",
+        "source": "clm",
+        "fileLocation": "absolute",
+        "pattern": { "regexp": "^(.+):(\\d+): (error|warning|note): (.*)$", "file": 1, "line": 2, "severity": 3, "message": 4 }
+      }
+    ],
+    "debuggers": [
+      {
+        "type": "clean",
+        "label": "Clean",
+        "languages": ["clean"],
+        "configurationAttributes": {
+          "launch": {
+            "properties": {
+              "program": { "type": "string", "description": "The program to debug (built with clm -g). Default: the selected program of the workspace." },
+              "args": { "type": "array", "items": { "type": "string" }, "default": [], "description": "Its arguments." },
+              "cwd": { "type": "string", "description": "Its working folder." },
+              "env": { "type": "object", "description": "Variables added to its environment." },
+              "mainModule": { "type": "string", "description": "The main module's name (default: from the program's .abc files)." },
+              "sourcePaths": { "type": "array", "items": { "type": "string" }, "description": "Folders to find a module's .icl in." },
+              "abcDirs": { "type": "array", "items": { "type": "string" }, "description": "Extra folders with .abc files." },
+              "stopOnEntry": { "type": "boolean", "default": false },
+              "runtimeErrors": { "type": "boolean", "default": true, "description": "Stop at the run-time system's errors (heap full, stack overflow, index out of range)." },
+              "build": { "type": "boolean", "default": true, "description": "Build the program with clm -g first." }
+            }
+          }
+        },
+        "initialConfigurations": [
+          { "type": "clean", "request": "launch", "name": "Debug Clean program", "build": true }
+        ],
+        "configurationSnippets": [
+          {
+            "label": "Clean: debug the selected program",
+            "body": { "type": "clean", "request": "launch", "name": "Debug Clean program", "build": true }
+          }
+        ]
+      }
+    ]
   },
-  "dependencies": { "vscode-languageclient": "^9.0.1" }
+  "scripts": {
+    "test": "node test/run.js"
+  },
+  "dependencies": { "vscode-languageclient": "^9.0.1" },
+  "devDependencies": {
+    "vscode-textmate": "^9.2.0",
+    "vscode-oniguruma": "^2.0.1"
+  }
 }
