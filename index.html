@@ -62,7 +62,7 @@ types let programs do I/O and update data in place safely, without giving up pur
 install: the compiler, clm (Clean's build tool: give it the main module and it compiles and links the program), the
 runtime and libraries for macOS (Apple silicon and Intel), Linux and Windows (x86-64 and arm64) and WebAssembly, with
 <b>Clyde</b>, a Clean IDE for macOS. This is <b>release 0.9</b> (20261212, 2026-12-12),
-not an official Clean release. macOS is supported; the Linux and Windows packages are a preview.</p>
+not an official Clean release. macOS is supported; the Linux and Windows packages are a preview.</p><p class=known><b>Known issue in 0.9:</b> the compiler can leave out the evaluation of a strict argument that an inlined function does not use. <code>appUnsafe</code> (System._Unsafe) is one such case: the function it is given never runs. Build code that depends on it with <code>clm -aCO,-no_inline_functions</code>. Fixed in the next release.</p>
 <div class=highlights>
 <div class=hl><b>Clyde, an IDE for macOS</b>For macOS 26 on Apple silicon. It installs and updates Clean itself, builds, runs and tests your programs, and debugs them. Claude is built in, or a model on your own Mac.</div>
 <div class=hl><b>A language server</b>clyde-lsp: errors as you type, completion, types on hover, go to definition, references, rename, quick fixes; in Clyde and <a href="editors.html">other editors</a>. In every toolchain, on macOS, Linux and Windows (bin/clyde-lsp).</div>
