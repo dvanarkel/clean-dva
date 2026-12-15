@@ -38,7 +38,7 @@ Highlights:
   in lldb and gdb, and in any editor with a debugger client (through a debug adapter, DAP).
 - **Fast code**: on our 80 benchmark programs GHC (the main Haskell compiler) takes about 2.4-3 times
   as long, and Nitrile's Clean compilers 21-31% longer on native Intel machines (against ours without
-  array index checks, Nitrile's default); 0.9 is as fast as 0.8 or up to 9% faster; see the
+  array index checks, Nitrile's default); see the
   [benchmarks](https://dvanarkel.github.io/clean-dva/benchmarks.html).
 - **Build configurations**: Development (short builds) and Release (inlining across every module),
   and your own, in clm (`-config NAME`) and Clyde's toolbar.
