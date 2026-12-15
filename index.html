@@ -67,7 +67,7 @@ not an official Clean release. macOS is supported; the Linux and Windows package
 <div class=hl><b>Clyde, an IDE for macOS</b>For macOS 26 on Apple silicon. It installs and updates Clean itself, builds, runs and tests your programs, and debugs them. Claude is built in, or a model on your own Mac.</div>
 <div class=hl><b>A language server</b>clyde-lsp: errors as you type, completion, types on hover, go to definition, references, rename, quick fixes; in Clyde and <a href="editors.html">other editors</a>. In every toolchain, on macOS, Linux and Windows (bin/clyde-lsp).</div>
 <div class=hl><b>Debugging</b>Breakpoints on Clean functions, the Clean stack and values: in Clyde, lldb, gdb, and editors with a debugger client.</div>
-<div class=hl><b>Fast programs</b>On our 80 benchmark programs GHC (the main Haskell compiler) takes 2.4-3 times as long, and Nitrile's Clean compilers 21-31% longer on native Intel machines; 0.9 is as fast as 0.8 or up to 9% faster. <a href="benchmarks.html">Benchmarks</a></div>
+<div class=hl><b>Fast programs</b>On our 80 benchmark programs GHC (the main Haskell compiler) takes 2.4-3 times as long as ours, and Nitrile's Clean compilers 21-31% longer on native Intel machines. <a href="benchmarks.html">Benchmarks</a></div>
 <div class=hl><b>Every platform</b>macOS, Linux and Windows on arm64 and x86-64; from a Mac, build for all of them and Universal Mac programs; WebAssembly for browsers, node and wasmtime.</div>
 <div class=hl><b>Clean in your browser</b>The <a href="sandbox/">sandbox</a> compiles and runs Clean in the page, interpreted or compiled to WebAssembly; nothing to install, nothing sent to a server. <a href="sandbox/bench.html">Benchmarks in your browser</a></div>
 <div class=hl><b>Batteries included</b>StdEnv (the standard library) and the Nitrile packages' libraries (containers, text, JSON, networking, testing), C bindings from headers, shared libraries, profilers; your own libraries, versioned and published in signed feeds.</div>
@@ -109,6 +109,7 @@ Start = &quot;Hello, Clean!&quot;</pre>
 <li>Without Apple's Command Line Tools, Clyde asks for a linker: <b>Install Linker…</b> (lld, about 65 MB) is enough to build and run. The Debug view (lldb) and C code in a project need the Command Line Tools (<code>xcode-select --install</code>).</li>
 <li>File &gt; New Project… &gt; Console program, then Product &gt; Run (⌘R). Debug (⌥⌘R) runs it in the debugger. Help &gt; Open Examples has more.</li>
 </ol><p class=d>Targets for Linux, Windows, Universal Mac programs and WebAssembly, and the extra libraries: Settings &gt; Targets (<a href="variants.html">how</a>). For Terminal too: Clyde &gt; Settings &gt; General &gt; Install Command Line Tool… gives a <code>clyde</code> command.</p></div>
+
 <div class=way><h3>Mac, command line only</h3><ol>
 <li>Download the toolchain for your Mac (<a href="#which">below</a>): <b>macos_arm64</b> for Apple silicon, <b>macos_x64</b> for Intel. The tools are signed and notarized.</li>
 <li>Unpack it (this makes ~/clean) and put it on the PATH (add the export line to ~/.zshrc): <pre>tar -xzf clean-macos_arm64-20261212.tar.gz -C ~
