@@ -80,7 +80,9 @@ export async function runProgram(ABCInterpreter, files, pbc, opts) {
 		if (!abc.start) throw new Error('the program has no Start');
 		abc.interpreter.instance.exports.set_pc(abc.start);
 		startCsp = abc.interpreter.instance.exports.get_csp();
-		abc.interpreter.instance.exports.interpret();
+		// XC-40: again while interpret returns 2 (the end of a slice: later slices run V8's
+		// optimised code; abc-interpreter's interpretergen-wasm/target.icl)
+		while (abc.interpreter.instance.exports.interpret() == 2);
 		return { ok: true, code };
 	} catch (e) {
 		return { ok: false, error: error || String(e && e.message || e) };

@@ -897,7 +897,9 @@ class ABCInterpreter {
 							setTimeout(gc_callback, 100);
 						}
 					}
-					me.interpreter.instance.exports.interpret();
+					// clean_claude (XC-40): again while interpret returns 2 (the end of a slice,
+					// interpretergen-wasm/target.icl: later slices run V8's optimised code)
+					while (me.interpreter.instance.exports.interpret()==2);
 					ABC=old_ABC;
 					me.interpreter.instance.exports.set_pc(old_pc);
 					me.interpreter.instance.exports.set_asp(old_asp);
