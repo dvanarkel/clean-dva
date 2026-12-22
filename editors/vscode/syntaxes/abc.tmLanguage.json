@@ -1,0 +1,72 @@
+{
+	"$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+	"name": "ABC",
+	"scopeName": "source.abc",
+	"comment": "Made by tools/syntax_gen.py from Syntax/abc.json and Syntax/abc-instructions.txt (IDE-264): do not edit.",
+	"patterns": [
+		{
+			"include": "#labels"
+		},
+		{
+			"include": "#body"
+		}
+	],
+	"repository": {
+		"labels": {
+			"patterns": [
+				{
+					"name": "entity.name.label.abc",
+					"match": "^[^\\s.|]\\S*"
+				}
+			]
+		},
+		"body": {
+			"patterns": [
+				{
+					"name": "comment.line.abc",
+					"match": "\\|.*$"
+				},
+				{
+					"name": "keyword.control.directive.abc",
+					"match": "(?:^[ \\t]*|(?<=\\{)[ \\t]*|(?<=;)[ \\t]*)\\.[A-Za-z_][A-Za-z0-9_]*"
+				},
+				{
+					"match": "(?:^[ \\t]*|(?<=\\{)[ \\t]*|(?<=;)[ \\t]*)(get_desc_arity_offset|add_hp_arrayp2_first|add_hp_arrayp2_next|repl_r_a_args_n_a|get_desc0_number|get_desc_flags_b|load_module_name|copy_array_next|create_arrayp2_|get_thunk_arity|new_ext_reducer|new_int_reducer|print_symbol_sc|push_finalizers|create_arrayp2|create_channel|eq_arrayp2size|get_desc_arity|get_node_arity|get_thunk_desc|push_arraysize|set_finalizers|create_array_|empty_arrayp2|push_a_r_args|push_r_args_a|push_r_args_b|push_r_args_u|push_t_r_args|repl_r_args_a|set_arraysize|create_array|jmp_eval_upd|print_symbol|push_r_arg_D|push_r_arg_t|push_r_arg_u|push_wl_args|send_request|set_continue|stop_reducer|eq_nulldesc|instruction|jmp_not_eqZ|print_r_arg|push_args_u|push_node_u|push_r_args|repl_args_b|repl_r_args|updatepop_a|updatepop_b|copy_graph|exit_false|jmp_ap_upd|print_char|print_real|push_arg_b|push_array|push_t_r_a|send_graph|vmaskset_c|cselect_b|eq_desc_b|eq_symbol|floordivI|is_record|jmp_false|load_si16|load_si32|load_ui16|load_ui32|print_int|push_args|push_node|repl_args|select_nc|set_defer|set_entry|store_i16|store_i32|store_r32|truncateR|update_nc|add_args|buildB_b|buildC_b|buildF_b|buildI_b|buildR_b|ceilingR|channelP|currentP|fillcp_u|jmp_eval|jmp_true|jsr_eval|load_r32|load_si8|load_ui8|print_sc|push_a_b|push_arg|push_b_a|repl_arg|store_i8|update_a|update_b|vbreak_c|vcount_c|buildAC|build_r|build_u|buildhr|entierR|eq_desc|fill1_r|fill2_r|fill3_r|fillB_b|fillC_b|fillF_b|fillI_b|fillR_b|fillcaf|jmp_upd|pushA_a|pushB_a|pushC_a|pushD_a|pushF_a|pushI_a|pushR_a|pushcaf|randomP|release|replace|setwait|shiftl%|shiftr%|shiftrU|splatI2|splatR2|storeI2|storeR2|store_i|store_r|suspend|testcaf|updateS|vaddk_r|vaxpy_r|vdivk_r|vfill_i|vfill_r|vfind_c|vmask_c|vmulk_r|vspan_c|vsubk_r|vutf8_c|addcLU|buildB|buildC|buildI|buildR|buildh|centry|create|eqAC_a|fill_a|fill_r|fill_u|fillcp|jmp_ap|jsr_ap|loadI2|loadR2|load_i|load_r|log10R|mulUUL|printD|pushLc|pushZR|push_a|push_b|pushzs|select|sliceS|sqrtR2|subcLU|update|vadd_i|vadd_r|vand_i|vdiv_r|vdot_r|vmax_r|vmin_r|vmul_r|vsub_i|vsub_r|vsum_i|vsum_r|vxor_i|CtoAC|DtoD0|acosR|addI2|addIo|addLU|addR2|andI2|asinR|atanR|build|ccall|divLU|divR2|eqB_a|eqB_b|eqC_a|eqC_b|eqD_b|eqI_a|eqI_b|eqR_a|eqR_b|fill1|fill2|fill3|fillB|fillC|fillI|fillR|fillh|getWL|jmp_i|jsr_i|mulIo|mulR2|negR2|no_op|pop_a|pop_b|print|pushB|pushC|pushD|pushI|pushL|pushR|pushZ|putWL|rotl%|rotr%|sqrtR|subI2|subIo|subLU|subR2|vor_i|vtr_c|xorI2|CtoI|ItoC|ItoP|ItoR|RtoI|absR|addI|addR|and%|andB|catS|clzb|cmpS|cnzb|cosR|ctzb|decI|divI|divR|divU|eqI2|eqR2|expR|fill|halt|incI|jmpD|jrsr|ltI2|ltR2|modI|mulI|mulR|negI|negR|newP|not%|notB|orI2|powR|remI|remU|sinR|subI|subR|tanR|xor%|eqB|eqC|eqI|eqR|gtC|gtI|gtR|gtU|jmp|jsr|lnR|ltC|ltI|ltR|ltU|or%|orB|out|rtn|in)(?=[\\s;}]|$)",
+					"captures": {
+						"1": {
+							"name": "keyword.other.instruction.abc"
+						}
+					}
+				},
+				{
+					"match": "(?:^[ \\t]*|(?<=\\{)[ \\t]*|(?<=;)[ \\t]*)([A-Za-z_][A-Za-z0-9_.]*)",
+					"captures": {
+						"1": {
+							"name": "invalid.illegal.instruction.abc"
+						}
+					}
+				},
+				{
+					"name": "string.quoted.double.abc",
+					"match": "\"(?:[^\"\\\\]|\\\\.)*\""
+				},
+				{
+					"name": "string.quoted.single.abc",
+					"match": "'(?:[^'\\\\]|\\\\.)*'"
+				},
+				{
+					"name": "constant.language.abc",
+					"match": "\\b(?:TRUE|FALSE)\\b"
+				},
+				{
+					"name": "constant.numeric.abc",
+					"match": "(?<![\\w.])[+-]?[0-9]+(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?(?![\\w.])"
+				},
+				{
+					"name": "variable.other.symbol.abc",
+					"match": "[A-Za-z_][^\\s}]*"
+				}
+			]
+		}
+	}
+}
