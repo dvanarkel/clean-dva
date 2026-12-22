@@ -1013,7 +1013,7 @@ ABCInterpreter.format_real=function (r) {
  *   A a typed array on the array's elements ({#Int} BigInt64Array, {#Real} Float64Array, {#Int32}
  *     Int32Array, {#Real32} Float32Array, {#Char} and {#Bool} Uint8Array): writes change the array
  * It returns the result (I p q R r a Number or BigInt, S a string), or an array of the results when
- * there are more (with "-", every result is in the array); V: nothing. Not here: G (a C function
+ * there are more (with "-" too; a single one may be an array); V: nothing. Not here: G (a C function
  * calling back into Clean), structs ({...}). After an error (no such function, a signature it can't
  * run, an exception) the message goes to stderr and the program stops as abort does. */
 ABCInterpreter.ccall_imports=function (me, opts) {
