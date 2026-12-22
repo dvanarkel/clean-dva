@@ -1,10 +1,10 @@
 # Clean for VS Code
 
 Support for the [Clean](https://clean.cs.ru.nl) functional language, on the
-tools of a Clean installation (clean-dva 0.9 or later): the language server
-`clyde-lsp`, the `clyde` command and the debug adapter `clean_dap.py`. The
-same engine runs Clyde, the Clean IDE for macOS, so a `.clyde` workspace
-builds the same way in both.
+tools of a Clean installation (clean-dva 0.9 or later; 0.11 for lint and
+typed holes): the language server `clyde-lsp`, the `clyde` command and the
+debug adapter `clean_dap.py`. The same engine runs Clyde, the Clean IDE (macOS,
+Linux and Windows), so a `.clyde` workspace builds the same way in both.
 
 ## What it does
 
@@ -12,8 +12,14 @@ builds the same way in both.
   hover, completion, go to definition, declaration, implementation and type
   definition, references, rename, document and workspace symbols, signature
   help, inferred-type hints with an "Add type declaration" action, quick
-  fixes (import a module, export a function), folding, formatting, semantic
-  colouring.
+  fixes (import a module, export a function), folding, formatting with
+  clyde-format (the workspace's `[formatter]` edition and width; Organise
+  Imports as a source action), semantic colouring.
+- **clyde-lint**: its findings beside the compiler's, with their fixes and
+  Fix All (`source.fixAll.clean`); the rules and the `[lint]` settings are in
+  the installation's `doc/LINT.md`.
+- **Typed holes**: `_` or `_name` where an expression isn't written yet shows
+  the type it needs; quick fixes fill it or split a clause per constructor.
 - **Workspaces**: a folder with a `.clyde` file (Clyde's workspace format) has
   its programs, sources, libraries and options from that file, read by the
   engine in `clyde-lsp`. **Clean: Select Program** (or the status bar) picks
@@ -31,7 +37,10 @@ builds the same way in both.
   on Linux), in the program's run folder with its environment: breakpoints per function, stack, Clean values,
   conditions and hit counts, stops at run-time errors.
 - **Clean Modules** in the Explorer: the workspace's modules by folder.
-- **Syntax colouring** for `.icl`, `.dcl` and `.clyde` files.
+- **Clean: Restart Language Server**, when types, completions or the
+  checks while you type stop working.
+- **Syntax colouring** for `.icl`, `.dcl` and `.clyde` files, and for ABC
+  code: `.abc` files and the `code { }` blocks in Clean modules.
 
 ## Setting up
 
@@ -39,8 +48,8 @@ Install a Clean release (clean-dva 0.9 or later) and either put its `bin`
 folder on the `PATH` or set **clean.home** to the installation (the folder
 with `bin`, `lib` and `man`). The extension finds `clyde-lsp`, `clyde` and
 `lib/debug/clean_dap.py` there. On macOS, Clyde's installed releases are
-found through the `clyde` command (Clyde's Settings > Install Command Line
-Tool); **Clean: Select Clean Release** switches between them.
+found through the `clyde` command (Clyde's Settings > General > Install
+Command Line Tool); **Clean: Select Clean Release** switches between them.
 
 Debugging needs Python 3 and a debugger with Python: lldb on macOS (Xcode's
 Command Line Tools, with their `/usr/bin/python3`, which the extension uses
@@ -87,10 +96,11 @@ same file.
 | `clean.searchPaths` | extra module folders without a `.clyde` workspace |
 | `clean.build.extraArguments` | clm options for every build |
 | `clean.debug.python`, `clean.debug.adapter` | the debug adapter's Python and script |
+| `clean.trace.server` | log the messages between VS Code and `clyde-lsp` (Output > Clean), for a problem report |
 
-## Testing
+## Testing the extension
 
-`node test/run.js` (no VS Code needed) checks the clm event reader, finding
+For work on the extension itself: `node test/run.js` (no VS Code needed) checks the clm event reader, finding
 the installation, the build arguments, the grammar on `test/sample.icl` and a
 real build with the `clyde` or `clm` it finds. With `CLYDE_LSP` (a
 clyde-lsp with the engine) and `ENGINE_TESTS` (that checkout's
