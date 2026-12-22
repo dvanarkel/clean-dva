@@ -85,17 +85,32 @@
       ]
     },
     "code-block": {
-      "begin": "\\b(code)\\s*(inline)?\\s*\\{",
-      "beginCaptures": {
-        "1": { "name": "keyword.other.clean" },
-        "2": { "name": "keyword.other.clean" }
-      },
-      "end": "\\}",
-      "contentName": "meta.embedded.abc.clean",
+      "comment": "IDE-264: ABC in code {...}, ending where cocl's ScanCodeBlock ends it: a { line whose last character is } is a one-line block (instructions split at ;), else the block ends at the first line that starts with }",
       "patterns": [
-        { "include": "#comments" },
-        { "match": "^\\s*[a-zA-Z_][a-zA-Z0-9_]*", "name": "support.function.abc.clean" },
-        { "include": "#literals" }
+        {
+          "begin": "\\b(code)(?:\\s+(inline))?\\s*(\\{)(?=.*\\}$)",
+          "beginCaptures": {
+            "1": { "name": "keyword.other.clean" },
+            "2": { "name": "keyword.other.clean" },
+            "3": { "name": "punctuation.section.block.begin.clean" }
+          },
+          "end": "\\}$",
+          "endCaptures": { "0": { "name": "punctuation.section.block.end.clean" } },
+          "contentName": "meta.embedded.block.abc",
+          "patterns": [{ "include": "source.abc#body" }]
+        },
+        {
+          "begin": "\\b(code)(?:\\s+(inline))?\\s*(\\{)",
+          "beginCaptures": {
+            "1": { "name": "keyword.other.clean" },
+            "2": { "name": "keyword.other.clean" },
+            "3": { "name": "punctuation.section.block.begin.clean" }
+          },
+          "end": "^\\s*(\\})",
+          "endCaptures": { "1": { "name": "punctuation.section.block.end.clean" } },
+          "contentName": "meta.embedded.block.abc",
+          "patterns": [{ "include": "source.abc#body" }]
+        }
       ]
     },
     "type-definition": {
