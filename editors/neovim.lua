@@ -7,7 +7,12 @@ vim.filetype.add({ extension = { icl = "clean", dcl = "clean" } })
 vim.lsp.config("clyde_ls", {
   cmd = { "clyde-lsp" },             -- or the full path to it
   filetypes = { "clean" },
-  root_markers = { ".git", "*.clyde" },
+  -- the folder of a .clyde file, else of .git, else the file's own (root_markers
+  -- takes file names only: "*.clyde" would match nothing)
+  root_dir = function(bufnr, on_dir)
+    on_dir(vim.fs.root(bufnr, function(name) return name:match("%.clyde$") ~= nil end)
+      or vim.fs.root(bufnr, ".git") or vim.fs.dirname(vim.api.nvim_buf_get_name(bufnr)))
+  end,
   init_options = {
     searchPaths = {},               -- e.g. { vim.fn.getcwd(), os.getenv("CLEAN_HOME") .. "/lib/StdEnv" }
   },
