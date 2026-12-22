@@ -38,3 +38,14 @@ addI :: !Int !Int -> Int
 addI a b = code inline {
 	addI
 }
+
+inc :: !Int -> Int
+inc n = code inline { pushI 1; addI }
+
+dup :: !{#Char} -> Bool
+dup s = code {
+	push_a 0
+	jsr e_StdBool_s||;	| a comment
+	bogus_instr 1
+	pushB TRUE
+} // Clean again
