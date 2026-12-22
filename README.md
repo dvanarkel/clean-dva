@@ -27,12 +27,14 @@ compared with it below.
 
 Highlights:
 
-- **Clyde**, an IDE for macOS 26 on Apple silicon, and since 0.10 for Linux (GTK 4) and Windows as a
-  preview: it installs and updates Clean itself, builds, runs and tests your programs, formats them
+- **Clyde**, an IDE for macOS 14 and newer, and since 0.10 for Linux (GTK 4) and
+  Windows as a preview: it installs and updates Clean itself, builds, runs and tests your programs, formats them
   (clyde-format), and has a debugger. Claude is built in (Claude Code and a chat panel, or a model on
   your own computer), and so are a shell, the Clean documentation with search (and web pages), and C
   bindings from a header.
-- **iTasks**, the Clean framework for web applications made of tasks, as a library of the release on
+- **Typed holes and a linter**: write `_` where code or a type isn't written yet and Clyde offers what
+  fits; clyde-lint finds mistakes as you type, in Clyde, other editors and on the command line.
+- **iTasks**, the Clean framework for web applications made of tasks, as a library on
   every platform, with a project template in Clyde; with it mTask's server, concurrency, clean-db and
   websocket.
 - **A language server**, `clyde-lsp`: errors as you type, completion, types on hover, go to
@@ -42,25 +44,26 @@ Highlights:
 - **Debugging**: breakpoints on Clean functions and lines, stepping, the Clean stack and values, in
   Clyde's Debug view, in lldb and gdb, and in any editor with a debugger client (through a debug
   adapter, DAP).
-- **Fast code**: on our 80 benchmark programs GHC (the main Haskell compiler) takes about 2.4-3 times
-  as long, and Nitrile's Clean compilers 21-30% longer on native Intel machines (against ours without
+- **Fast code**: on our 80 benchmark programs GHC (the main Haskell compiler) takes about 2.3-3 times
+  as long, and Nitrile's Clean compilers 21-35% longer on native Intel machines (against ours without
   array index checks, Nitrile's default); see the
   [benchmarks](https://dvanarkel.github.io/clean-dva/benchmarks.html).
 - **Build configurations**: Development (short builds) and Release (inlining across every module),
   and your own, in clm (`-config NAME`) and Clyde's toolbar.
-- **Cross builds**: from a Mac, build programs for Linux and Windows, and Universal programs for
-  both kinds of Mac.
+- **Cross builds**: from a Mac with Apple silicon, build programs for Linux and Windows, and Universal
+  programs for both kinds of Mac.
 - **Windows without MSYS2**: since 0.8 the Windows toolchains bring their own linker and C runtime
   files, so clm builds, runs and tests programs from cmd or PowerShell.
 - **C libraries** without hand-written glue: `clean-bindgen` turns C headers into Clean, in every
   toolchain (on macOS with the Command Line Tools' libclang).
 - **Shared libraries** (`clm -dll`), time and call-graph profiling, heap dumps.
 - **Libraries**: StdEnv, and the libraries of the Nitrile packages (containers, text, JSON,
-  networking, testing with Gast, parsers, ...), included or as add-ons. Since 0.9 also libraries of
-  your own, with C sources and versions, published in a feed signed with your own key
-  (`clean-libs`, or `clyde lib`).
+  networking, testing with Gast, parsers, ...). The core ones are included; the others are installed by
+  name from the Clean library feed, once for every release from 0.11 on. Also libraries of your own, with C sources and versions, published in a feed signed with your own key
+  (`clean-libs`, or `clyde lib`). New on the feed: `runloop`, a run loop for
+  command-line programs with keys, timers, files, processes, TCP, HTTP and colours, on macOS, Linux and Windows.
 
-This is **release 0.10**, made by Diederik van Arkel; it is not an official Clean release. What is new compared with Clean 3.1 and with Nitrile:
+This is **release 0.11**, made by Diederik van Arkel; it is not an official Clean release. What is new compared with Clean 3.1 and with Nitrile:
 [the news page](https://dvanarkel.github.io/clean-dva/news.html). Every change in each release:
 [CHANGELOG.md](CHANGELOG.md).
 
@@ -103,14 +106,14 @@ It prints `"Hello, Clean!"`, with the quotes: that's how Clean shows a string. [
 
 | You have | Download | Then |
 |---|---|---|
-| A Mac with macOS 26 or newer, Apple silicon | `Clyde-0.10-STAMP.zip` | Clyde installs the toolchain: [Getting started on a Mac](#getting-started-on-a-mac-with-clyde) |
-| Linux or Windows, with an IDE (preview) | `Clyde-0.10-TARGET-STAMP` for your system (the table [below](#getting-started-on-linux-or-windows-with-clyde-preview)) | Clyde installs the toolchain: [Getting started on Linux or Windows](#getting-started-on-linux-or-windows-with-clyde-preview) |
-| Any Mac, command line | `clean-macos_arm64-STAMP.tar.gz` (Apple silicon) or `clean-macos_x64-STAMP.tar.gz` (Intel) | [On a Mac, command line](#on-a-mac-command-line-only) |
+| A Mac with macOS 14 or newer | `Clyde-0.11-STAMP.zip` | Clyde installs the toolchain: [Getting started on a Mac](#getting-started-on-a-mac-with-clyde) |
+| Linux or Windows, with an IDE (preview) | `Clyde-0.11-TARGET-STAMP` for your system (the table [below](#getting-started-on-linux-or-windows-with-clyde-preview)) | Clyde installs the toolchain: [Getting started on Linux or Windows](#getting-started-on-linux-or-windows-with-clyde-preview) |
+| Any Mac with macOS 11 or newer, command line | `clean-macos_arm64-STAMP.tar.gz` (Apple silicon) or `clean-macos_x64-STAMP.tar.gz` (Intel) | [On a Mac, command line](#on-a-mac-command-line-only) |
 | Linux | `clean-linux_x64-STAMP.tar.gz` (x86-64) or `clean-linux_arm64-STAMP.tar.gz` (arm64) | [On Linux](#on-linux-preview) |
 | Windows | `clean-windows_x64-STAMP.zip` or `clean-windows_arm64-STAMP.zip` | [On Windows](#on-windows-preview) |
 
 `STAMP` is the release's date, like `20261209`: a release's files are named by its date, and only
-Clyde's have the version too (`Clyde-0.10-STAMP.zip`). All files are on the
+Clyde's have the version too (`Clyde-0.11-STAMP.zip`). All files are on the
 [download page](https://dvanarkel.github.io/clean-dva/) with their checksums, and under
 [Releases](https://github.com/dvanarkel/clean-dva/releases). To check a download against its checksum:
 `shasum -a 256 FILE` (macOS), `sha256sum FILE` (Linux), `certutil -hashfile FILE SHA256` (Windows).
@@ -123,19 +126,19 @@ it: **[variants and targets](https://dvanarkel.github.io/clean-dva/variants.html
 
 | System | Needs |
 |---|---|
-| macOS | macOS 11 or newer for the toolchains, macOS 26 or newer on Apple silicon for Clyde. A linker: Clyde installs one (lld), or Apple's Command Line Tools (`xcode-select --install`), which the debugger and C glue need. |
-| Linux | Any distribution, with gcc (clm links programs with it). The Linux Clyde (preview): glibc 2.38 and GTK 4.10 or newer for the `_glibc` ones (Ubuntu 24.04, Debian 13, Fedora 39 and later), Alpine for the others; WebKitGTK 6.0 is optional (web pages in the Documentation window). |
+| macOS | macOS 11 or newer for the toolchains, macOS 14 or newer for Clyde. A linker: Clyde installs one (lld), or Apple's Command Line Tools (`xcode-select --install`), which the debugger and C glue need. |
+| Linux | Any distribution, with gcc (clm links programs with it) and curl (it downloads the libraries you install). iTasks programs also need the libffi development package (`libffi-dev`). The Linux Clyde (preview): glibc 2.38 and GTK 4.10 or newer for the `_glibc` ones (Ubuntu 24.04, Debian 13, Fedora 39 and later), Alpine for the others; WebKitGTK 6.0 is optional (web pages in the Documentation window), and so is libadwaita 1.5 or newer (GNOME's look). |
 | Windows | Windows 10 or 11 (x86-64) or Windows 11 (arm64); nothing else (the Windows Clyde is a zip, not signed yet). Only C code of your own needs a C compiler ([llvm-mingw](https://github.com/mstorsjo/llvm-mingw), or [MSYS2](https://www.msys2.org)). |
 | x86-64 | Programs use BMI2 by default, and so do the x86-64 toolchains: they need an x86-64 processor from 2013 or later with BMI2 (Intel Haswell, AMD Excavator; not every Pentium or Celeron); under Rosetta 2, macOS 15 or later; on Windows on Arm, the late-2025 Prism update (KB5066835). Build with `clm -nbm` for anything else. |
-| Disk | Unpacked: about 45-55 MB on macOS, 35 MB for the Linux `_glibc` toolchains, about 95 MB for the musl ones (a static clean-bindgen), 165-190 MB on Windows (their own linker, sysroot and a static clean-bindgen); more as the libraries you use get compiled. On macOS the linker Clyde installs is a 65 MB download, about 160 MB on disk. |
+| Disk | Unpacked: about 75-90 MB on macOS, 50 MB for the Linux `_glibc` toolchains, about 110-115 MB for the musl ones (a static clean-bindgen), 205-225 MB on Windows (their own linker, sysroot and a static clean-bindgen); more as the libraries you use get compiled. On macOS the linker Clyde installs is a 65 MB download, about 160 MB on disk. |
 
 ## Getting started on a Mac with Clyde
 
-1. **Install Clyde.** Download `Clyde-0.10-STAMP.zip` from the
+1. **Install Clyde.** Download `Clyde-0.11-STAMP.zip` from the
    [download page](https://dvanarkel.github.io/clean-dva/), unzip it and move `Clyde.app` to your
    Applications folder. It is signed and notarized, so it opens without warnings. Open it from
    Applications (not from Downloads: it can only update itself where it can replace itself).
-   Clyde's version goes with the release: Clyde 0.10 for release 0.10.
+   Clyde's version goes with the release: Clyde 0.11 for release 0.11.
 
 2. **Install Clean.** Open Clyde > Settings… > Releases and click **Install … and Use** (the button
    names the newest release):
@@ -154,9 +157,9 @@ it: **[variants and targets](https://dvanarkel.github.io/clean-dva/variants.html
    opens example programs.
 
 5. **More.** Debug (⌥⌘R) runs the program in the debugger. Settings > Targets installs targets
-   for Linux, Windows, Universal Mac programs and WebAssembly. The extra libraries come with the
-   release (Settings > Targets lists them under Libraries); a workspace's Options tab picks its
-   target and checks the libraries it uses. See
+   for Linux, Windows and Universal Mac programs (on a Mac with Apple silicon) and WebAssembly. Settings > Libraries installs more
+   libraries from the Clean library feed. A workspace's settings page (Product > Workspace Settings)
+   picks its target, and Add Library… in the sidebar the libraries it uses. See
    [variants and targets](https://dvanarkel.github.io/clean-dva/variants.html).
 
 Clyde also has a command line: Clyde > Settings > General > Install Command Line Tool… puts a
@@ -168,21 +171,21 @@ Clyde also has a command line: Clyde > Settings > General > Install Command Line
 
    | System | Download |
    |---|---|
-   | Linux x86-64 or arm64 with glibc 2.38 and GTK 4.10 or newer (Ubuntu 24.04, Debian 13, Fedora 39 and later) | `Clyde-0.10-linux_x64_glibc-STAMP.tar.gz`, `Clyde-0.10-linux_arm64_glibc-STAMP.tar.gz` |
-   | Alpine Linux, x86-64 or arm64 | `Clyde-0.10-linux_x64-STAMP.tar.gz`, `Clyde-0.10-linux_arm64-STAMP.tar.gz` |
-   | Windows x86-64 or arm64 | `Clyde-0.10-windows_x64-STAMP.zip`, `Clyde-0.10-windows_arm64-STAMP.zip` |
+   | Linux x86-64 or arm64 with glibc 2.38 and GTK 4.10 or newer (Ubuntu 24.04, Debian 13, Fedora 39 and later) | `Clyde-0.11-linux_x64_glibc-STAMP.tar.gz`, `Clyde-0.11-linux_arm64_glibc-STAMP.tar.gz` |
+   | Alpine Linux, x86-64 or arm64 | `Clyde-0.11-linux_x64-STAMP.tar.gz`, `Clyde-0.11-linux_arm64-STAMP.tar.gz` |
+   | Windows x86-64 or arm64 | `Clyde-0.11-windows_x64-STAMP.zip`, `Clyde-0.11-windows_arm64-STAMP.zip` |
 
 2. **Unpack it in a folder of your own**, where Clyde can update itself: on Linux
-   `tar -xzf Clyde-0.10-linux_x64_glibc-STAMP.tar.gz -C ~` (gives `~/Clyde`); on Windows unzip it to
+   `tar -xzf Clyde-0.11-linux_x64_glibc-STAMP.tar.gz -C ~` (gives `~/Clyde`); on Windows unzip it to
    your user folder, not Program Files.
 3. **Start it**: on Linux double-click `Clyde` in the Clyde folder, or run `~/Clyde/clyde-ide`, which
    says which system libraries are missing, if any. On Windows double-click `Clyde.exe`; it isn't
    signed yet, so Windows may stop the first start (SmartScreen: More info, then Run anyway;
    Defender: Dismiss). The first start adds Clyde to the applications or the Start menu.
 4. **Install Clean** in the start window: Clyde downloads and installs the toolchain. On Linux,
-   building needs gcc (`sudo apt install gcc`); on Windows nothing else is needed. Settings >
-   Libraries installs the release's libraries, such as iTasks.
-5. **A first program**: File > New Project… > Console program, then Product > Run (Ctrl+R).
+   building needs gcc and installing libraries needs curl (`sudo apt install gcc curl`); on Windows nothing else is needed. When a
+   workspace uses a library you don't have, such as iTasks, Clyde offers to install it.
+5. **A first program**: File > New Project… > Console program, then Product > Run (Ctrl+F5).
 
 The Clyde manual in the toolchain (`doc/CLYDE.md`, and Help >
 Documentation) says what the Linux and Windows Clyde have and don't have yet.
@@ -216,8 +219,8 @@ To use the language server and the debugger in VS Code, Neovim or another editor
 
 ## On Linux (preview)
 
-1. Install gcc, which clm links with: `sudo apt install gcc` (Debian, Ubuntu) or
-   `sudo apk add gcc musl-dev` (Alpine).
+1. Install gcc, which clm links with, and curl, which downloads libraries: `sudo apt install gcc curl`
+   (Debian, Ubuntu) or `sudo apk add gcc musl-dev curl` (Alpine).
 2. Download the toolchain: `clean-linux_x64-STAMP.tar.gz` (x86-64) or
    `clean-linux_arm64-STAMP.tar.gz` (arm64). Both run on any distribution, Alpine included.
    (The `_glibc` downloads, for glibc 2.28 or newer, are on the
@@ -259,7 +262,8 @@ or [MSYS2](https://www.msys2.org) (the UCRT64 shell on x86-64, CLANGARM64 on arm
 
 Every toolchain has user guides in `clean/doc`: installing and updating, building with clm, Clyde,
 libraries (the release's, your own and published ones), Claude with Clean, moving a project from
-Clean 3.1, calling C (ccall and clean-bindgen), dynamics, testing and profiling. `man clm` and the other manual pages are the reference for
+Clean 3.1, calling C (ccall and clean-bindgen), dynamics, parser combinators, clyde-lint and its rules,
+testing and profiling. `man clm` and the other manual pages are the reference for
 each tool. The language itself: the Clean language report, in every toolchain as
 `clean/doc/CleanLanguageReport.pdf` and as Markdown in `clean/doc/LanguageReport` (in Clyde:
 Help > Documentation), with this distribution's
@@ -291,6 +295,13 @@ another place where Clean programmers meet, please tell us in Discussions.
 
 ## Updates
 
+**From 0.10 or earlier to 0.11:** the libraries beyond the core (Gast, html, iTasks and the others) no longer
+come with a release. Clyde offers to install the ones a workspace uses. On the command line, the new
+release's `clean-libs migrate`, with `CLEAN_HOME` set to the old release's `clean` folder, installs everything
+the old one had. For an old release renamed to `~/clean-old`: `CLEAN_HOME=~/clean-old ~/clean/bin/clean-libs migrate`;
+on Windows, renamed to `C:\clean-old`: `cmd /c "set CLEAN_HOME=C:\clean-old&& C:\clean\bin\clean-libs migrate"`. A program that imports
+`TCPIP`, `graph_copy` or `AsyncIO` now also needs `-IL TCPIP`, `-IL GraphCopy` or `-IL AsyncIO`.
+
 Clyde looks for a newer release and a newer Clyde every few hours (on Linux and Windows once a day).
 When there is one, the Mac's Clyde menu shows **Updates Available…**; Settings installs the release
 or updates Clyde (on Linux and Windows: Settings > Toolchains and Updates). On the command line,
@@ -301,8 +312,9 @@ the old one can leave old files behind).
 
 Every release from 0.8.1 on has its full source among its assets: `clean-src-STAMP.tar.gz`, one
 folder per repository (compiler, code generator, run-time systems, StdEnv, clm, libraries, tools,
-Clyde and clyde-lsp, examples) at the commits the packages were built from. Its `README.txt` says
-how to build it. It builds on the Clean system of Radboud University Nijmegen, whose sources are at
+Clyde and clyde-lsp, examples) at the commits the packages were built from. Since 0.11 it also has
+Clue, the library that Clyde for Linux and Windows is built on, and the Clean Language Report. Its
+`README.txt` says how to build it. It builds on the Clean system of Radboud University Nijmegen, whose sources are at
 [gitlab.com/clean-and-itasks](https://gitlab.com/clean-and-itasks).
 
 The examples' benchmarks include programs from GHC's
@@ -320,12 +332,23 @@ GPL and AGPL: a program that uses them takes on their licence.
 
 ## Known limits
 
+Release 0.11 has a list of known issues, with a way around for nearly all of them. Twenty-six of them can give a wrong result or crash a program, mostly without a message. In Clyde, the language server can stop while a module ends in an open `(` or `[`: close the bracket and choose Restart Language Server. Open workspaces and libraries only from people you trust. Several can damage your source text: Format with `width` set, Format Selection on part of a `where` or `case` block, formatting a module with a record pattern after `where` or `let`, Fix All, Rename Module when the disk is full, and on Linux and Windows typing at the moment that Format or Rename changes the file. Commit your work before you use them. On Linux and Windows, don't open source files in Clyde that aren't UTF-8: the window can freeze, or what you type can end up in the wrong place.
+The [release notes](https://dvanarkel.github.io/clean-dva/news.html#known-issues-in-0-11) have the whole list.
+
+Other limits:
+
 - On a Mac without the Command Line Tools (lld only) there is no debugger and no C code in projects.
 - The Linux and Windows packages are a preview: tested the same way as the Mac ones, but used less.
 - The Linux and Windows Clydes are a preview: not signed yet, and without some of the Mac Clyde's
-  settings (other targets, library feeds of other authors, Install Linker).
-- Known issues in 0.10: on Linux x86-64 a graph or dynamic saved with `graph_copy` can't be read by
-  a later run of the program yet (build it with `clm -npic` for that); a function that returns a
-  String-typed dynamic, fused into a function with type patterns, can fail to compile: build that
-  module with `-nfusion`.
+  features (Install Linker, Install Command Line Tool).
+- With the `macos_arm64e` toolchain, C you compile yourself for ccall must be built with `cc -arch arm64e`.
+- Our compiler doesn't sign the addresses of Clean functions on arm64e yet, so a `macos_arm64e` program stops
+  with a bus error when C or Objective-C calls a Clean function through an address taken with `pushLc`: build
+  it with the `macos_arm64` toolchain. A fix is planned.
+- In the debugger, Step Over and Step Out in a function that calls itself can stop in an inner call: give the
+  breakpoint a condition on an argument (`n == 5`), or set one on the function that runs next. A fix is planned.
+- websocket: when a connection fails or is closed, `send` returns -999 and `receive` returns `?None`. Call `connect`
+  or `listen` again before the next `send` or `receive`: without that the program crashes. With libwebsockets
+  4.5.8 built on OpenSSL 3.5, calling `connect` again crashes too; start the program again there. The original
+  library does the same.
 - This is not an official Clean release.
