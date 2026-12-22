@@ -1,13 +1,14 @@
 # Benchmarks
 
-How fast this toolchain's programs are, on ten machine and system combinations, against Nitrile (the Clean community's
+How fast this toolchain's programs are, on eleven machine and system combinations, against Nitrile (the Clean community's
 package manager, with its own builds of the Clean compiler) and GHC (the main Haskell compiler). The full tables,
 per program and per machine, are on the **[benchmark page](https://dvanarkel.github.io/clean-dva/benchmarks.html)**.
 
-These numbers were measured with **release 0.10** (2026-12-16, with its defaults), built just
-before the release from the same compiler, code generator, runtime and libraries as the 0.10 packages. GHC
-didn't change, so its times are from its earlier run (GHC 9.14.1, 2026-12-04), except on the Linux
-x86-64 Intel machine, where it ran with the Clean programs.
+These numbers were measured with the packages of **release 0.11** (2026-12-22 and 23, with its defaults).
+Nitrile ran in the same night on the same machines. GHC did so only on the Linux x86-64 Intel machine; its other
+times are from its earlier run (GHC 9.14.1, 2026-12-04), as GHC didn't change. The Apple M4 was a few percent
+slower than usual that night, so on its rows (macOS arm64, Linux arm64 and the Rosetta ones) GHC looks slightly
+better than it would in one run.
 
 ## The programs
 
@@ -59,28 +60,28 @@ native Intel machines.
   tuned per program (GHC with options such as `-fllvm` or a larger allocation area, `+RTS -A`; ours
   with `-h`, `-hoist` or `-fusion_literals`); the tables use the same settings for every program.
 
-## Results (0.10)
+## Results (0.11)
 
-Geometric mean of each column's time over the base (below 1 is faster than the base), over the 75
+Geometric mean of each column's time over the base (below 1 is faster than the base), over the 74
 programs that run at least 0.05 s:
 
 | machine | ours (`-ci`, default) | Nitrile | GHC |
 |---|---|---|---|
-| Linux x64 glibc (Rosetta) | 1.06 | - | 2.71 |
-| Linux x64 musl (Rosetta) | 1.06 | - | 2.87 |
-| Windows x64 (Prism) | 1.02 | - | 2.99 |
-| macOS x64 (Rosetta) | 1.02 | - | 3.00 |
-| macOS x64, Intel i7 | 1.02 | - | 2.64 |
-| Windows x64, Intel N150 | 1.02 | 1.21 | 2.91 |
-| Linux x64, Intel i7 (virtual machine) | 1.02 | 1.30 | 2.45 |
-| macOS arm64, M4 | 1.00 | - | 2.78 |
-| Linux arm64 glibc | 1.02 | - | 2.38 |
-| Linux arm64 musl | 1.01 | - | 2.45 |
+| Linux x64 glibc (Rosetta) | 1.03 | - | 2.59 |
+| Linux x64 musl (Rosetta) | 1.05 | - | 2.75 |
+| Windows x64 (Prism) | 1.02 | - | 3.01 |
+| macOS x64 (Rosetta) | 1.02 | - | 2.81 |
+| macOS x64, Intel i7 | 1.01 | - | 2.76 |
+| Windows x64, Intel N150 | 1.03 | 1.21 | 2.91 |
+| Linux x64, Intel i7 (virtual machine) | 1.05 | 1.35 | 2.36 |
+| macOS arm64, M4 | 1.02 | - | 2.57 |
+| Linux arm64 glibc | 1.02 | - | 2.28 |
+| Linux arm64 musl | 1.01 | - | 2.32 |
 | Windows arm64 | 1.02 | - | - |
 
-In short: GHC takes 2.4-3 times our time on the geometric mean; Nitrile's Clean compilers take
-21-30% longer than ours without index checks (Nitrile's own setting) on the two native Intel
-machines; index checks cost 0-6%.
+In short: GHC takes 2.3-3 times our time on the geometric mean; Nitrile's Clean compilers take
+21-35% longer than ours without index checks (Nitrile's own setting) on the two native Intel
+machines; index checks cost 1-5%.
 
 ## Where GHC is faster, and why
 
@@ -88,16 +89,17 @@ GHC wins some programs. Each was looked at with profiles, the generated assembly
 
 | program | GHC's time / ours | why |
 |---|---|---|
-| gen_regexps | 0.24-0.77 | an inner list-comprehension generator recomputed for every outer element; GHC shares it. `clm -hoist` shares it too (about 2.5x faster, level with GHC), but is not the default: the shared list can use a lot of memory. |
-| bernouilli | 0.51-0.74 | big-integer arithmetic against GMP, the hand-tuned C library GHC uses for its Integer. |
-| solid | 0.54-0.86 | more allocation than GHC, and our default collector has no nursery (`clm -gen` has one). |
-| sumcol | 0.51-0.90 | start-up and number parsing: a few hundredths of a second. |
-| kahan, nsievebits, parstof | 0.71-0.93 | on some x86-64 machines only; ours on arm64. |
-| sched | 0.90-0.94 | on four machines, by 6-10%. |
+| gen_regexps | 0.24-0.73 | an inner list-comprehension generator recomputed for every outer element; GHC shares it. `clm -hoist` shares it too (about 2.5x faster, level with GHC), but is not the default: the shared list can use a lot of memory. |
+| bernouilli | 0.52-0.77 | big-integer arithmetic against GMP, the hand-tuned C library GHC uses for its Integer. |
+| solid | 0.57-0.81 | more allocation than GHC, and our default collector has no nursery (`clm -gen` has one). |
+| sumcol | 0.45-1.07 | start-up and number parsing: a few hundredths of a second. |
+| kahan, nsievebits, parstof | 0.75-0.98 | on some x86-64 machines; on arm64 only nsievebits, by 2-7%. |
+| sched | 0.87-0.95 | on eight machines, by 5-13%. |
+| pidigits2, revcomp2 | 0.67, 0.61 | timed with GHC on the Linux x86-64 Intel machine only. pidigits2 is big-integer arithmetic against GMP; revcomp2 hasn't been analysed. |
 
 Ours wins the rest, for example integrate (imported bodies and list-literal fusion are defaults: GHC takes
-1.7-4.4x our time), ackermann (deep returns: GHC 1.5-3.8x), mandelbrot and x2n1 (GHC 1.2-2.4x),
-methcall (its fair version: GHC 2.4x), digits_of_e2 (about even). harmonic, rfib and tak go GHC's
+1.8-4.8x our time), ackermann (deep returns: GHC 1.8-3.7x, but 0.9x on Linux glibc under Rosetta), mandelbrot and x2n1 (GHC 1.0-2.3x),
+methcall (its fair version: GHC 2.1x), digits_of_e2 (about even). harmonic, rfib and tak go GHC's
 way only under emulation.
 
 ## Other measurements
