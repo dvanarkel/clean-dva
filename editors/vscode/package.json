@@ -24,11 +24,18 @@
         "aliases": ["Clyde workspace"],
         "extensions": [".clyde"],
         "configuration": "./clyde-configuration.json"
+      },
+      {
+        "id": "abc",
+        "aliases": ["ABC", "abc"],
+        "extensions": [".abc"],
+        "configuration": "./abc-configuration.json"
       }
     ],
     "grammars": [
-      { "language": "clean", "scopeName": "source.clean", "path": "./syntaxes/clean.tmLanguage.json" },
-      { "language": "clyde-workspace", "scopeName": "source.clyde", "path": "./syntaxes/clyde.tmLanguage.json" }
+      { "language": "clean", "scopeName": "source.clean", "path": "./syntaxes/clean.tmLanguage.json", "embeddedLanguages": { "meta.embedded.block.abc": "abc" } },
+      { "language": "clyde-workspace", "scopeName": "source.clyde", "path": "./syntaxes/clyde.tmLanguage.json" },
+      { "language": "abc", "scopeName": "source.abc", "path": "./syntaxes/abc.tmLanguage.json" }
     ],
     "breakpoints": [{ "language": "clean" }],
     "configuration": {
