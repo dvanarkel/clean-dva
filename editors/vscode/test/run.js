@@ -4,7 +4,7 @@
 // lib/workspace.js's folder mode and fallback tree, the TextMate grammar on
 // test/sample.icl (vscode-textmate, devDependencies), and, when a clyde or clm
 // is found (CLYDE=path, else the PATH), a real build of a good and a bad
-// module through lib/runner.js.
+// module through lib/runner.js. TEST_ONLY=NAME: the tests whose names start with it.
 "use strict";
 
 const fs = require("fs");
@@ -19,6 +19,7 @@ const { runBuild } = require("../lib/runner");
 let failed = 0, passed = 0;
 const pending = [];
 function test(name, f) {
+  if (process.env.TEST_ONLY && !name.startsWith(process.env.TEST_ONLY)) return;   // TEST_ONLY=grammar: those (IDE-264)
   pending.push(async () => {
     try { await f(); passed++; console.log(`ok   ${name}`); }
     catch (e) { failed++; console.log(`FAIL ${name}: ${e && e.stack ? e.stack : e}`); }
@@ -164,14 +165,18 @@ test("workspace: Modules tree without the engine", async () => {
 });
 
 // ---------------------------------------------------------------- grammar
-test("grammar: test/sample.icl tokens", async () => {
+test("grammar: test/sample.icl tokens (with ABC in code blocks)", async () => {
   let tm, onig;
   try { tm = require("vscode-textmate"); onig = require("vscode-oniguruma"); } catch (_) { console.log("     (vscode-textmate not installed: npm install)"); return; }
   const wasm = fs.readFileSync(path.join(path.dirname(require.resolve("vscode-oniguruma")), "onig.wasm")).buffer;
   await onig.loadWASM(wasm);
   const registry = new tm.Registry({
     onigLib: Promise.resolve({ createOnigScanner: (s) => new onig.OnigScanner(s), createOnigString: (s) => new onig.OnigString(s) }),
-    loadGrammar: async () => tm.parseRawGrammar(fs.readFileSync(path.join(__dirname, "..", "syntaxes", "clean.tmLanguage.json"), "utf8"), "clean.tmLanguage.json"),
+    // IDE-264: code {...} blocks include the ABC grammar's body
+    loadGrammar: async (scope) => {
+      const file = { "source.clean": "clean.tmLanguage.json", "source.abc": "abc.tmLanguage.json" }[scope];
+      return file ? tm.parseRawGrammar(fs.readFileSync(path.join(__dirname, "..", "syntaxes", file), "utf8"), file) : null;
+    },
   });
   const g = await registry.loadGrammar("source.clean");
   const text = fs.readFileSync(path.join(__dirname, "sample.icl"), "utf8").split("\n");
@@ -189,6 +194,34 @@ test("grammar: test/sample.icl tokens", async () => {
   const bad = [];
   for (const [k, v] of Object.entries(expect)) if (scopes.get(k) !== v) bad.push(`${k}: ${scopes.get(k)} (expected ${v})`);
   assert.deepStrictEqual(bad, []);
+});
+
+// IDE-264: an .abc file: directives and labels at column 0, instructions (cg's names), comments
+test("grammar: an .abc file", async () => {
+  let tm, onig;
+  try { tm = require("vscode-textmate"); onig = require("vscode-oniguruma"); } catch (_) { console.log("     (vscode-textmate not installed: npm install)"); return; }
+  await onig.loadWASM(fs.readFileSync(path.join(path.dirname(require.resolve("vscode-oniguruma")), "onig.wasm")).buffer);
+  const registry = new tm.Registry({
+    onigLib: Promise.resolve({ createOnigScanner: (s) => new onig.OnigScanner(s), createOnigString: (s) => new onig.OnigString(s) }),
+    loadGrammar: async () => tm.parseRawGrammar(fs.readFileSync(path.join(__dirname, "..", "syntaxes", "abc.tmLanguage.json"), "utf8"), "abc.tmLanguage.json"),
+  });
+  const g = await registry.loadGrammar("source.abc");
+  const lines = [".comp 920 010", ".start __Sample_Start", "| a comment", "e_StdBool_s||;", "\tpushI -1", "\tjmp_false else.1", "\tbogus 1", "\t.d 1 0"];
+  const got = [];
+  let rule = tm.INITIAL;
+  for (const line of lines) {
+    const r = g.tokenizeLine(line, rule);
+    for (const t of r.tokens) {
+      const s = line.slice(t.startIndex, t.endIndex).trim();
+      if (s) got.push(`${s} ${t.scopes[t.scopes.length - 1]}`);
+    }
+    rule = r.ruleStack;
+  }
+  assert.deepStrictEqual(got, [".comp keyword.control.directive.abc", "920 constant.numeric.abc", "010 constant.numeric.abc",
+    ".start keyword.control.directive.abc", "__Sample_Start variable.other.symbol.abc", "| a comment comment.line.abc",
+    "e_StdBool_s||; entity.name.label.abc", "pushI keyword.other.instruction.abc", "-1 constant.numeric.abc",
+    "jmp_false keyword.other.instruction.abc", "else.1 variable.other.symbol.abc", "bogus invalid.illegal.instruction.abc",
+    "1 constant.numeric.abc", ".d keyword.control.directive.abc", "1 constant.numeric.abc", "0 constant.numeric.abc"]);
 });
 
 // ---------------------------------------------------------------- real build
