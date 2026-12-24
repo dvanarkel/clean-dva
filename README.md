@@ -332,8 +332,11 @@ GPL and AGPL: a program that uses them takes on their licence.
 
 ## Known limits
 
-Release 0.11 has a list of known issues, with a way around for nearly all of them. Twenty-eight of them can give a wrong result or crash a program, mostly without a message. One was found just after 0.11 came out: a program can print wrong values or crash when it uses `repeatn`, `repeat`, `updateAt` or `insertAt` with both a number and a String. On Macs with Apple silicon and on arm64 Linux and Windows, the library `integer` can divide big numbers wrongly. In Clyde, the language server can stop while a module ends in an open `(` or `[`: close the bracket and choose Restart Language Server. Open workspaces and libraries only from people you trust. Several can damage your source text: Format with `width` set, Format Selection on part of a `where` or `case` block, formatting a module with a record pattern after `where` or `let`, Fix All, Rename Module when the disk is full, and on Linux and Windows typing at the moment that Format or Rename changes the file. Commit your work before you use them. On Linux and Windows, don't open source files in Clyde that aren't UTF-8: the window can freeze, or what you type can end up in the wrong place.
-The [release notes](https://dvanarkel.github.io/clean-dva/news.html#known-issues-in-0-11) have the whole list.
+This distribution turns on many extensions and optimisations by default that are off in the official Clean
+distributions, or that they don't have. That makes programs faster, but it also makes it more likely that you meet a
+fault. The faults we know, some of which can give a wrong result, are on the
+[Known issues page](https://dvanarkel.github.io/clean-dva/known-issues.html), with a way around for nearly
+all of them and a list of the settings that differ.
 
 Other limits:
 
@@ -341,14 +344,4 @@ Other limits:
 - The Linux and Windows packages are a preview: tested the same way as the Mac ones, but used less.
 - The Linux and Windows Clydes are a preview: not signed yet, and without some of the Mac Clyde's
   features (Install Linker, Install Command Line Tool).
-- With the `macos_arm64e` toolchain, C you compile yourself for ccall must be built with `cc -arch arm64e`.
-- Our compiler doesn't sign the addresses of Clean functions on arm64e yet, so a `macos_arm64e` program stops
-  with a bus error when C or Objective-C calls a Clean function through an address taken with `pushLc`: build
-  it with the `macos_arm64` toolchain. A fix is planned.
-- In the debugger, Step Over and Step Out in a function that calls itself can stop in an inner call: give the
-  breakpoint a condition on an argument (`n == 5`), or set one on the function that runs next. A fix is planned.
-- websocket: when a connection fails or is closed, `send` returns -999 and `receive` returns `?None`. Call `connect`
-  or `listen` again before the next `send` or `receive`: without that the program crashes. With libwebsockets
-  4.5.8 built on OpenSSL 3.5, calling `connect` again crashes too; start the program again there. The original
-  library does the same.
 - This is not an official Clean release.
