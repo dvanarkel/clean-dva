@@ -1,6 +1,18 @@
 <p align="center"><img src="clyde.svg" width="112" height="112" alt="Clyde"></p>
 
-# Clean for macOS, Linux, Windows and WebAssembly
+# clean-dva: an unofficial Clean distribution, with the Clyde IDE
+
+**This is not an official Clean site.** It is a separate distribution of Clean, made by Diederik van
+Arkel: an adapted version of Radboud University's Clean system, together with Clyde, a new IDE. The
+official places are:
+
+- [clean-lang.org](https://clean-lang.org), TOP Software Technology: the current releases of Clean,
+  which you install with Nitrile, the package manager, and the registry of Clean packages.
+- [clean.cs.ru.nl](https://clean.cs.ru.nl), Radboud University, where Clean was created: its last
+  release, Clean 3.1, and the documentation.
+
+[Where it comes from](#where-it-comes-from) says for each part whether it is Radboud's, adapted or
+new.
 
 **Clean is a lazy, purely functional programming language** with strong static types. Its
 uniqueness types let programs do I/O and update data in place safely, without giving up purity. It was created at Radboud
@@ -11,7 +23,7 @@ University Nijmegen. Learn about the language at [clean-lang.org](https://clean-
 
 ## What this is
 
-A reworked distribution of Clean 3.1 (the last release from Radboud University), with **Clyde**, a
+An adapted version of Radboud University's Clean system, with **Clyde**, a new
 Clean IDE for macOS, and for Linux and Windows as a preview. You get the compiler, `clm` (Clean's build tool: you give it the main module, it
 compiles and links the program), the runtime, StdEnv (Clean's standard library) and many more
 libraries, ready to install on:
@@ -21,8 +33,8 @@ libraries, ready to install on:
 - **Windows**, x86-64 and arm64 (preview);
 - **WebAssembly**, compiled or interpreted, for web browsers, node and wasmtime.
 
-[Nitrile](https://clean-and-itasks.gitlab.io/nitrile/) is the Clean community's package manager,
-with its own builds of the Clean compiler for Linux and Windows on x86-64; this distribution is
+[Nitrile](https://clean-and-itasks.gitlab.io/nitrile/) is the package manager of the official
+Clean releases, which TOP Software Technology makes, for Linux and Windows on x86-64; this distribution is
 compared with it below.
 
 Highlights:
@@ -66,6 +78,39 @@ Highlights:
 This is **release 0.11**, made by Diederik van Arkel; it is not an official Clean release. What is new compared with Clean 3.1 and with Nitrile:
 [the news page](https://dvanarkel.github.io/clean-dva/news.html). Every change in each release:
 [CHANGELOG.md](CHANGELOG.md).
+
+## Where it comes from
+
+The downloads here don't come from clean-lang.org or Radboud University's site, and don't replace
+theirs. The libraries come from a feed of this distribution, not from Nitrile's registry.
+
+The changes and the new parts are by Diederik van Arkel, written with AI assistance. Please report
+problems with these downloads [here](https://github.com/dvanarkel/clean-dva/issues/new/choose), not
+to Radboud University, TOP Software or clean-lang.org, also when they are in a part that came from
+there.
+
+| Part | Where it comes from | What is different here |
+|---|---|---|
+| Compiler (`cocl`) | Radboud University's Clean compiler, adapted | Has the changes made to the original up to 9 December 2026. Added: more fusion and inlining, also between modules, typed holes, line numbers for the debugger, and corrections |
+| Code generator (`cg`) | Radboud's code generator, adapted | Added: Macs with Apple silicon, Windows on arm64, WebAssembly, debug information and more optimisations |
+| Run-time system | Radboud's run-time systems for x86-64 and arm64, adapted | Added: Macs with Apple silicon, Windows on arm64, an optional generational garbage collector. The run-time system for WebAssembly is new, with some parts from Radboud's |
+| StdEnv | The StdEnv of Clean 3.1, adapted | The same modules, mostly the same code; the basic operations are now written in the `.icl` files |
+| `clm`, the build tool | Radboud's `clm`, largely extended | Added: build configurations, cross builds, tests, shared libraries, a build cache |
+| Libraries | Clean 3.1, and the [Nitrile](https://clean-and-itasks.gitlab.io/nitrile/) packages from [gitlab.com/clean-and-itasks](https://gitlab.com/clean-and-itasks) and their other authors | Fixed versions of the packages, some with small changes, mostly for macOS and for this compiler. iTasks, Gast and mTask are among them. New here: `runloop`, `bluetooth`, `lego`, `lint`, `stemmer` and the C bindings such as `curl` and `zlib` |
+| Profiling tools | Radboud's heap and time profile tools, adapted; `clean-callgraph` is Camil Staps' convertprofile, adapted | Read the profiles and heap dumps of this run-time system |
+| Language report | Radboud's Clean language report | The additions of this distribution are marked |
+| Clyde, the IDE | New | Not a version of the old Clean IDE for Windows, but written from scratch; it can import that IDE's projects (`.prj`). The Mac app is written in Objective-C; the one for Linux and Windows in Clean, with C for the user interface |
+| `clyde-lsp`, formatter, linter, debugger support, `clean-bindgen` | New | `clyde-lsp` uses the compiler's own parser and type checker |
+
+The source of everything in a release is in one archive beside its downloads,
+`clean-src-STAMP.tar.gz`, with a folder for each part and a `README.txt` that says how to build it.
+The sources it started from are on
+[gitlab.com/clean-and-itasks](https://gitlab.com/clean-and-itasks): the
+[compiler](https://gitlab.com/clean-and-itasks/base/compiler), the [code
+generator](https://gitlab.com/clean-and-itasks/base/code-generator), the [run-time
+system](https://gitlab.com/clean-and-itasks/base/rts),
+[StdEnv](https://gitlab.com/clean-and-itasks/base/stdenv) and
+[clm](https://gitlab.com/clean-and-itasks/base/clm).
 
 ## What Clean looks like
 
@@ -314,8 +359,8 @@ Every release from 0.8.1 on has its full source among its assets: `clean-src-STA
 folder per repository (compiler, code generator, run-time systems, StdEnv, clm, libraries, tools,
 Clyde and clyde-lsp, examples) at the commits the packages were built from. Since 0.11 it also has
 Clue, the library that Clyde for Linux and Windows is built on, and the Clean Language Report. Its
-`README.txt` says how to build it. It builds on the Clean system of Radboud University Nijmegen, whose sources are at
-[gitlab.com/clean-and-itasks](https://gitlab.com/clean-and-itasks).
+`README.txt` says how to build it. Which parts are Radboud University's, adapted or new:
+[Where it comes from](#where-it-comes-from).
 
 The examples' benchmarks include programs from GHC's
 [nofib suite](https://gitlab.haskell.org/ghc/nofib), which shows no licence; they are there for
